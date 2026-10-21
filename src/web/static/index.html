@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Agent</title>
+  <meta name="description" content="Real-time conversational voice AI assistant built with Pipecat, Moonshine STT, Groq GPT-OSS 20B, and Cartesia Sonic.">
+  <link rel="stylesheet" href="/static/style.css?v=19">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'><circle cx='12' cy='12' r='10'/></svg>">
+</head>
+<body>
+  <div id="_r_k_" data-base-ui-portal="" data-slot="dialog-portal">
+    <!-- Overlay -->
+    <div role="presentation" data-base-ui-inert="" aria-hidden="true" style="position: fixed; inset: 0px; user-select: none;"></div>
+    <div role="presentation" data-base-ui-inert="" aria-hidden="true" style="position: fixed; inset: 0px; user-select: none;"></div>
+    <div data-open="" role="presentation" data-slot="dialog-overlay" class="fixed inset-0 isolate z-50 bg-black/30 duration-100 backdrop-blur-sm" aria-hidden="true" data-base-ui-inert="" style="user-select: none;"></div>
+    <span data-type="inside" aria-hidden="true" tabindex="0" data-base-ui-focus-guard="" data-base-ui-inert="" style="clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: -1px; position: fixed; top: 0px; left: 0px;"></span>
+
+    <!-- Main Dialog Container -->
+    <div data-open="" id="_r_j_" role="dialog" tabindex="-1" data-base-ui-focusable="" data-slot="dialog-content" class="dialog-content-container" aria-labelledby="base-ui-_r_m_" style="--nested-dialogs: 0;">
+      
+      <!-- HEADER -->
+      <div class="dialog-header">
+        <div class="dialog-title">
+          <span class="pipeline-badge-prefix">PIPELINE</span>
+          <span id="pipelineTitle" class="pipeline-title-text">Moonshine + Groq GPT-OSS 20B + Cartesia</span>
+        </div>
+        
+        <div class="header-right-actions">
+          <!-- Status indicator -->
+          <div id="statusIndicator" class="orb-state-badge header-status-badge" data-state="connected">
+            <span class="orb-state-dot status-dot"></span>
+            <span id="statusText">Assistant Ready</span>
+          </div>
+
+          <!-- Theme Toggle button -->
+          <button id="themeToggleBtn" type="button" aria-label="Toggle light/dark theme" class="theme-toggle-btn" title="Toggle Light/Dark Theme">
+            <svg id="themeIconSun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="theme-icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg id="themeIconMoon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="theme-icon hidden"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+
+          <!-- Close / Reset button -->
+          <button id="closeDemoBtn" type="button" tabindex="0" data-slot="dialog-close" aria-label="Close expanded demo" class="dialog-close-btn" title="Reconnect / Refresh session">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- MOBILE / RESPONSIVE TABS -->
+      <div class="mobile-tabs-bar">
+        <button id="tabConversation" type="button" aria-pressed="true" class="mobile-tab-btn aria-pressed">Conversation</button>
+        <button id="tabCode" type="button" aria-pressed="false" class="mobile-tab-btn">Voice Orb &amp; Specs</button>
+      </div>
+
+      <!-- MAIN TWO-COLUMN GRID -->
+      <div class="dialog-grid">
+        <!-- LEFT COLUMN: CONVERSATION -->
+        <div id="panelConversation" class="panel-conversation">
+          <!-- Microphone Activation Banner (Shown if browser requires user gesture or mic is suspended) -->
+          <div id="micActivationBanner" class="mic-activation-banner hidden">
+            <div class="banner-inner">
+              <span class="banner-pulse-dot"></span>
+              <div class="banner-text">
+                <strong>Microphone Audio Paused:</strong> Click here to allow microphone streaming and voice detection
+              </div>
+              <button id="bannerActivateMicBtn" class="banner-activate-btn" type="button">Start Microphone</button>
+            </div>
+          </div>
+
+          <div data-slot="conversation" class="conversation-container">
+            <div id="conversationScroll" class="conversation-scroll">
+              <div class="flex flex-col gap-6" id="messagesList">
+                <!-- Initial Welcome Message -->
+                <div class="message-item assistant">
+                  <div data-slot="message-role" class="message-role-label text-agent-foreground">assistant</div>
+                  <div data-slot="message-content" class="message-content-wrapper">
+                    <div class="message-text">
+                      Hello! I'm a voice AI agent built with Pipecat. You can ask me about Pipecat, try out a voice agent demo, or just chat for fun. How can I help you today?
+                    </div>
+                    <div class="message-timestamp" id="initialTime">Just now</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Typing / Speaking indicator -->
+            <div id="typingIndicator" class="typing-indicator-bar">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="type-mono-label text-xs text-muted-foreground ml-2" id="typingText">Thinking...</span>
+            </div>
+          </div>
+
+          <!-- BOTTOM CONTROL BAR (Inside Conversation Panel) -->
+          <div class="dialog-bottom-bar">
+            <!-- Text Input -->
+            <div data-slot="text-input" role="group" class="group/input-group text-input-group">
+              <input 
+                id="base-ui-_r_o_" 
+                data-slot="input-group-control" 
+                placeholder="Type message here" 
+                aria-label="Type a message to the bot" 
+                class="text-input-field" 
+                value=""
+              >
+              <div role="group" data-slot="input-group-addon" data-align="inline-end" class="input-addon-right">
+                <button 
+                  id="sendBtn" 
+                  type="button" 
+                  tabindex="0" 
+                  data-slot="button" 
+                  data-size="icon-xs" 
+                  aria-label="Send message" 
+                  class="send-btn"
+                  title="Send message"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Mic Input Level Meter (Prominent real-time feedback) -->
+            <div id="micInputMeterGroup" class="mic-input-meter-group" title="Live Microphone Input Level">
+              <div class="mic-meter-badge" id="micRecBadge">
+                <span class="mic-live-dot" id="micLiveDot"></span>
+                <span class="mic-meter-label" id="micMeterLabel">MIC LIVE</span>
+              </div>
+              <div class="mic-meter-bar-track" id="micMeterBarTrack">
+                <div class="mic-meter-bar-fill" id="micMeterBarFill" style="width: 0%;"></div>
+              </div>
+              <span class="mic-meter-pct" id="micMeterPct">0%</span>
+            </div>
+
+            <!-- Audio Controls -->
+            <div class="audio-control-bar">
+              <!-- Mic Toggle with Live Visualizer Canvas -->
+              <div role="group" data-slot="user-audio-control" class="mic-button-wrapper">
+                <button 
+                  id="micToggleBtn" 
+                  type="button" 
+                  tabindex="0" 
+                  data-slot="button" 
+                  data-state="muted" 
+                  data-mode="toggle" 
+                  aria-pressed="true" 
+                  aria-label="Unmute microphone (Currently Muted)" 
+                  class="mic-toggle-btn muted"
+                  title="Unmute microphone (Currently Muted)"
+                >
+                  <svg id="micIconNormal" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic hidden"><path d="M12 19v3"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><rect x="9" y="2" width="6" height="13" rx="3"></rect></svg>
+                  <svg id="micIconMuted" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic-off"><line x1="2" y1="2" x2="22" y2="22"></line><path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"></path><path d="M5 10v2a7 7 0 0 0 12 5"></path><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"></path><path d="M9 9v3a3 3 0 0 0 5.12 2.12"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+                  <canvas id="micBarsCanvas" data-slot="audio-visualizer-bar" data-state="idle" width="46" height="36" style="display: block; width: 23px; height: 18px;"></canvas>
+                </button>
+              </div>
+
+              <span aria-hidden="true" class="control-divider"></span>
+
+              <!-- Stop / Interrupt speech button -->
+              <button 
+                id="interruptBtn" 
+                type="button" 
+                aria-label="Stop speech" 
+                class="interrupt-btn" 
+                title="Stop speech"
+                data-state="idle"
+              >
+                <!-- Inactive state icon: clean outlined stop square -->
+                <svg id="stopIconInactive" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stop-icon"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>
+                <!-- Active state icon: filled solid red stop square -->
+                <svg id="stopIconActive" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="stop-icon hidden"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg>
+              </button>
+
+              <span aria-hidden="true" class="control-divider"></span>
+
+              <!-- Options Menu Trigger -->
+              <button 
+                id="audioOptionsBtn" 
+                type="button" 
+                aria-label="Audio input options" 
+                class="dropdown-trigger-btn" 
+                tabindex="0" 
+                aria-haspopup="menu" 
+                data-slot="dropdown-menu-trigger" 
+                aria-expanded="false"
+                title="Voice &amp; Audio Options"
+              >
+                <svg aria-hidden="true" viewBox="0 0 12 7" style="width: 10px; height: 6px;"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: VOICE ORB & CODE & SPECS -->
+        <div id="panelCode" class="panel-code">
+          <!-- Top Right Tabs -->
+          <div class="code-panel-header">
+            <div class="code-tabs">
+              <button id="subTabOrb" class="sub-tab-btn active">Voice Orb</button>
+              <button id="subTabSpecs" class="sub-tab-btn">Pipeline Specs</button>
+              <button id="subTabSettings" class="sub-tab-btn">Settings</button>
+            </div>
+          </div>
+
+          <div class="code-panel-body">
+            <!-- VIEW 0: INTERACTIVE VOICE ORB (MAIN DEFAULT VIEW) -->
+            <div id="viewOrb" class="sub-view active">
+              <div class="voice-orb-wrapper">
+                <div class="voice-orb-canvas-container">
+                  <canvas id="voiceOrbCanvas" width="320" height="320"></canvas>
+                </div>
+
+                <!-- Live Microphone Input Monitor Card -->
+                <div class="mic-monitor-card" id="micMonitorCard">
+                  <div class="mic-monitor-header">
+                    <div class="mic-monitor-title">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                      <span>LIVE MICROPHONE INPUT MONITOR</span>
+                    </div>
+                  </div>
+
+                  <!-- Waveform visualizer canvas for user mic -->
+                  <div class="mic-monitor-canvas-container">
+                    <canvas id="orbMicMonitorCanvas" width="400" height="48"></canvas>
+                  </div>
+
+                  <!-- Level meter bar -->
+                  <div class="mic-gauge-row">
+                    <span class="gauge-label">MIC LEVEL</span>
+                    <div class="gauge-track">
+                      <div id="orbGaugeFill" class="gauge-fill" style="width: 0%;"></div>
+                    </div>
+                    <span id="orbGaugePct" class="gauge-pct">0%</span>
+                  </div>
+
+                  <!-- Meta info row -->
+                  <div class="mic-monitor-info-row">
+                    <div class="monitor-info-item">
+                      <span class="monitor-k">DEVICE:</span>
+                      <span id="orbDeviceName" class="monitor-v" title="Active audio input device">Default Microphone</span>
+                    </div>
+                    <div class="monitor-info-item">
+                      <span class="monitor-k">STATUS:</span>
+                      <span id="orbVoiceDetection" class="monitor-v">Silent</span>
+                    </div>
+                    <div class="monitor-info-item">
+                      <span class="monitor-k">BOOST:</span>
+                      <span id="orbGainDisplay" class="monitor-v">1.0x Gain</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 1: PIPELINE SPECS & LIVE TELEMETRY -->
+            <div id="viewSpecs" class="sub-view">
+              <!-- Live Audio Waveform Canvas -->
+              <div class="spec-card">
+                <div class="spec-card-title">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+                  Live Audio Oscilloscope
+                </div>
+                <div class="visualizer-container">
+                  <canvas id="waveformCanvas" width="500" height="100"></canvas>
+                </div>
+              </div>
+
+              <!-- Pipeline Specifications Grid -->
+              <div class="spec-card">
+                <div class="spec-card-title">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6z"/></svg>
+                  Real-Time Pipeline Components
+                </div>
+                <div class="specs-grid">
+                  <div class="spec-badge-box">
+                    <div class="spec-k">STT (Speech-to-Text)</div>
+                    <div class="spec-v text-blue">Moonshine (ONNX Local)</div>
+                    <div class="spec-desc">Sub-100ms on-device ASR</div>
+                  </div>
+                  <div class="spec-badge-box">
+                    <div class="spec-k">TTS (Text-to-Speech)</div>
+                    <div class="spec-v text-purple">Cartesia Sonic (3.6)</div>
+                    <div class="spec-desc">Sub-40ms streaming 24kHz</div>
+                  </div>
+                  <div class="spec-badge-box">
+                    <div class="spec-k">LLM Orchestration</div>
+                    <div class="spec-v text-amber">Groq GPT-OSS 20B</div>
+                    <div class="spec-desc">Ultra-fast LPU inference</div>
+                  </div>
+                  <div class="spec-badge-box">
+                    <div class="spec-k">Voice Activity (VAD)</div>
+                    <div class="spec-v text-green">Silero VAD</div>
+                    <div class="spec-desc">350ms stop threshold</div>
+                  </div>
+                </div>
+              </div>
+
+              </div>
+            </div>
+
+            <!-- VIEW 3: SETTINGS -->
+            <div id="viewSettings" class="sub-view">
+              <div class="spec-card">
+                <div class="spec-card-title">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  Assistant &amp; Audio Input Configuration
+                </div>
+                <div class="settings-form">
+                  <div class="settings-field">
+                    <label for="settingsMicDeviceSelect">Audio Input (Microphone)</label>
+                    <select id="settingsMicDeviceSelect" class="settings-select">
+                      <option value="">Default Audio Input</option>
+                    </select>
+                  </div>
+
+                  <div class="settings-field">
+                    <div class="flex items-center justify-between">
+                      <label for="settingsMicGainSlider">Microphone Digital Boost</label>
+                      <span id="settingsMicGainValue" class="text-xs font-mono text-muted-foreground">1.0x (Normal)</span>
+                    </div>
+                    <input id="settingsMicGainSlider" type="range" min="0.5" max="5" step="0.1" value="1.0" class="settings-range" style="width: 100%;">
+                    <span class="text-xs text-muted-foreground">Natural unclipped voice level. Increase if microphone is quiet.</span>
+                  </div>
+
+                  <div class="settings-field">
+                    <label for="settingsVoiceSelect">TTS Voice Timbre</label>
+                    <select id="settingsVoiceSelect" class="settings-select">
+                      <option value="30894953-bcce-41fe-892c-15ce19c843ff">Parker (Supportive Pal)</option>
+                      <option value="f786b574-daa5-4673-aa0c-cbe3e8534c02">Katie (Friendly Fixer)</option>
+                      <option value="3945925b-9143-4b7d-9ab5-cc4878001106">Max (Conversational Support)</option>
+                      <option value="e07c00bc-4134-4eae-9ea4-1a55fb45746b">Brooke (Confident &amp; Warm)</option>
+                      <option value="3a01612e-07da-4a85-bba8-ce10481df477">Gareth (Conversational Specialist)</option>
+                      <option value="6c756032-11c3-4be8-a120-74f9673fb700">Harlow (Warm Professional)</option>
+                      <option value="694f9389-aac1-45b6-b726-9d9369183238">Sarah (Calm &amp; Mindful)</option>
+                      <option value="87748186-23bb-4158-a1eb-332911b0b708">Alaric (Wise &amp; Expressive)</option>
+                    </select>
+                  </div>
+
+                  <button id="saveAllSettingsBtn" class="btn-primary mt-1">Save Settings</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Dropdown Menu Popover -->
+    <div id="audioMenuPopover" class="audio-menu-popover hidden">
+      <div class="popover-header">Voice &amp; Audio Options</div>
+      
+      <div class="popover-section">
+        <label for="popoverMicDeviceSelect">Audio Input (Microphone)</label>
+        <select id="popoverMicDeviceSelect" class="popover-select">
+          <option value="">Default Audio Input</option>
+        </select>
+      </div>
+
+      <div class="popover-section">
+        <div class="flex items-center justify-between mb-1">
+          <label for="popoverMicGainSlider">Microphone Boost</label>
+          <span id="popoverMicGainValue" class="text-xs font-mono text-muted-foreground">1.0x</span>
+        </div>
+        <input id="popoverMicGainSlider" type="range" min="0.5" max="5" step="0.1" value="1.0" class="popover-range" style="width: 100%;">
+      </div>
+
+      <div class="popover-section">
+        <label for="popoverVoiceSelect">TTS Voice Timbre</label>
+        <select id="popoverVoiceSelect" class="popover-select">
+          <option value="30894953-bcce-41fe-892c-15ce19c843ff">Parker (Supportive Pal)</option>
+          <option value="f786b574-daa5-4673-aa0c-cbe3e8534c02">Katie (Friendly Fixer)</option>
+          <option value="3945925b-9143-4b7d-9ab5-cc4878001106">Max (Conversational Support)</option>
+          <option value="e07c00bc-4134-4eae-9ea4-1a55fb45746b">Brooke (Confident &amp; Warm)</option>
+          <option value="3a01612e-07da-4a85-bba8-ce10481df477">Gareth (Conversational Specialist)</option>
+          <option value="6c756032-11c3-4be8-a120-74f9673fb700">Harlow (Warm Professional)</option>
+          <option value="694f9389-aac1-45b6-b726-9d9369183238">Sarah (Calm &amp; Mindful)</option>
+          <option value="87748186-23bb-4158-a1eb-332911b0b708">Alaric (Wise &amp; Expressive)</option>
+        </select>
+      </div>
+
+      <div class="popover-footer">
+        <button id="popoverInterruptBtn" class="popover-danger-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg>
+          Stop Assistant Speech
+        </button>
+      </div>
+    </div>
+
+    <span data-type="inside" aria-hidden="true" tabindex="0" data-base-ui-focus-guard="" data-base-ui-inert="" style="clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: -1px; position: fixed; top: 0px; left: 0px;"></span>
+  </div>
+
+  <script src="/static/app.js?v=22"></script>
+</body>
+</html>

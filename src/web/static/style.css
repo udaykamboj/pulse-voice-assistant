@@ -1,0 +1,1777 @@
+/* Clean, Modern Theme System matching Pipecat Demo UI and Linear/Vercel styling */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/* Default Theme: Pure Crisp Minimalist White */
+:root,
+html[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e4e4e7;
+  --border-light: #f4f4f5;
+  --input: #e4e4e7;
+  --ring: #2563eb;
+  --agent-foreground: #4f46e5;
+  --user-foreground: #71717a;
+  --radius: 8px;
+  --app-bg: #f8fafc;
+  --overlay-bg: rgba(0, 0, 0, 0.25);
+  --header-bg: #ffffff;
+  --message-bg-assistant: #ffffff;
+  --message-border-assistant: transparent;
+  --message-bg-user: #ffffff;
+  --message-border-user: transparent;
+  --code-bg: #f8fafc;
+  --spec-card-bg: #ffffff;
+  --canvas-bg: #ffffff;
+}
+
+/* Dark Theme (Accessible via toggle) */
+html[data-theme="dark"] {
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --card: #121215;
+  --card-foreground: #f4f4f5;
+  --popover: #18181b;
+  --popover-foreground: #f4f4f5;
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #1c1c21;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --border: #27272a;
+  --border-light: #1f1f23;
+  --input: #27272a;
+  --ring: #6366f1;
+  --agent-foreground: #818cf8;
+  --user-foreground: #a1a1aa;
+  --radius: 8px;
+  --app-bg: #030305;
+  --overlay-bg: rgba(0, 0, 0, 0.45);
+  --header-bg: #121215;
+  --message-bg-assistant: #121215;
+  --message-border-assistant: transparent;
+  --message-bg-user: #121215;
+  --message-border-user: transparent;
+  --code-bg: #060608;
+  --spec-card-bg: #121215;
+  --canvas-bg: #121215;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--app-bg);
+  color: var(--foreground);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.type-mono-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Base Dialog Layout */
+.dialog-content-container {
+  position: fixed;
+  z-index: 50;
+  border-radius: 0;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  display: flex;
+  height: 100dvh;
+  width: 100dvw;
+  max-width: none;
+  flex-direction: column;
+  gap: 0;
+  background-color: var(--card);
+  padding: 0;
+  font-size: 1rem;
+  top: 0;
+  left: 0;
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .dialog-content-container {
+    top: 2rem;
+    left: 2rem;
+    height: calc(100dvh - 4rem);
+    width: calc(100dvw - 4rem);
+    border-radius: 12px;
+  }
+}
+
+/* Header */
+.dialog-header {
+  display: flex;
+  height: 48px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--header-bg);
+  padding: 0 1rem;
+}
+
+.dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.pipeline-badge-prefix {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+}
+
+.pipeline-title-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* Status Indicator (Pill badge matching Assistant Ready design) */
+.header-status-badge,
+.orb-state-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--foreground);
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.status-dot,
+.orb-state-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  box-shadow: none;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.header-status-badge[data-state="connected"] .status-dot,
+.header-status-badge[data-state="active"] .status-dot,
+.header-status-badge[data-state="idle"] .status-dot,
+.orb-state-badge[data-state="idle"] .orb-state-dot,
+.orb-state-badge[data-state="active"] .orb-state-dot {
+  background-color: #22c55e;
+  box-shadow: none;
+  animation: none;
+}
+
+.header-status-badge[data-state="speaking"] .status-dot,
+.orb-state-badge[data-state="speaking"] .orb-state-dot {
+  background-color: #4f46e5;
+  box-shadow: none;
+  animation: pulse-dot 0.8s infinite;
+}
+
+.header-status-badge[data-state="listening"] .status-dot,
+.orb-state-badge[data-state="listening"] .orb-state-dot {
+  background-color: #0284c7;
+  box-shadow: none;
+  animation: pulse-dot 0.8s infinite;
+}
+
+.header-status-badge[data-state="thinking"] .status-dot,
+.orb-state-badge[data-state="thinking"] .orb-state-dot {
+  background-color: #f59e0b;
+  box-shadow: none;
+  animation: pulse-dot 0.6s infinite;
+}
+
+.header-status-badge[data-state="connecting"] .status-dot {
+  background-color: #a1a1aa;
+  box-shadow: none;
+  animation: pulse-dot 1.2s infinite;
+}
+
+.header-status-badge[data-state="muted"] .status-dot {
+  background-color: #ef4444;
+  box-shadow: none;
+  animation: none;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
+.dialog-close-btn {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--muted-foreground);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dialog-close-btn:hover {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
+/* Mobile Tabs Bar */
+.mobile-tabs-bar {
+  display: none;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 1023px) {
+  .mobile-tabs-bar {
+    display: flex;
+  }
+}
+
+.mobile-tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--muted-foreground);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mobile-tab-btn:not(:first-child) {
+  border-left: 1px solid var(--border);
+}
+
+.mobile-tab-btn.aria-pressed {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+/* Main Two-Column Grid (Equal 50/50 split matching screenshot) */
+.dialog-grid {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .dialog-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Left Panel: Conversation */
+.panel-conversation {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  background-color: var(--background);
+}
+
+@media (min-width: 1024px) {
+  .panel-conversation {
+    border-right: 1px solid var(--border);
+  }
+}
+
+.conversation-container {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.conversation-scroll {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem 1.75rem;
+  overscroll-behavior-y: contain;
+  scroll-behavior: smooth;
+}
+
+/* Message Item (Clean, Flat, Borderless matching screenshot) */
+.message-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  animation: messageIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes messageIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-role-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.message-item.assistant .message-role-label {
+  color: var(--agent-foreground);
+}
+
+.message-item.user .message-role-label {
+  color: var(--user-foreground);
+}
+
+.message-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  max-width: 100% !important;
+}
+
+.message-text {
+  font-size: 0.90rem;
+  line-height: 1.6;
+  color: var(--foreground);
+  word-break: break-word;
+}
+
+.message-timestamp {
+  align-self: flex-end;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: #a1a1aa;
+  margin-top: 0.15rem;
+}
+
+/* Karaoke Word-by-Word Synchronized Highlighting - Minimal & Zero Size Jump */
+.karaoke-word {
+  display: inline;
+  white-space: pre-wrap;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 0;
+  margin: 0;
+  border-radius: 2px;
+}
+
+/* Pending word: not spoken yet, subtle soft text */
+.karaoke-word.karaoke-pending {
+  color: var(--muted-foreground);
+  opacity: 0.45;
+}
+
+/* Active word: currently spoken - subtle, clean highlight with identical font size and weight */
+.karaoke-word.karaoke-active {
+  color: var(--foreground) !important;
+  background-color: rgba(99, 102, 241, 0.15);
+  font-size: inherit;
+  font-weight: inherit;
+  opacity: 1 !important;
+  text-shadow: none;
+  padding: 0 1px;
+  margin: 0;
+}
+
+/* Spoken word: completed, natural readable text */
+.karaoke-word.karaoke-spoken {
+  color: var(--foreground) !important;
+  font-size: inherit;
+  font-weight: inherit;
+  opacity: 1 !important;
+  background-color: transparent;
+}
+
+html[data-theme="dark"] .karaoke-word.karaoke-pending {
+  color: #71717a;
+  opacity: 0.45;
+}
+
+html[data-theme="dark"] .karaoke-word.karaoke-active {
+  color: #f4f4f5 !important;
+  background-color: rgba(129, 140, 248, 0.22);
+  font-size: inherit;
+  font-weight: inherit;
+  opacity: 1;
+  text-shadow: none;
+  padding: 0 1px;
+  margin: 0;
+}
+
+html[data-theme="dark"] .karaoke-word.karaoke-spoken {
+  color: #f4f4f5;
+  font-size: inherit;
+  font-weight: inherit;
+  opacity: 1;
+  background-color: transparent;
+}
+
+/* Reasoning Details Box */
+.reasoning-box {
+  margin-bottom: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--muted);
+  overflow: hidden;
+  font-size: 0.8rem;
+}
+
+.reasoning-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted-foreground);
+  user-select: none;
+  font-size: 0.75rem;
+}
+
+.reasoning-summary:hover {
+  color: var(--foreground);
+}
+
+.reasoning-content {
+  padding: 0.5rem 0.75rem;
+  color: var(--muted-foreground);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  border-top: 1px solid var(--border);
+  white-space: pre-wrap;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+/* Typing / Thinking Indicator */
+.typing-indicator-bar {
+  display: none;
+  align-items: center;
+  padding: 0.6rem 1.25rem;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+
+.typing-indicator-bar.active {
+  display: flex;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  margin-right: 4px;
+  animation: bounceDot 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounceDot {
+  0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Right Panel: Voice Orb & Specs */
+.panel-code {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background-color: var(--card);
+  overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  .panel-code {
+    display: none;
+  }
+  .panel-code.mobile-active {
+    display: flex;
+  }
+  .panel-conversation.mobile-hidden {
+    display: none;
+  }
+}
+
+.code-panel-header {
+  height: 44px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  background: var(--header-bg);
+}
+
+.code-tabs {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.sub-tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted-foreground);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sub-tab-btn:hover {
+  color: var(--foreground);
+  background-color: var(--muted);
+}
+
+.sub-tab-btn.active {
+  background-color: var(--muted);
+  color: var(--foreground);
+  border-color: var(--border);
+  font-weight: 600;
+}
+
+.code-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.sub-view {
+  display: none;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  height: 100%;
+}
+
+.sub-view:not(#viewOrb) {
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.sub-view.active {
+  display: flex;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Voice Orb Visualizer (Main View on Right Side)                             */
+/* -------------------------------------------------------------------------- */
+.voice-orb-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  padding: 2rem;
+  position: relative;
+  background: transparent;
+}
+
+.voice-orb-canvas-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 310px;
+  aspect-ratio: 1;
+}
+
+#voiceOrbCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.voice-orb-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+}
+
+.orb-state-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--foreground);
+  transition: all 0.2s ease;
+}
+
+.orb-state-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  transition: all 0.2s ease;
+}
+
+.orb-state-badge[data-state="speaking"] .orb-state-dot {
+  background: #4f46e5;
+  box-shadow: 0 0 10px #4f46e5;
+  animation: pulse-dot 0.8s infinite;
+}
+
+.orb-state-badge[data-state="listening"] .orb-state-dot {
+  background: #0284c7;
+  box-shadow: 0 0 10px #0284c7;
+  animation: pulse-dot 0.8s infinite;
+}
+
+.orb-state-badge[data-state="thinking"] .orb-state-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 10px #f59e0b;
+  animation: pulse-dot 0.6s infinite;
+}
+
+.orb-hint-text {
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+/* Cards & Specs */
+.spec-card {
+  background: var(--spec-card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.spec-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--foreground);
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.visualizer-container {
+  width: 100%;
+  height: 90px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+#waveformCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+
+.spec-badge-box {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.8rem;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.spec-k {
+  font-size: 0.7rem;
+  color: var(--muted-foreground);
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+}
+
+.spec-v {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.spec-desc {
+  font-size: 0.7rem;
+  color: var(--muted-foreground);
+}
+
+.text-blue { color: #0284c7; }
+.text-purple { color: #4f46e5; }
+.text-amber { color: #d97706; }
+.text-green { color: #16a34a; }
+
+.status-callout {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.status-callout strong {
+  color: var(--foreground);
+}
+
+/* Code View */
+.code-viewer-container {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.code-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.copy-btn {
+  background: var(--background);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.copy-btn:hover {
+  background: var(--muted);
+  color: var(--foreground);
+  border-color: var(--primary);
+}
+
+.code-block {
+  padding: 1.25rem !important;
+  margin: 0 !important;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--foreground);
+  background: var(--code-bg) !important;
+  border: none !important;
+}
+
+.token-comment {
+  color: var(--muted-foreground);
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* Settings Form */
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.settings-field label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.settings-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--foreground);
+  text-transform: uppercase;
+}
+
+.settings-desc {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.settings-select,
+.settings-input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.82rem;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.settings-select:focus,
+.settings-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 6px;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.settings-btn {
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.settings-btn:hover {
+  opacity: 0.9;
+}  transition: opacity 0.15s ease;
+}
+
+.settings-btn:hover {
+  opacity: 0.9;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Bottom Control Bar                                                         */
+/* -------------------------------------------------------------------------- */
+.dialog-bottom-bar {
+  display: flex;
+  height: 52px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  background-color: var(--background);
+  padding: 0 1.25rem;
+}
+
+.text-input-group {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  border: none;
+  background-color: transparent;
+}
+
+.text-input-group:focus-within {
+  border: none;
+  box-shadow: none;
+}
+
+.text-input-field {
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.88rem;
+  color: var(--foreground);
+  outline: none;
+  font-family: inherit;
+}
+
+.text-input-field::placeholder {
+  color: #a1a1aa;
+}
+
+.input-addon-right {
+  display: flex;
+  align-items: center;
+  padding-right: 0.4rem;
+}
+
+.send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.send-btn:hover {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
+/* Audio Controls Group (Right side of bottom bar matching screenshot) */
+.audio-control-bar {
+  display: flex;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--background);
+  overflow: hidden;
+}
+
+.mic-button-wrapper {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.mic-toggle-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  height: 100%;
+  padding: 0 0.75rem;
+  cursor: pointer;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+}
+
+.mic-toggle-btn:hover {
+  background-color: var(--muted);
+}
+
+.mic-toggle-btn svg,
+.mic-toggle-btn canvas {
+  pointer-events: none;
+}
+
+/* Active Mic State: vibrant emerald green to denote live listening */
+.mic-toggle-btn[data-state="active"],
+.mic-toggle-btn.active {
+  color: #10b981;
+}
+
+.mic-toggle-btn[data-state="active"] #micIconNormal {
+  display: block !important;
+  color: #10b981 !important;
+}
+
+.mic-toggle-btn[data-state="active"] #micIconMuted {
+  display: none !important;
+}
+
+/* Muted Mic State: distinct warning red slashed icon and border */
+.mic-toggle-btn[data-state="muted"],
+.mic-toggle-btn.muted {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+  color: #ef4444 !important;
+  border: 1px solid rgba(239, 68, 68, 0.35) !important;
+}
+
+.mic-toggle-btn[data-state="muted"] #micIconNormal {
+  display: none !important;
+}
+
+.mic-toggle-btn[data-state="muted"] #micIconMuted {
+  display: block !important;
+  color: #ef4444 !important;
+}
+
+.control-divider {
+  height: 1rem;
+  width: 1px;
+  flex-shrink: 0;
+  background-color: var(--border);
+}
+
+/* Stop Button: Distinct active vs idle states */
+.interrupt-btn {
+  display: flex;
+  height: 100%;
+  width: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-foreground);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+}
+
+.interrupt-btn svg {
+  pointer-events: none;
+}
+
+.interrupt-btn:hover {
+  background-color: var(--muted);
+}
+
+/* Stop Button Idle State */
+.interrupt-btn[data-state="idle"] {
+  color: var(--muted-foreground);
+  opacity: 0.6;
+}
+
+.interrupt-btn[data-state="idle"] #stopIconInactive {
+  display: block !important;
+}
+
+.interrupt-btn[data-state="idle"] #stopIconActive {
+  display: none !important;
+}
+
+/* Stop Button Active State: Pulsing vibrant red stop button */
+.interrupt-btn[data-state="active"],
+.interrupt-btn.active {
+  color: #ef4444 !important;
+  background-color: rgba(239, 68, 68, 0.14) !important;
+  border: 1px solid rgba(239, 68, 68, 0.4) !important;
+  opacity: 1 !important;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.25);
+  animation: stop-pulse 1.5s infinite;
+}
+
+.interrupt-btn[data-state="active"] #stopIconInactive {
+  display: none !important;
+}
+
+.interrupt-btn[data-state="active"] #stopIconActive {
+  display: block !important;
+  color: #ef4444 !important;
+}
+
+.interrupt-btn[data-state="active"]:hover,
+.interrupt-btn.active:hover {
+  background-color: rgba(239, 68, 68, 0.24) !important;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
+}
+
+@keyframes stop-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.5);
+  }
+}
+
+.dropdown-trigger-btn {
+  display: flex;
+  height: 100%;
+  width: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-foreground);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dropdown-trigger-btn:hover {
+  color: var(--foreground);
+  background-color: var(--muted);
+}
+
+/* Audio Menu Popover */
+.audio-menu-popover {
+  position: fixed;
+  z-index: 1000;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  background-color: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.18), 0 0 1px 1px rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.popover-header {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--foreground);
+  text-transform: uppercase;
+}
+
+.popover-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.popover-section label {
+  font-size: 0.72rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted-foreground);
+}
+
+.popover-select,
+.popover-input {
+  padding: 0.5rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.popover-save-btn {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.popover-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 0.65rem;
+}
+
+.popover-danger-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.orb-test-speech-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-top: 0.35rem;
+}
+
+.orb-test-speech-btn:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-color: rgba(37, 99, 235, 0.4);
+}
+
+.popover-test-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.popover-test-btn:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Microphone Activation Banner                                               */
+/* -------------------------------------------------------------------------- */
+.mic-activation-banner {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(99, 102, 241, 0.12) 100%);
+  border-bottom: 1px solid rgba(37, 99, 235, 0.25);
+  padding: 0.65rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  animation: slideDownBanner 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 20;
+}
+
+@keyframes slideDownBanner {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.banner-pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #f59e0b;
+  box-shadow: 0 0 10px #f59e0b;
+  animation: pulse-dot 0.8s infinite;
+  flex-shrink: 0;
+}
+
+.banner-text {
+  font-size: 0.8rem;
+  color: var(--foreground);
+  line-height: 1.4;
+}
+
+.banner-text strong {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.banner-activate-btn {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+.banner-activate-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Bottom Bar Live Microphone Meter (VU Meter)                                */
+/* -------------------------------------------------------------------------- */
+.mic-input-meter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 0.75rem;
+  height: 2.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mic-input-meter-group.active {
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+.mic-input-meter-group.speaking {
+  border-color: #06b6d4;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.25);
+}
+
+.mic-meter-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mic-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #71717a;
+  transition: all 0.2s ease;
+}
+
+.mic-live-dot.active {
+  background: #22c55e;
+  box-shadow: none;
+}
+
+.mic-live-dot.speaking {
+  background: #06b6d4;
+  box-shadow: none;
+  animation: pulse-dot 0.5s infinite;
+}
+
+.mic-meter-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.15s ease;
+}
+
+.mic-input-meter-group.speaking .mic-meter-label {
+  color: #0891b2;
+}
+
+.mic-meter-bar-track {
+  width: 64px;
+  height: 6px;
+  background: var(--muted);
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.mic-meter-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #22c55e 0%, #38bdf8 65%, #f59e0b 88%, #ef4444 100%);
+  border-radius: 9999px;
+  transition: width 0.06s ease-out;
+}
+
+.mic-meter-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  min-width: 28px;
+  text-align: right;
+  transition: color 0.15s ease;
+}
+
+.mic-input-meter-group.speaking .mic-meter-pct {
+  color: var(--foreground);
+}
+
+/* Pulsing mic button state when user is speaking */
+.mic-toggle-btn.speaking {
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+  background-color: rgba(6, 182, 212, 0.12) !important;
+  color: #0891b2 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Real-Time Microphone Input Monitor Card (In Voice Orb View)                */
+/* -------------------------------------------------------------------------- */
+.mic-monitor-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  margin-top: 1.15rem;
+  transition: all 0.2s ease;
+}
+
+.mic-monitor-card.speaking {
+  border-color: rgba(6, 182, 212, 0.5);
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.12);
+}
+
+.mic-monitor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mic-monitor-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--foreground);
+  text-transform: uppercase;
+}
+
+.mic-stream-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+.stream-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #71717a;
+  transition: all 0.2s ease;
+}
+
+.mic-stream-badge[data-status="active"] .stream-dot {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.mic-stream-badge[data-status="active"] {
+  color: #16a34a;
+  border-color: rgba(34, 197, 94, 0.3);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.mic-stream-badge[data-status="speaking"] .stream-dot {
+  background: #06b6d4;
+  box-shadow: 0 0 10px #06b6d4;
+  animation: pulse-dot 0.6s infinite;
+}
+
+.mic-stream-badge[data-status="speaking"] {
+  color: #0891b2;
+  border-color: rgba(6, 182, 212, 0.4);
+  background: rgba(6, 182, 212, 0.08);
+}
+
+.mic-stream-badge[data-status="suspended"] .stream-dot {
+  background: #f59e0b;
+}
+
+.mic-stream-badge[data-status="suspended"] {
+  color: #d97706;
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.1);
+  cursor: pointer;
+}
+
+.mic-monitor-canvas-container {
+  width: 100%;
+  height: 48px;
+  background: var(--muted);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+#orbMicMonitorCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mic-prompt-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+html[data-theme="dark"] .mic-prompt-overlay {
+  background: rgba(18, 18, 21, 0.85);
+}
+
+.orb-enable-mic-btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mic-gauge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.gauge-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+}
+
+.gauge-track {
+  flex: 1;
+  height: 7px;
+  background: var(--muted);
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.gauge-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #22c55e 0%, #06b6d4 50%, #f59e0b 85%, #ef4444 100%);
+  border-radius: 9999px;
+  transition: width 0.06s ease-out;
+}
+
+.gauge-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--foreground);
+  min-width: 32px;
+  text-align: right;
+}
+
+.mic-monitor-info-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+  padding-top: 0.2rem;
+  border-top: 1px solid var(--border);
+}
+
+.monitor-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.monitor-k {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  letter-spacing: 0.04em;
+}
+
+.monitor-v {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Range input styling */
+.settings-range,
+.popover-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  outline: none;
+  cursor: pointer;
+}
+
+.settings-range::-webkit-slider-thumb,
+.popover-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.settings-range::-webkit-slider-thumb:hover,
+.popover-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.hidden {
+  display: none !important;
+}
