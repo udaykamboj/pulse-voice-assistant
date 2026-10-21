@@ -1,0 +1,21 @@
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime SQLite databases and user storage
+data/
+*.db
+*.db-journal
+
+# Secrets
+.env
+
+# Logs and test artifacts
+logs/
+*.log

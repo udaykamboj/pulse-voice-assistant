@@ -99,6 +99,8 @@ def create_voice_pipeline(
     config: AssistantConfig,
     custom_tts: Qwen3TTSService | None = None,
     custom_llm: Any | None = None,
+    session_id: str = "default_session",
+    app_state_getter: Any | None = None,
 ) -> tuple[PipelineWorker, LLMContext]:
     """Build and wire the end-to-end voice assistant pipeline.
 
@@ -106,12 +108,14 @@ def create_voice_pipeline(
         transport: Input/output audio transport (BrowserTransport, etc.).
         config: Assistant configuration parameters.
         custom_tts: Optional pre-initialized Qwen3TTSService.
-        custom_llm: Optional pre-initialized OpenRouterLLMService.
+        custom_llm: Optional pre-initialized LLM / Agent service.
+        session_id: Active session identifier for context and persistence.
+        app_state_getter: Optional callback returning live application state for tools.
 
     Returns:
         Tuple of (PipelineWorker, LLMContext).
     """
-    logger.info("Assembling voice assistant pipeline...")
+    logger.info(f"Assembling voice assistant pipeline (mode='{getattr(config, 'agent_mode', 'hybrid')}', session='{session_id}')...")
 
     # 1. Voice Activity Detection (VAD)
     # Calibrated for natural conversational turn-taking: requires confident human speech (0.85)
@@ -171,9 +175,21 @@ def create_voice_pipeline(
         assistant_params=LLMAssistantAggregatorParams(),
     )
 
-    # 4. OpenRouter LLM Service (OpenAI-compatible)
+    # 4. Agent Reasoning / LLM Service: Hybrid LightAgent or Baseline OpenRouter
     if custom_llm is not None:
         llm_service = custom_llm
+    elif getattr(config, "agent_mode", "hybrid") == "hybrid":
+        from src.agent import LightAgentVoiceService
+        llm_service = LightAgentVoiceService(
+            api_key=config.openrouter_api_key,
+            base_url=config.openrouter_base_url,
+            model=config.openrouter_model,
+            system_prompt=config.system_prompt,
+            session_id=session_id,
+            enable_fast_path=getattr(config, "enable_fast_path", True),
+            app_state_getter=app_state_getter,
+        )
+        logger.info(f"LightAgent Hybrid Voice Service initialized with model='{config.openrouter_model}'")
     else:
         from src.services.openrouter_llm_service import OpenRouterLLMService
         llm_service = OpenRouterLLMService(
@@ -181,7 +197,7 @@ def create_voice_pipeline(
             base_url=config.openrouter_base_url,
             model=config.openrouter_model,
         )
-    logger.info(f"OpenRouter LLM initialized with model='{config.openrouter_model}'")
+        logger.info(f"Baseline OpenRouter LLM initialized with model='{config.openrouter_model}'")
 
     # 5. Text-to-Speech (TTS) Service: Cartesia Sonic (ultra-low latency) or Qwen3-TTS (local)
     if custom_tts is not None:

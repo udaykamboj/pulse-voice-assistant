@@ -17,6 +17,10 @@ class AssistantConfig:
     openrouter_base_url: str = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
     openrouter_model: str = os.getenv("OPENROUTER_MODEL", "openai/gpt-oss-20b")
 
+    # Agent Architecture: 'hybrid' (Pipecat + LightAgent) or 'baseline' (Direct Pipecat)
+    agent_mode: str = os.getenv("AGENT_MODE", "hybrid")
+    enable_fast_path: bool = True
+
     # TTS Settings: 'cartesia' or 'qwen'
     tts_engine: str = os.getenv("TTS_ENGINE", "cartesia")
 

@@ -21,6 +21,7 @@ from src.pipeline import create_voice_pipeline
 from src.services.qwen_tts_service import Qwen3TTSService
 from src.web.browser_transport import BrowserTransport
 from qwen_tts import Qwen3TTSModel
+from uuid import uuid4
 import torch
 
 # Global shared model weights so neural weights stay resident in memory
@@ -92,9 +93,11 @@ async def get_config():
         _config.openrouter_api_key.strip()
         and _config.openrouter_api_key.strip() not in ("your_openrouter_api_key_here", "placeholder_openrouter_key")
     )
+    agent_mode = getattr(_config, "agent_mode", "hybrid")
     if _config.tts_engine == "cartesia":
         return {
-            "pipeline": "Moonshine + Groq GPT-OSS 20B + Cartesia Sonic",
+            "pipeline": f"Moonshine + {'LightAgent Hybrid' if agent_mode == 'hybrid' else 'Baseline OpenRouter'} + Cartesia Sonic",
+            "agent_mode": agent_mode,
             "stt_model": f"Moonshine ({_config.moonshine_model})",
             "llm_model": "Groq GPT-OSS 20B (openai/gpt-oss-20b)",
             "tts_model": f"Cartesia Sonic ({_config.cartesia_model})",
@@ -112,7 +115,8 @@ async def get_config():
             "has_openrouter_key": has_key,
         }
     return {
-        "pipeline": "Moonshine + OpenRouter + Qwen3-TTS",
+        "pipeline": f"Moonshine + {'LightAgent Hybrid' if agent_mode == 'hybrid' else 'Baseline OpenRouter'} + Qwen3-TTS",
+        "agent_mode": agent_mode,
         "stt_model": f"Moonshine ({_config.moonshine_model})",
         "llm_model": _config.openrouter_model,
         "tts_model": "Qwen3-TTS (0.6B)",
@@ -134,7 +138,7 @@ async def get_config():
 
 @app.post("/api/config")
 async def update_config(payload: dict):
-    """Update runtime configuration dynamically (TTS voice, etc.)."""
+    """Update runtime configuration dynamically (TTS voice, agent mode, etc.)."""
     global _config
     updated = {}
     if "voice" in payload or "qwen_voice" in payload:
@@ -146,6 +150,12 @@ async def update_config(payload: dict):
             _config.qwen_voice = voice
             updated["qwen_voice"] = voice
 
+    if "agent_mode" in payload:
+        mode = payload.get("agent_mode")
+        if mode in ("hybrid", "baseline"):
+            _config.agent_mode = mode
+            updated["agent_mode"] = mode
+
     return {"status": "ok", "updated": updated}
 
 
@@ -153,7 +163,8 @@ async def update_config(payload: dict):
 async def websocket_endpoint(websocket: WebSocket):
     """Handle interactive browser sessions over WebSocket."""
     await websocket.accept()
-    logger.info("New browser client connected via WebSocket.")
+    session_id = f"sess_{uuid4().hex[:10]}"
+    logger.info(f"New browser client connected via WebSocket (session='{session_id}').")
 
     # Initialize composite browser transport
     transport = BrowserTransport(websocket, sample_rate_out=_config.output_sample_rate)
@@ -169,11 +180,26 @@ async def websocket_endpoint(websocket: WebSocket):
             sample_rate=_config.output_sample_rate,
         )
 
+    # State getter callback for agent tools
+    def get_current_app_state():
+        return {
+            "status": "connected",
+            "session_id": session_id,
+            "agent_mode": getattr(_config, "agent_mode", "hybrid"),
+            "tts_engine": _config.tts_engine,
+            "voice": _config.cartesia_voice if _config.tts_engine == "cartesia" else _config.qwen_voice,
+            "model": _config.openrouter_model,
+            "input_sample_rate": _config.input_sample_rate,
+            "output_sample_rate": _config.output_sample_rate,
+        }
+
     # Build Pipecat pipeline
     worker, context = create_voice_pipeline(
         transport=transport,
         config=_config,
         custom_tts=session_tts,
+        session_id=session_id,
+        app_state_getter=get_current_app_state,
     )
     llm_instance = getattr(worker, "_llm_service", None)
     tts_instance = getattr(worker, "_tts_service", None)
