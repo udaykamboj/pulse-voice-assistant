@@ -1,0 +1,231 @@
+{
+  "kind": "screening_not_acceptance",
+  "minimum_sample_gate": false,
+  "timestamp": "2026-10-22T04:16:34.499769+00:00",
+  "rounds_per_type": 1,
+  "startup_warmups_not_live_turns": [],
+  "audio": "STT/TTS fixed 200ms assumptions; actual audio unmeasured",
+  "models": {
+    "minimax/minimax-m3.1-flash:free": {
+      "non_tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 0,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 1.086875,
+            "p95": 1.086875,
+            "max": 1.086875,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 2.678042,
+            "p95": 2.678042,
+            "max": 2.678042,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 1,
+            "p50": 2.40325,
+            "p95": 2.40325,
+            "max": 2.40325,
+            "variance": 0.0
+          },
+          "sentence_filter": {
+            "n": 4,
+            "p50": 0.162125,
+            "p95": 0.585333,
+            "max": 0.585333,
+            "variance": 0.0353174755626875
+          },
+          "first_token_from_request": {
+            "n": 1,
+            "p50": 3017.928708,
+            "p95": 3017.928708,
+            "max": 3017.928708,
+            "variance": 0.0
+          },
+          "first_text_from_request": {
+            "n": 1,
+            "p50": 3017.931416,
+            "p95": 3017.931416,
+            "max": 3017.931416,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 3208.84075,
+            "p95": 3208.84075,
+            "max": 3208.84075,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 3209.4525,
+            "p95": 3209.4525,
+            "max": 3209.4525,
+            "variance": 0.0
+          },
+          "estimated_speech_to_content_audio": {
+            "n": 1,
+            "p50": 3609.453416,
+            "p95": 3609.453416,
+            "max": 3609.453416,
+            "variance": 0.0
+          },
+          "estimated_speech_to_first_audio": {
+            "n": 1,
+            "p50": 3609.453416,
+            "p95": 3609.453416,
+            "max": 3609.453416,
+            "variance": 0.0
+          },
+          "round_trip_1_first_token_ms": {
+            "n": 1,
+            "p50": 3010.54525,
+            "p95": 3010.54525,
+            "max": 3010.54525,
+            "variance": 0.0
+          },
+          "round_trip_1_first_text_ms": {
+            "n": 1,
+            "p50": 3010.54525,
+            "p95": 3010.54525,
+            "max": 3010.54525,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 4150.273541,
+            "p95": 4150.273541,
+            "max": 4150.273541,
+            "variance": 0.0
+          }
+        }
+      },
+      "tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 0,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 0.743417,
+            "p95": 0.743417,
+            "max": 0.743417,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 3.917542,
+            "p95": 3.917542,
+            "max": 3.917542,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 2,
+            "p50": 6.40075,
+            "p95": 7.911209,
+            "max": 7.911209,
+            "variance": 2.281486390681
+          },
+          "sentence_filter": {
+            "n": 2,
+            "p50": 0.062875,
+            "p95": 0.072583,
+            "max": 0.072583,
+            "variance": 9.424526399999996e-05
+          },
+          "first_token_from_request": {
+            "n": 1,
+            "p50": 1128.827625,
+            "p95": 1128.827625,
+            "max": 1128.827625,
+            "variance": 0.0
+          },
+          "first_text_from_request": {
+            "n": 1,
+            "p50": 2180.368334,
+            "p95": 2180.368334,
+            "max": 2180.368334,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 2255.217,
+            "p95": 2255.217,
+            "max": 2255.217,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 2255.294667,
+            "p95": 2255.294667,
+            "max": 2255.294667,
+            "variance": 0.0
+          },
+          "local_ack_request_from_request": {
+            "n": 1,
+            "p50": 1150.517625,
+            "p95": 1150.517625,
+            "max": 1150.517625,
+            "variance": 0.0
+          },
+          "estimated_speech_to_content_audio": {
+            "n": 1,
+            "p50": 2655.295459,
+            "p95": 2655.295459,
+            "max": 2655.295459,
+            "variance": 0.0
+          },
+          "estimated_speech_to_first_audio": {
+            "n": 1,
+            "p50": 1350.517625,
+            "p95": 1350.517625,
+            "max": 1350.517625,
+            "variance": 0.0
+          },
+          "round_trip_1_first_token_ms": {
+            "n": 1,
+            "p50": 1117.090125,
+            "p95": 1117.090125,
+            "max": 1117.090125,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 1152.291583,
+            "p95": 1152.291583,
+            "max": 1152.291583,
+            "variance": 0.0
+          },
+          "round_trip_2_first_token_ms": {
+            "n": 1,
+            "p50": 1016.305709,
+            "p95": 1016.305709,
+            "max": 1016.305709,
+            "variance": 0.0
+          },
+          "round_trip_2_first_text_ms": {
+            "n": 1,
+            "p50": 1016.305709,
+            "p95": 1016.305709,
+            "max": 1016.305709,
+            "variance": 0.0
+          },
+          "round_trip_2_total_ms": {
+            "n": 1,
+            "p50": 1178.978792,
+            "p95": 1178.978792,
+            "max": 1178.978792,
+            "variance": 0.0
+          }
+        }
+      }
+    }
+  }
+}

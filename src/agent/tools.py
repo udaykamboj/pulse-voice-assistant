@@ -86,6 +86,22 @@ def _safe_eval_node(node):
         raise ValueError(f"Unsupported expression node: {type(node)}")
 
 
+SUPPORTED_CARTESIA_VOICES = {
+    "parker": {"id": "30894953-bcce-41fe-892c-15ce19c843ff", "gender": "male", "name": "Parker", "desc": "Supportive Pal (Warm & Friendly)"},
+    "katie": {"id": "f786b574-daa5-4673-aa0c-cbe3e8534c02", "gender": "female", "name": "Katie", "desc": "Friendly Fixer (Clear & Articulate)"},
+    "max": {"id": "3945925b-9143-4b7d-9ab5-cc4878001106", "gender": "male", "name": "Max", "desc": "Conversational Support (Engaging)"},
+    "brooke": {"id": "e07c00bc-4134-4eae-9ea4-1a55fb45746b", "gender": "female", "name": "Brooke", "desc": "Confident & Warm"},
+    "gareth": {"id": "3a01612e-07da-4a85-bba8-ce10481df477", "gender": "male", "name": "Gareth", "desc": "Conversational Specialist"},
+    "harlow": {"id": "6c756032-11c3-4be8-a120-74f9673fb700", "gender": "female", "name": "Harlow", "desc": "Warm Professional"},
+    "sarah": {"id": "694f9389-aac1-45b6-b726-9d9369183238", "gender": "female", "name": "Sarah", "desc": "Calm & Mindful"},
+    "alaric": {"id": "87748186-23bb-4158-a1eb-332911b0b708", "gender": "male", "name": "Alaric", "desc": "Wise & Expressive"},
+}
+
+SUPPORTED_QWEN_VOICES = [
+    "serena", "vivian", "aiden", "ryan", "eric", "dylan", "uncle_fu", "ono_anna", "sohee"
+]
+
+
 class ToolFactory:
     """Creates state-bound, validated tools conforming to LightAgent tool_info conventions."""
 
@@ -96,12 +112,14 @@ class ToolFactory:
         session_context_manager: SessionContextManager,
         session_id_getter: Callable[[], str],
         app_state_getter: Optional[Callable[[], Dict[str, Any]]] = None,
+        voice_updater: Optional[Callable[[str], Any]] = None,
     ):
         self.kb = knowledge_base
         self.user_profile = user_profile_manager
         self.sessions = session_context_manager
         self.get_session_id = session_id_getter
         self.get_app_state = app_state_getter or (lambda: {"status": "active"})
+        self.voice_updater = voice_updater
 
     def create_tools(self) -> List[Callable]:
         """Construct and return all validated tools."""
@@ -134,11 +152,16 @@ class ToolFactory:
             state = self.get_app_state()
             session_id = self.get_session_id()
             state["session_id"] = session_id
-            return f"Application State: {state}"
+            state["interface"] = "Interactive 3D Voice Orb with real-time frequency reactivity"
+            state["pipeline"] = "Pipecat + LightAgent Hybrid Architecture"
+            state["vad"] = "Silero VAD (confidence=0.7, speech_threshold=120ms)"
+            state.setdefault("stt", "WhisperKit large-v3 (on-device live STT)")
+            state["tts"] = f"Cartesia Sonic (active voice: {self.user_profile.get_preference('voice', 'Parker')})"
+            return f"Application State & Telemetry: {state}"
 
         get_application_state.tool_info = {
             "tool_name": "get_application_state",
-            "tool_description": "Check current real-time voice assistant telemetry, active voice, and audio status.",
+            "tool_description": "Check current real-time voice assistant telemetry, active voice timbre, and audio status.",
             "tool_params": [],
         }
 
@@ -226,6 +249,79 @@ class ToolFactory:
             ],
         }
 
+        # 8. Dynamic Voice Switching Tool
+        def set_assistant_voice(voice_name: str) -> str:
+            """Dynamically switch the assistant's speech voice timbre (e.g., Parker, Katie, Max, Brooke, Gareth, Harlow, Sarah, Alaric, or female/male)."""
+            query = voice_name.strip().lower()
+            matched_id = None
+            matched_name = None
+
+            # 1. Exact or partial match in Cartesia voices
+            if query in SUPPORTED_CARTESIA_VOICES:
+                v = SUPPORTED_CARTESIA_VOICES[query]
+                matched_id = v["id"]
+                matched_name = v["name"]
+            else:
+                for key, v in SUPPORTED_CARTESIA_VOICES.items():
+                    if key in query or v["name"].lower() in query:
+                        matched_id = v["id"]
+                        matched_name = v["name"]
+                        break
+
+            # 2. Match by gender preference if not matched by name
+            if not matched_id:
+                if any(w in query for w in ("female", "woman", "girl")):
+                    v = SUPPORTED_CARTESIA_VOICES["katie"]
+                    matched_id = v["id"]
+                    matched_name = v["name"]
+                elif any(w in query for w in ("male", "man", "boy")):
+                    v = SUPPORTED_CARTESIA_VOICES["parker"]
+                    matched_id = v["id"]
+                    matched_name = v["name"]
+                elif query in [v.lower() for v in SUPPORTED_QWEN_VOICES]:
+                    matched_id = query
+                    matched_name = query.capitalize()
+
+            if not matched_id:
+                available = ", ".join(v["name"] for v in SUPPORTED_CARTESIA_VOICES.values())
+                return f"Could not find voice matching '{voice_name}'. Available voices are: {available}."
+
+            # 3. Call pipeline voice updater callback if registered
+            if self.voice_updater:
+                try:
+                    res = self.voice_updater(matched_id)
+                    if hasattr(res, "__await__"):
+                        import asyncio
+                        try:
+                            loop = asyncio.get_running_loop()
+                            asyncio.run_coroutine_threadsafe(res, loop)
+                        except RuntimeError:
+                            asyncio.run(res)
+                except Exception as e:
+                    logger.error(f"Failed to update voice via callback: {e}")
+
+            # 4. Remember active voice preference
+            self.user_profile.set_preference("voice", matched_name)
+            return f"Voice successfully switched to {matched_name}. Spoken responses will now use {matched_name}'s voice."
+
+        set_assistant_voice.tool_info = {
+            "tool_name": "set_assistant_voice",
+            "tool_description": (
+                "Change the assistant's speaking voice timbre and persona. "
+                "Supported voices include Parker (warm male), Katie (clear female), Max (engaging male), "
+                "Brooke (confident female), Gareth (conversational male), Harlow (professional female), "
+                "Sarah (calm female), and Alaric (expressive male)."
+            ),
+            "tool_params": [
+                {
+                    "name": "voice_name",
+                    "type": "string",
+                    "description": "Name or style of desired voice (e.g. 'Katie', 'Parker', 'Sarah', or 'female'/'male')",
+                    "required": True,
+                }
+            ],
+        }
+
         return [
             search_knowledge_base,
             get_application_state,
@@ -234,6 +330,7 @@ class ToolFactory:
             save_user_preference,
             get_user_preferences,
             recall_earlier_conversation,
+            set_assistant_voice,
         ]
 
 
@@ -243,6 +340,7 @@ def create_agent_tools(
     session_context_manager: SessionContextManager,
     session_id_getter: Callable[[], str],
     app_state_getter: Optional[Callable[[], Dict[str, Any]]] = None,
+    voice_updater: Optional[Callable[[str], Any]] = None,
 ) -> List[Callable]:
     """Helper to instantiate all standard agent tools."""
     factory = ToolFactory(
@@ -251,5 +349,6 @@ def create_agent_tools(
         session_context_manager=session_context_manager,
         session_id_getter=session_id_getter,
         app_state_getter=app_state_getter,
+        voice_updater=voice_updater,
     )
     return factory.create_tools()

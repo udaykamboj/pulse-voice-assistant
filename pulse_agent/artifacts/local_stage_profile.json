@@ -1,0 +1,29 @@
+{
+  "model_calls": 0,
+  "fixture_outputs": false,
+  "real_local_stage_measurements": {
+    "context_build": {
+      "n": 100,
+      "p50": 0.1549585,
+      "p95": 0.241167,
+      "max": 0.551459,
+      "variance": 0.0028948697989356004
+    },
+    "retrieval": {
+      "n": 100,
+      "p50": 1.1710215000000002,
+      "p95": 2.108792,
+      "max": 2.56825,
+      "variance": 0.08286523124238909
+    },
+    "hook": {
+      "n": 100,
+      "p50": 2.1009374999999997,
+      "p95": 2.840792,
+      "max": 3.819625,
+      "variance": 0.1129524892658564
+    }
+  },
+  "cold_index_ms": 21.061458,
+  "note": "CPU stages only, no provider calls; all 100 samples retained."
+}

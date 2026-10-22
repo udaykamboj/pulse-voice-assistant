@@ -1,0 +1,22 @@
+{
+  "synthetic_only": true,
+  "route": "localhost_voice_websocket",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "events": [
+    {
+      "type": "response_start",
+      "elapsed_ms": 99.114
+    },
+    {
+      "type": "error",
+      "elapsed_ms": 544.333,
+      "code": "free_daily_quota",
+      "message": "The free model's daily request limit has been reached. Replies are unavailable until its quota resets."
+    },
+    {
+      "type": "response_end",
+      "elapsed_ms": 544.645
+    }
+  ],
+  "ended": true
+}

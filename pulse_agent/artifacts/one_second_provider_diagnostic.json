@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-10-22T00:48:25.319603+00:00",
+  "status": "blocked",
+  "error_type": "PermissionDeniedError",
+  "http_status": 403,
+  "provider_message": "Key limit exceeded (total limit). Manage it using [key settings URL omitted] $0.01 of $0.01 used; does not reset.",
+  "synthetic_only": true
+}

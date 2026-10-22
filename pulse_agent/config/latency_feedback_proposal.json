@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "status": "declined_by_user",
+  "trigger": "user_speech_ended",
+  "source": "application_local_asset",
+  "asset_id": "pulse_request_received",
+  "text": "I'm with you.",
+  "completion_claim": false,
+  "counts_as_model_answer": false,
+  "purpose": "Immediate feedback while the complete agent continues; does not claim the model answered within one second.",
+  "authority": "User said no: make the actual answer faster."
+}

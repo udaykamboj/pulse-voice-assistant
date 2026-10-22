@@ -13,6 +13,9 @@ from contextlib import asynccontextmanager
 from typing import Any
 from loguru import logger
 from openai import AuthenticationError, APIStatusError
+from pulse_agent.runtime.free_only import require_free, free_body
+from pulse_agent.runtime.provider import MODEL_PROFILES
+from src.services.english_only import english_request
 
 from pipecat.frames.frames import (
     Frame,
@@ -40,15 +43,17 @@ class OpenRouterLLMService(OpenAILLMService):
         *,
         api_key: str,
         base_url: str = "https://openrouter.ai/api/v1",
-        model: str = "minimax/minimax-m3.1-flash:free",
+        model: str = "nvidia/nemotron-3.5-lightning:free",
         **kwargs: Any,
     ):
+        require_free(base_url, model)
+        self._pulse_model, self._pulse_base_url = model, base_url
         self._raw_api_key = (api_key or "").strip()
         client_key = self._raw_api_key if self.has_valid_key() else "placeholder_openrouter_key"
 
         headers = kwargs.pop("default_headers", {})
         headers.setdefault("HTTP-Referer", "https://github.com/pipecat-ai/pipecat")
-        headers.setdefault("X-Title", "Pipecat-Moonshine-Qwen3-Assistant")
+        headers.setdefault("X-Title", "Pipecat-WhisperKit-Qwen3-Assistant")
 
         super().__init__(
             api_key=client_key,
@@ -59,14 +64,11 @@ class OpenRouterLLMService(OpenAILLMService):
         )
 
     def build_chat_completion_params(self, params_from_context: Any) -> dict:
-        """Build parameters for chat completion request with Groq LPU routing and reasoning completely excluded."""
+        """Use supported reasoning controls and enforce zero-priced routing."""
         params = super().build_chat_completion_params(params_from_context)
-        # Exclude reasoning completely so the model never streams internal scratchpad monologues
-        params["extra_body"] = {
-            "reasoning": {"effort": "low", "exclude": True},
-            "provider": {"order": ["Groq"], "allow_fallbacks": True},
-        }
-        return params
+        params["extra_body"] = free_body(self._pulse_base_url, self._pulse_model, params.get("extra_body"))
+        params["extra_body"].update(MODEL_PROFILES.get(self._pulse_model, {}))
+        return english_request(params)
 
 
     def has_valid_key(self) -> bool:

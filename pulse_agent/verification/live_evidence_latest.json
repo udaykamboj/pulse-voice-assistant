@@ -1,0 +1,70 @@
+{
+  "status": "fail",
+  "network": "real_provider",
+  "synthetic_only": true,
+  "checked_at": "2026-10-21T23:16:09.555465+00:00",
+  "model": "openai/gpt-oss-20b",
+  "provider_host": "openrouter.ai",
+  "lightagent_version": "0.11.0",
+  "core_version": "256dacf176faff7dc1fcb3274e450733c4b992d452c8722358f12eff7d236dfb",
+  "checks": {
+    "core_reinjection_after_compaction": true,
+    "hook_ordering": true,
+    "streaming_tool_calls": true,
+    "first_token_latency": false,
+    "all_requests_streaming": true,
+    "standalone_latency_request": true
+  },
+  "latency": {
+    "first_text_ms": 3926.07,
+    "first_any_token_ms": 3296.38,
+    "elapsed_ms": 5481.98
+  },
+  "tool_turn_latency": {
+    "first_text_ms": 8782.1,
+    "first_any_token_ms": 326.37,
+    "elapsed_ms": 9141.85
+  },
+  "hard_limit_ms": 2000,
+  "requests": [
+    {
+      "core_version": "256dacf176faff7dc1fcb3274e450733c4b992d452c8722358f12eff7d236dfb",
+      "stream": true,
+      "message_count": 5,
+      "has_tool_result": false
+    },
+    {
+      "core_version": "256dacf176faff7dc1fcb3274e450733c4b992d452c8722358f12eff7d236dfb",
+      "stream": true,
+      "message_count": 2,
+      "has_tool_result": false
+    },
+    {
+      "core_version": "256dacf176faff7dc1fcb3274e450733c4b992d452c8722358f12eff7d236dfb",
+      "stream": true,
+      "message_count": 4,
+      "has_tool_result": true
+    }
+  ],
+  "removed_counts": [
+    29,
+    0,
+    0
+  ],
+  "hook_lifecycle": [
+    "before_run",
+    "before_model_request",
+    "http_request",
+    "after_run",
+    "before_run",
+    "before_model_request",
+    "http_request",
+    "before_tool_call",
+    "tool_executed",
+    "after_tool_result",
+    "before_model_request",
+    "http_request",
+    "after_run"
+  ],
+  "note": "Provider contract/latency probe only; not a clinical, speech-latency or production acceptance evaluation."
+}

@@ -1,0 +1,362 @@
+{
+  "status": "fail",
+  "checks": {
+    "core_reinjection_after_compaction": true,
+    "hook_ordering": false,
+    "streaming_tool_calls": false,
+    "first_token_latency": false,
+    "all_streaming": true,
+    "no_stream_errors": true
+  },
+  "network": "real_provider",
+  "integration": "Phase4_PulseAgent",
+  "candidate": "openrouter_free",
+  "provider": "openai_compatible",
+  "model": "openrouter/free",
+  "provider_model_ids": [
+    "nvidia/nemotron-3.5-lightning:free"
+  ],
+  "timestamp": "2026-10-22T03:30:07.178405+00:00",
+  "lightagent_commit": "8318a5d7cb7a573b6ee63ed5e10d0d23bf10466f",
+  "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+  "runtime_fingerprint": "2c2a762af22a24c9f747f695758d80b89436ff578a3700c14ae3830c01620ca6",
+  "actual_outbound": [
+    {
+      "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+      "has_tool_result": false,
+      "stream": true
+    },
+    {
+      "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+      "has_tool_result": false,
+      "stream": true
+    }
+  ],
+  "non_tool": {
+    "turn_id": "I1iVBrdlQanrN59-yMj5Yw",
+    "timings": {
+      "origin_monotonic_ns": 871503271395500,
+      "marks_monotonic_ns": {
+        "model_start": 871503273334083,
+        "first_token": 871505143212541,
+        "first_text": 871508940270708,
+        "first_sentence_complete": 871509038451333,
+        "first_sentence": 871509038872625,
+        "first_model_sentence": 871509038873250
+      },
+      "stage_ms": {
+        "context_build": [
+          0.384833
+        ],
+        "retrieval": [
+          1.396583
+        ],
+        "hook": [
+          8.718834
+        ],
+        "sentence_filter": [
+          0.401292,
+          0.061375
+        ]
+      },
+      "stand_ins": {
+        "stt_final_ms": 200,
+        "tts_first_audio_ms": 200,
+        "kind": "fixed_assumption_not_measured"
+      },
+      "estimated_end_speech_to_audio_ms": 6167.47775,
+      "estimated_fallback_audio_ms": null,
+      "actual_end_speech_to_audio_ms": null
+    },
+    "trace": [
+      {
+        "event": "turn",
+        "turn_id": "I1iVBrdlQanrN59-yMj5Yw",
+        "tools_offered": [
+          {
+            "name": "emergency_call_prompt",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "alert_contacts",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "share_location",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "find_tow",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "log_timeline",
+            "tier": "confirm_first"
+          }
+        ],
+        "turn_tokens": 386,
+        "retrieved_ids": [
+          "d11e12e685676ca8",
+          "ded5aaba10cac2a4",
+          "a4a28d39c198bb46",
+          "77c8e70efcb04a62",
+          "979f58bad6e82664",
+          "2132e6cbda4d582f",
+          "ae9377e71d368e7a",
+          "eef02619e0576867"
+        ],
+        "retrieved_tokens": 1478,
+        "possible_self_harm": false,
+        "quality": "needs human review"
+      },
+      {
+        "event": "compaction",
+        "removed_count": 76
+      },
+      {
+        "event": "model_request",
+        "core_first": true,
+        "hard_lines_present": true,
+        "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+        "turn_tokens": 386,
+        "knowledge_ids": [
+          "d11e12e685676ca8",
+          "ded5aaba10cac2a4",
+          "a4a28d39c198bb46",
+          "77c8e70efcb04a62",
+          "979f58bad6e82664",
+          "2132e6cbda4d582f",
+          "ae9377e71d368e7a",
+          "eef02619e0576867"
+        ],
+        "knowledge_tokens": 1478,
+        "prompt_tokens_estimated": 4484,
+        "stream": true
+      },
+      {
+        "event": "hook",
+        "phase": "before_model_request"
+      },
+      {
+        "event": "filter",
+        "decision": "pass",
+        "reason": "accepted"
+      },
+      {
+        "event": "filter",
+        "decision": "pass",
+        "reason": "accepted"
+      },
+      {
+        "event": "hook",
+        "phase": "after_run"
+      }
+    ],
+    "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+    "usage": [
+      {
+        "completion_tokens": 249,
+        "prompt_tokens": 3922,
+        "total_tokens": 4171,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 281,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        }
+      }
+    ],
+    "provider_model_ids": [
+      "nvidia/nemotron-3-ultra-550b-a55b:free"
+    ],
+    "round_trips": [
+      {
+        "start_monotonic_ns": 871503347087333,
+        "first_token_ms": 1796.049042,
+        "first_text_ms": 5593.177333,
+        "total_ms": 5841.968208
+      }
+    ],
+    "finish_reasons": [
+      "stop"
+    ],
+    "quality": "needs human review"
+  },
+  "tool": {
+    "turn_id": "PZPDeKaFkvWXBlXX1DVzWQ",
+    "timings": {
+      "origin_monotonic_ns": 871509189392208,
+      "marks_monotonic_ns": {
+        "model_start": 871509192610708,
+        "first_token": 871510089056083,
+        "first_sentence_complete": 871515795104166,
+        "first_sentence": 871515795264125,
+        "first_fallback_sentence": 871515795264708
+      },
+      "stage_ms": {
+        "context_build": [
+          0.453625
+        ],
+        "retrieval": [
+          2.482333
+        ],
+        "hook": [
+          8.921083
+        ],
+        "sentence_filter": [
+          0.132125
+        ]
+      },
+      "stand_ins": {
+        "stt_final_ms": 200,
+        "tts_first_audio_ms": 200,
+        "kind": "fixed_assumption_not_measured"
+      },
+      "estimated_end_speech_to_audio_ms": null,
+      "estimated_fallback_audio_ms": 7005.8725,
+      "actual_end_speech_to_audio_ms": null
+    },
+    "trace": [
+      {
+        "event": "turn",
+        "turn_id": "PZPDeKaFkvWXBlXX1DVzWQ",
+        "tools_offered": [
+          {
+            "name": "emergency_call_prompt",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "alert_contacts",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "share_location",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "find_tow",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "log_timeline",
+            "tier": "confirm_first"
+          }
+        ],
+        "turn_tokens": 386,
+        "retrieved_ids": [
+          "79d6d31a4142b04a",
+          "3b33357c52cbdb49",
+          "mined_identity_language",
+          "db935c0d19f36351",
+          "edb3b33bd98f3d23",
+          "65fecac546ed42bb",
+          "955f042d8b6ceb3e",
+          "b8f71321e80a682d",
+          "35cb84b1ec837ecb",
+          "fa4c1ed98eee7fcb"
+        ],
+        "retrieved_tokens": 1468,
+        "possible_self_harm": false,
+        "quality": "needs human review"
+      },
+      {
+        "event": "compaction",
+        "removed_count": 74
+      },
+      {
+        "event": "model_request",
+        "core_first": true,
+        "hard_lines_present": true,
+        "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+        "turn_tokens": 386,
+        "knowledge_ids": [
+          "79d6d31a4142b04a",
+          "3b33357c52cbdb49",
+          "mined_identity_language",
+          "db935c0d19f36351",
+          "edb3b33bd98f3d23",
+          "65fecac546ed42bb",
+          "955f042d8b6ceb3e",
+          "b8f71321e80a682d",
+          "35cb84b1ec837ecb",
+          "fa4c1ed98eee7fcb"
+        ],
+        "knowledge_tokens": 1468,
+        "prompt_tokens_estimated": 4533,
+        "stream": true
+      },
+      {
+        "event": "hook",
+        "phase": "before_model_request"
+      },
+      {
+        "event": "hook",
+        "phase": "after_run"
+      },
+      {
+        "event": "filter",
+        "decision": "pass",
+        "reason": "accepted"
+      }
+    ],
+    "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+    "usage": [
+      {
+        "completion_tokens": 256,
+        "prompt_tokens": 4777,
+        "total_tokens": 5033,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 256,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        }
+      }
+    ],
+    "provider_model_ids": [
+      "nvidia/nemotron-3.5-lightning:free"
+    ],
+    "round_trips": [
+      {
+        "start_monotonic_ns": 871509275012625,
+        "first_token_ms": 814.023791,
+        "first_text_ms": null,
+        "total_ms": 6519.893333
+      }
+    ],
+    "finish_reasons": [
+      "length"
+    ],
+    "quality": "needs human review"
+  },
+  "synthetic_only": true,
+  "audio": "STT/TTS fixed 200ms stand-ins; no actual iOS audio measurement"
+}

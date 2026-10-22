@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-10-21T23:18:01.989798+00:00",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/make -C pulse_agent build test",
+  "local_tests": {
+    "run": 29,
+    "failures": 0,
+    "errors": 0,
+    "original_checkpoint1_probes": 17
+  },
+  "source_fingerprint_gate": {
+    "files": 39,
+    "version": "0.11.0",
+    "passed": true
+  },
+  "core_version": "256dacf176faff7dc1fcb3274e450733c4b992d452c8722358f12eff7d236dfb",
+  "core_tokens": 1865,
+  "mini_tokens": 416,
+  "real_provider_latest": {
+    "artifact": "verification/live_evidence_latest.json",
+    "status": "fail",
+    "checks": {
+      "core_reinjection_after_compaction": true,
+      "hook_ordering": true,
+      "streaming_tool_calls": true,
+      "first_token_latency": false,
+      "all_requests_streaming": true,
+      "standalone_latency_request": true
+    },
+    "first_text_ms": 3926.07
+  },
+  "checkpoint4_prerequisite": "blocked: first_token_latency",
+  "checkpoint": "stopped at 3; skills audit awaiting approval",
+  "runtime_retention_enforced": false
+}

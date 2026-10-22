@@ -1,7 +1,7 @@
 """End-to-End Verification Test for the Pipecat Voice Assistant.
 
 Tests all components:
-1. Moonshine STT: Transcribes audio speech accurately and with low latency.
+1. WhisperKit STT: Transcribes audio speech accurately and with low latency.
 2. Qwen3-TTS: Generates expressive speech at 24kHz using Apple Silicon MPS / CPU.
 3. OpenRouter LLM: Streams conversational responses via OpenAI-compatible API.
 4. Pipeline & Interruption: Verifies frame flow, turn-taking, and smooth barge-in cancellation.
@@ -41,7 +41,7 @@ from pipecat.processors.aggregators.llm_response_universal import (
 )
 from pipecat.processors.audio.vad_processor import VADProcessor
 from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
-from pipecat.services.moonshine.stt import MoonshineSTTService
+from src.services.whisperkit_stt import WhisperKitSTTService
 from pipecat.services.openai.llm import OpenAILLMService
 from pipecat.transcriptions.language import Language
 from pipecat.transports.base_input import BaseInputTransport
@@ -125,15 +125,11 @@ class MockLLMProcessor(FrameProcessor):
             await self.push_frame(LLMFullResponseEndFrame())
 
 
-async def test_moonshine_standalone():
-    """Verify Moonshine STT transcribes speech accurately."""
-    logger.info("=== 1. Testing Moonshine STT Standalone ===")
-    stt = MoonshineSTTService(
-        settings=MoonshineSTTService.Settings(
-            model="tiny",
-            language=Language.EN,
-        )
-    )
+async def test_whisperkit_standalone():
+    """Verify WhisperKit STT transcribes speech accurately."""
+    logger.info("=== 1. Testing WhisperKit STT Standalone ===")
+    stt = WhisperKitSTTService()
+    await stt._client.start()
 
     # Generate a simple 1-second 440Hz test audio segment
     sr = 16000
@@ -145,9 +141,10 @@ async def test_moonshine_standalone():
     frames = []
     async for frame in stt.run_stt(tone):
         frames.append(frame)
+    await stt._client.close()
     elapsed = time.time() - t0
-    logger.info(f"Moonshine executed in {elapsed:.3f}s, generated {len(frames)} frames.")
-    logger.info("Moonshine STT Standalone PASSED\n")
+    logger.info(f"WhisperKit executed in {elapsed:.3f}s, generated {len(frames)} frames.")
+    logger.info("WhisperKit STT Standalone PASSED\n")
 
 
 async def test_qwen_tts_standalone():
@@ -198,11 +195,8 @@ async def test_end_to_end_pipeline():
     )
     vad_processor = VADProcessor(vad_analyzer=vad_analyzer)
 
-    stt_service = MoonshineSTTService(
-        settings=MoonshineSTTService.Settings(
-            model=config.moonshine_model,
-            language=Language.EN,
-        )
+    stt_service = WhisperKitSTTService(
+        model=config.whisperkit_model, language=config.whisperkit_language,
     )
 
     context = LLMContext(
@@ -272,10 +266,10 @@ async def test_end_to_end_pipeline():
         audio_pcm = data.tobytes()
 
         logger.info(f"Feeding {len(audio_pcm)} bytes of speech audio into input transport...")
-        # Stream audio through VAD and Moonshine
+        # Stream audio through VAD and WhisperKit
         await input_transport.feed_audio(audio_pcm, sample_rate=config.input_sample_rate)
 
-        # Allow time for VAD stop detection and Moonshine transcription
+        # Allow time for VAD stop detection and WhisperKit transcription
         await asyncio.sleep(1.0)
 
     # 2. Test direct TTS response turn through pipeline
@@ -312,7 +306,7 @@ async def test_end_to_end_pipeline():
 
 async def main():
     logger.info("Starting Voice Assistant Test Suite...\n")
-    await test_moonshine_standalone()
+    await test_whisperkit_standalone()
     await test_qwen_tts_standalone()
     await test_end_to_end_pipeline()
     logger.info("ALL TESTS PASSED SUCCESSFULLY! The pipeline is completely functional.")

@@ -1,0 +1,30 @@
+{
+  "streaming_required": true,
+  "nonstream_with_context_budget_enabled": false,
+  "tree_of_thought": false,
+  "self_learning": false,
+  "auto_discover_skills": false,
+  "filter_tools": false,
+  "max_model_iterations": 3,
+  "sentence_filter_location": "speech_pipeline_before_tts",
+  "output_guardrails_for_streamed_speech": false,
+  "budgets": {
+    "core_max_tokens": 2500,
+    "turn_max_tokens": 800,
+    "knowledge_max_tokens": 1500,
+    "total_instruction_max_tokens": 5000,
+    "mini_max_tokens_exclusive": 600,
+    "max_retrieved_examples": 2
+  },
+  "latency_targets_ms": {
+    "non_tool_first_audio_p95_exclusive": 1000,
+    "tool_first_audio_p95_exclusive": 1000,
+    "every_message_first_audio_exclusive": 1000,
+    "context_build_exclusive": 10,
+    "retrieval_exclusive": 10,
+    "hook_exclusive": 5,
+    "sentence_filter_exclusive": 5,
+    "stt_fixed_stand_in": 200,
+    "tts_fixed_stand_in": 200
+  }
+}

@@ -1,8 +1,11 @@
 """Configuration management for the Voice Assistant."""
 
 import os
+import json
+from pathlib import Path
 from dataclasses import dataclass
 from dotenv import load_dotenv
+from pulse_agent.runtime.settings import environment
 
 # Load variables from .env file if present
 load_dotenv()
@@ -13,12 +16,16 @@ class AssistantConfig:
     """Settings for the real-time AI voice assistant."""
 
     # OpenRouter LLM Settings
-    openrouter_api_key: str = os.getenv("OPENROUTER_API_KEY", "")
+    openrouter_api_key: str = environment().get("PULSE_API_KEY") or os.getenv("OPENROUTER_API_KEY", "")
     openrouter_base_url: str = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
-    openrouter_model: str = os.getenv("OPENROUTER_MODEL", "openai/gpt-oss-20b")
+    # Share Pulse's explicit free-model selection; the legacy paid environment
+    # value must not silently override the user's free-only requirement.
+    openrouter_model: str = os.getenv("PULSE_MODEL") or json.loads(
+        (Path(__file__).resolve().parents[1] / "pulse_agent/config/provider.json").read_text()
+    )["model"]
 
-    # Agent Architecture: 'hybrid' (Pipecat + LightAgent) or 'baseline' (Direct Pipecat)
-    agent_mode: str = os.getenv("AGENT_MODE", "hybrid")
+    # The browser runs the actual Pulse LightAgent. Legacy 'hybrid' maps to Pulse.
+    agent_mode: str = "pulse"
     enable_fast_path: bool = True
 
     # TTS Settings: 'cartesia' or 'qwen'
@@ -34,23 +41,22 @@ class AssistantConfig:
     qwen_voice: str = os.getenv("QWEN_VOICE", "serena")
     qwen_device: str | None = os.getenv("QWEN_DEVICE") or None  # None for auto (mps/cuda/cpu)
 
-    # Moonshine STT Settings
-    moonshine_model: str = os.getenv("MOONSHINE_MODEL", "base")
-    moonshine_language: str = os.getenv("MOONSHINE_LANGUAGE", "en")
+    # WhisperKit: Core ML speech recognition on Apple Silicon.
+    whisperkit_model: str = os.getenv("WHISPERKIT_MODEL", "openai_whisper-large-v3")
+    whisperkit_preview_model: str = os.getenv("WHISPERKIT_PREVIEW_MODEL", "openai_whisper-tiny")
+    whisperkit_language: str = os.getenv("WHISPERKIT_LANGUAGE", "en")
+    whisperkit_binary: str | None = os.getenv("WHISPERKIT_BINARY") or None
+    whisperkit_model_path: str | None = os.getenv("WHISPERKIT_MODEL_PATH") or None
+    whisperkit_cache_dir: str | None = os.getenv("WHISPERKIT_CACHE_DIR") or None
+    whisperkit_interim_interval: float = float(os.getenv("WHISPERKIT_INTERIM_INTERVAL", "0.25"))
 
     # Audio Settings
-    input_sample_rate: int = 16000   # Moonshine & Silero standard rate
+    input_sample_rate: int = 16000   # WhisperKit & Silero standard rate
     output_sample_rate: int = 24000  # Cartesia / Qwen standard rate
     audio_channels: int = 1          # Mono
 
     # Conversational System Prompt
-    system_prompt: str = (
-        "You are an English-speaking real-time AI voice assistant. "
-        "Always respond strictly in clear, natural, spoken English. "
-        "Keep your responses concise, conversational, and direct—ideally 1 to 2 sentences. "
-        "Never output meta-commentary, self-reasoning, markdown formatting, bold text, emojis, or bullet points, "
-        "as your entire output is spoken directly aloud to the user."
-    )
+    system_prompt: str = (Path(__file__).resolve().parents[1] / "pulse_agent/core/core.md").read_text()
 
 
 def load_config() -> AssistantConfig:

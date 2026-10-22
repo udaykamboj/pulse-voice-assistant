@@ -66,6 +66,56 @@ Provide authoritative, citation-aware answers using indexed reference documentat
             encoding="utf-8",
         )
 
+    # 3. Voice Interface Co-Pilot Skill
+    copilot_dir = base_path / "voice_interface_copilot"
+    copilot_dir.mkdir(exist_ok=True)
+    copilot_skill_md = copilot_dir / "SKILL.md"
+    if not copilot_skill_md.exists():
+        copilot_skill_md.write_text(
+            """---
+name: voice_interface_copilot
+description: Guidance on controlling the interactive 3D Voice Orb, managing voice timbres, and reporting UI state.
+---
+
+# Voice Interface Co-Pilot Skill
+
+## Purpose
+Specialize the assistant as the active, responsive voice controller and co-pilot for the 3D Voice Orb web interface.
+
+## Instructions
+1. When the user requests a voice change or asks for a female/male voice, call `set_assistant_voice` with the requested voice name or gender.
+2. When asked about system health or telemetry, call `get_application_state`.
+3. Keep spoken responses to 1-2 natural, concise sentences without markdown or emojis.
+""",
+            encoding="utf-8",
+        )
+
+    # 4. Crash Assistance & Companion Skill
+    crash_dir = base_path / "crash_assistance"
+    crash_dir.mkdir(exist_ok=True)
+    crash_skill_md = crash_dir / "SKILL.md"
+    if not crash_skill_md.exists():
+        crash_skill_md.write_text(
+            """---
+name: crash_assistance
+description: Empathetic crash assistance, calming pacing, context-aware 911 triage, scene safety self-guidance, and staged post-crash logistics.
+---
+
+# Crash Assistance & Companion Skill
+
+## Purpose
+Guide the assistant to communicate naturally, warmly, and empathetically as a real human crash companion, avoiding robotic checklists, pacing calming for approximately 30 seconds when someone is distressed, intelligently assessing 911 needs, guiding immediate self-actions, and staging post-crash logistics only when the person is emotionally ready.
+
+## Conversational Principles
+1. Calming Pacing: Ground and steady frightened or panicking individuals over the opening turns (~30 seconds) before interrogating or asking for decisions.
+2. 911 Assessment: Never blindly defer to 911; evaluate whether 911 is needed vs manageable non-emergency situations.
+3. Immediate Self-Help: Guide what they can safely do (engine off, hazard lights, inside vs outside vehicle, photos, info exchange).
+4. Staged Logistics: Towing, insurance, and repairs are only discussed when the person is emotionally steady and ready. Check drivability first.
+5. Natural Speech: Spoken sentences only, no bullet points, lists, or markdown formatting.
+""",
+            encoding="utf-8",
+        )
+
 
 def init_skills(skills_dir: str = "skills") -> SkillManager:
     """Initialize LightAgent SkillManager and discover all available skills."""

@@ -248,7 +248,7 @@ class TestLightAgentVoiceService(unittest.IsolatedAsyncioTestCase):
 
         self.service = LightAgentVoiceService(
             api_key="sk-test-mock-key-12345678",
-            model="openai/gpt-oss-20b",
+            model="nvidia/nemotron-3.5-lightning:free",
             session_id="service_test_sess",
             knowledge_base=self.kb,
             user_profile_manager=self.upm,
@@ -312,7 +312,14 @@ class TestPipelineAssembly(unittest.TestCase):
             session_id="pipeline_test_sess",
         )
         llm = getattr(worker, "_llm_service", None)
-        self.assertIsInstance(llm, LightAgentVoiceService)
+        from src.agent.pulse_service import PulseVoiceService
+        self.assertIsInstance(llm, PulseVoiceService)
+        self.assertIsNone(llm.pulse.agent.memory)
+        self.assertFalse(llm.pulse.agent.skill_manager.skills)
+        tts = getattr(worker, "_tts_service")
+        if config.tts_engine == "cartesia":
+            self.assertTrue(tts._is_streaming_tokens)
+            self.assertEqual(tts._max_buffer_delay_ms, 0)
 
     def test_baseline_pipeline_instantiation(self):
         config = AssistantConfig(agent_mode="baseline", openrouter_api_key="sk-test-key")

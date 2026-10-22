@@ -1,0 +1,620 @@
+{
+  "kind": "screening_not_acceptance",
+  "minimum_sample_gate": false,
+  "timestamp": "2026-10-22T04:03:16.442422+00:00",
+  "rounds_per_type": 1,
+  "audio": "STT/TTS fixed 200ms assumptions; actual audio unmeasured",
+  "models": {
+    "nvidia/nemotron-3.5-lightning:free": {
+      "non_tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 0,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 0.49125,
+            "p95": 0.49125,
+            "max": 0.49125,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 1.91725,
+            "p95": 1.91725,
+            "max": 1.91725,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 1,
+            "p50": 2.383208,
+            "p95": 2.383208,
+            "max": 2.383208,
+            "variance": 0.0
+          },
+          "sentence_filter": {
+            "n": 2,
+            "p50": 0.128604,
+            "p95": 0.160916,
+            "max": 0.160916,
+            "variance": 0.001044065344
+          },
+          "first_token_from_request": {
+            "n": 1,
+            "p50": 650.716,
+            "p95": 650.716,
+            "max": 650.716,
+            "variance": 0.0
+          },
+          "first_text_from_request": {
+            "n": 1,
+            "p50": 650.71775,
+            "p95": 650.71775,
+            "max": 650.71775,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 885.089291,
+            "p95": 885.089291,
+            "max": 885.089291,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 885.258458,
+            "p95": 885.258458,
+            "max": 885.258458,
+            "variance": 0.0
+          },
+          "estimated_speech_to_content_audio": {
+            "n": 1,
+            "p50": 1285.25875,
+            "p95": 1285.25875,
+            "max": 1285.25875,
+            "variance": 0.0
+          },
+          "estimated_speech_to_first_audio": {
+            "n": 1,
+            "p50": 1285.25875,
+            "p95": 1285.25875,
+            "max": 1285.25875,
+            "variance": 0.0
+          },
+          "round_trip_1_first_token_ms": {
+            "n": 1,
+            "p50": 644.690042,
+            "p95": 644.690042,
+            "max": 644.690042,
+            "variance": 0.0
+          },
+          "round_trip_1_first_text_ms": {
+            "n": 1,
+            "p50": 644.690042,
+            "p95": 644.690042,
+            "max": 644.690042,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 1137.183542,
+            "p95": 1137.183542,
+            "max": 1137.183542,
+            "variance": 0.0
+          }
+        }
+      },
+      "tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 0,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 0.56425,
+            "p95": 0.56425,
+            "max": 0.56425,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 3.01925,
+            "p95": 3.01925,
+            "max": 3.01925,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 2,
+            "p50": 4.1577915,
+            "p95": 4.4615,
+            "max": 4.4615,
+            "variance": 0.09223885297224996
+          },
+          "sentence_filter": {
+            "n": 3,
+            "p50": 0.031292,
+            "p95": 0.042416,
+            "max": 0.042416,
+            "variance": 5.5229549555555565e-05
+          },
+          "first_token_from_request": {
+            "n": 1,
+            "p50": 417.875958,
+            "p95": 417.875958,
+            "max": 417.875958,
+            "variance": 0.0
+          },
+          "first_text_from_request": {
+            "n": 1,
+            "p50": 770.579875,
+            "p95": 770.579875,
+            "max": 770.579875,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 771.732083,
+            "p95": 771.732083,
+            "max": 771.732083,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 771.785083,
+            "p95": 771.785083,
+            "max": 771.785083,
+            "variance": 0.0
+          },
+          "local_ack_request_from_request": {
+            "n": 1,
+            "p50": 470.109625,
+            "p95": 470.109625,
+            "max": 470.109625,
+            "variance": 0.0
+          },
+          "estimated_speech_to_content_audio": {
+            "n": 1,
+            "p50": 1171.78575,
+            "p95": 1171.78575,
+            "max": 1171.78575,
+            "variance": 0.0
+          },
+          "estimated_speech_to_first_audio": {
+            "n": 1,
+            "p50": 670.109625,
+            "p95": 670.109625,
+            "max": 670.109625,
+            "variance": 0.0
+          },
+          "round_trip_1_first_token_ms": {
+            "n": 1,
+            "p50": 407.760167,
+            "p95": 407.760167,
+            "max": 407.760167,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 467.149459,
+            "p95": 467.149459,
+            "max": 467.149459,
+            "variance": 0.0
+          },
+          "round_trip_2_first_token_ms": {
+            "n": 1,
+            "p50": 293.28425,
+            "p95": 293.28425,
+            "max": 293.28425,
+            "variance": 0.0
+          },
+          "round_trip_2_first_text_ms": {
+            "n": 1,
+            "p50": 293.28425,
+            "p95": 293.28425,
+            "max": 293.28425,
+            "variance": 0.0
+          },
+          "round_trip_2_total_ms": {
+            "n": 1,
+            "p50": 493.518459,
+            "p95": 493.518459,
+            "max": 493.518459,
+            "variance": 0.0
+          }
+        }
+      }
+    },
+    "nvidia/nemotron-3.5-super-vl:free": {
+      "non_tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 0,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 0.368125,
+            "p95": 0.368125,
+            "max": 0.368125,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 1.985708,
+            "p95": 1.985708,
+            "max": 1.985708,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 1,
+            "p50": 3.250292,
+            "p95": 3.250292,
+            "max": 3.250292,
+            "variance": 0.0
+          },
+          "sentence_filter": {
+            "n": 1,
+            "p50": 0.196417,
+            "p95": 0.196417,
+            "max": 0.196417,
+            "variance": 0.0
+          },
+          "first_token_from_request": {
+            "n": 1,
+            "p50": 4687.500125,
+            "p95": 4687.500125,
+            "max": 4687.500125,
+            "variance": 0.0
+          },
+          "first_text_from_request": {
+            "n": 1,
+            "p50": 4687.506292,
+            "p95": 4687.506292,
+            "max": 4687.506292,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 5700.190042,
+            "p95": 5700.190042,
+            "max": 5700.190042,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 5700.409,
+            "p95": 5700.409,
+            "max": 5700.409,
+            "variance": 0.0
+          },
+          "estimated_speech_to_content_audio": {
+            "n": 1,
+            "p50": 6100.409417,
+            "p95": 6100.409417,
+            "max": 6100.409417,
+            "variance": 0.0
+          },
+          "estimated_speech_to_first_audio": {
+            "n": 1,
+            "p50": 6100.409417,
+            "p95": 6100.409417,
+            "max": 6100.409417,
+            "variance": 0.0
+          },
+          "round_trip_1_first_token_ms": {
+            "n": 1,
+            "p50": 4680.447625,
+            "p95": 4680.447625,
+            "max": 4680.447625,
+            "variance": 0.0
+          },
+          "round_trip_1_first_text_ms": {
+            "n": 1,
+            "p50": 4680.447625,
+            "p95": 4680.447625,
+            "max": 4680.447625,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 5736.12825,
+            "p95": 5736.12825,
+            "max": 5736.12825,
+            "variance": 0.0
+          }
+        }
+      },
+      "tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 1,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 3.295375,
+            "p95": 3.295375,
+            "max": 3.295375,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 4.805458,
+            "p95": 4.805458,
+            "max": 4.805458,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 1,
+            "p50": 6.321583,
+            "p95": 6.321583,
+            "max": 6.321583,
+            "variance": 0.0
+          },
+          "sentence_filter": {
+            "n": 1,
+            "p50": 0.053792,
+            "p95": 0.053792,
+            "max": 0.053792,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 224.919916,
+            "p95": 224.919916,
+            "max": 224.919916,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 224.986,
+            "p95": 224.986,
+            "max": 224.986,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 205.100125,
+            "p95": 205.100125,
+            "max": 205.100125,
+            "variance": 0.0
+          }
+        }
+      }
+    },
+    "xingchen-agi/xing4.0-29b-a4b:free": {
+      "non_tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 1,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 0.554833,
+            "p95": 0.554833,
+            "max": 0.554833,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 3.144333,
+            "p95": 3.144333,
+            "max": 3.144333,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 1,
+            "p50": 4.283292,
+            "p95": 4.283292,
+            "max": 4.283292,
+            "variance": 0.0
+          },
+          "sentence_filter": {
+            "n": 1,
+            "p50": 0.055125,
+            "p95": 0.055125,
+            "max": 0.055125,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 417.919083,
+            "p95": 417.919083,
+            "max": 417.919083,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 417.980833,
+            "p95": 417.980833,
+            "max": 417.980833,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 406.825709,
+            "p95": 406.825709,
+            "max": 406.825709,
+            "variance": 0.0
+          }
+        }
+      },
+      "tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 1,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 0.274541,
+            "p95": 0.274541,
+            "max": 0.274541,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 2.448583,
+            "p95": 2.448583,
+            "max": 2.448583,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 1,
+            "p50": 2.480167,
+            "p95": 2.480167,
+            "max": 2.480167,
+            "variance": 0.0
+          },
+          "sentence_filter": {
+            "n": 1,
+            "p50": 0.049542,
+            "p95": 0.049542,
+            "max": 0.049542,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 41.372166,
+            "p95": 41.372166,
+            "max": 41.372166,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 41.433583,
+            "p95": 41.433583,
+            "max": 41.433583,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 33.851042,
+            "p95": 33.851042,
+            "max": 33.851042,
+            "variance": 0.0
+          }
+        }
+      }
+    },
+    "minimax/minimax-m3.1-flash:free": {
+      "non_tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 1,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 0.335167,
+            "p95": 0.335167,
+            "max": 0.335167,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 1.755167,
+            "p95": 1.755167,
+            "max": 1.755167,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 1,
+            "p50": 2.6175,
+            "p95": 2.6175,
+            "max": 2.6175,
+            "variance": 0.0
+          },
+          "sentence_filter": {
+            "n": 1,
+            "p50": 0.021167,
+            "p95": 0.021167,
+            "max": 0.021167,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 59.50725,
+            "p95": 59.50725,
+            "max": 59.50725,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 59.533167,
+            "p95": 59.533167,
+            "max": 59.533167,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 52.26225,
+            "p95": 52.26225,
+            "max": 52.26225,
+            "variance": 0.0
+          }
+        }
+      },
+      "tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 1,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 0.30325,
+            "p95": 0.30325,
+            "max": 0.30325,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 3.056625,
+            "p95": 3.056625,
+            "max": 3.056625,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 1,
+            "p50": 2.962084,
+            "p95": 2.962084,
+            "max": 2.962084,
+            "variance": 0.0
+          },
+          "sentence_filter": {
+            "n": 1,
+            "p50": 0.022542,
+            "p95": 0.022542,
+            "max": 0.022542,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 66.39225,
+            "p95": 66.39225,
+            "max": 66.39225,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 66.42,
+            "p95": 66.42,
+            "max": 66.42,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 57.018166,
+            "p95": 57.018166,
+            "max": 57.018166,
+            "variance": 0.0
+          }
+        }
+      }
+    }
+  }
+}

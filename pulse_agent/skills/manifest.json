@@ -1,0 +1,46 @@
+[
+  {
+    "name": "insurance-analysis",
+    "source": "/Users/udaykamboj/untitled folder/skills/insurance-analysis/SKILL.md",
+    "preserved_copy": "skills/_excluded/insurance-analysis/SKILL.md",
+    "bytes": 3972,
+    "sha256": "0364ad8d4c36842c52af9a500aecd3f3cdee9ee18ba530319eb65a33e514c6c3",
+    "fully_read": true,
+    "active": false,
+    "status": "removed_from_active_use_approved_checkpoint3",
+    "preserved": true
+  },
+  {
+    "name": "suicide-risk-assessment-protocol",
+    "source": "/Users/udaykamboj/untitled folder/skills/suicide-risk-assessment-protocol/SKILL.md",
+    "preserved_copy": "skills/_excluded/suicide-risk-assessment-protocol/SKILL.md",
+    "bytes": 5732,
+    "sha256": "c9b97d4ef3539d9a7ba7539e1a76a21d53d6b70a5dc0ff993011f5b917167cb9",
+    "fully_read": true,
+    "active": false,
+    "status": "removed_from_active_use_approved_checkpoint3",
+    "preserved": true
+  },
+  {
+    "name": "therapeutic-communication",
+    "source": "/Users/udaykamboj/untitled folder/skills/therapeutic-communication/SKILL.md",
+    "preserved_copy": "skills/_excluded/therapeutic-communication/SKILL.md",
+    "bytes": 5861,
+    "sha256": "43c858bd1fbd2ea32acbbd153243f47932256f455ad9175b30e51f316a14394c",
+    "fully_read": true,
+    "active": false,
+    "status": "removed_from_active_use_approved_checkpoint3",
+    "preserved": true
+  },
+  {
+    "name": "trauma-informed-language-guardrails",
+    "source": "/Users/udaykamboj/untitled folder/skills/trauma-informed-language-guardrails/SKILL.md",
+    "preserved_copy": "skills/_excluded/trauma-informed-language-guardrails/SKILL.md",
+    "bytes": 5421,
+    "sha256": "9d54486a74cd53781ce432bf04d1ff327b562810c6aea17c988fe2b90fb00d0b",
+    "fully_read": true,
+    "active": false,
+    "status": "removed_from_active_use_approved_checkpoint3",
+    "preserved": true
+  }
+]

@@ -1,0 +1,7 @@
+{"microphone_warming": true}
+{"elapsed": 0.599, "type": "user_started_speaking", "characters": 0, "code": null}
+{"elapsed": 0.824, "type": "interim_transcription", "characters": 5, "code": null}
+{"elapsed": 4.112, "type": "user_stopped_speaking", "characters": 0, "code": null}
+{"elapsed": 17.912, "type": "user_transcription", "characters": 68, "code": null}
+{"elapsed": 17.914, "type": "response_start", "characters": 0, "code": null}
+{"elapsed": 28.166, "type": "error", "characters": 0, "code": "model_timeout"}

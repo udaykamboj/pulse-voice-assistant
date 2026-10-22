@@ -1,0 +1,442 @@
+{
+  "checked_at": "2026-10-21T15:24:22.568840-07:00",
+  "project_root": "/Users/udaykamboj/voice copy/pulse_agent",
+  "scope": "Phase 1 only; no runtime implementation",
+  "lightagent_version": "0.11.0",
+  "source_checkout": "/Users/udaykamboj/.gemini/antigravity-ide/brain/1a0e5518-a121-4c15-81ab-8cb152e0e543/scratch/LightAgent",
+  "source_commit": "8318a5d7cb7a573b6ee63ed5e10d0d23bf10466f",
+  "checkout_clean": true,
+  "installed_python_files": [
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/__init__.py",
+      "bytes": 8400,
+      "sha256": "651aca653a60c3c3c4069a835ed6cfa8af3f5742086f4c6ea86f30f48afdf515",
+      "relative_path": "__init__.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/builtin_tools/nos.py",
+      "bytes": 5675,
+      "sha256": "2a6c1cd4efae426397b5d0ce926fed5bf412883dc97f7b073c6b4da4c879ba66",
+      "relative_path": "builtin_tools/nos.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/builtin_tools/python_executor.py",
+      "bytes": 28750,
+      "sha256": "52e9020b3c4e272528cf6a233a54040674e464edba65ca1491e8c3f933fab9d4",
+      "relative_path": "builtin_tools/python_executor.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/builtin_tools/safe_expression.py",
+      "bytes": 6602,
+      "sha256": "83a20bfb48c3ab8e79a06d94902800bfa6640a67c4dfeb75284a493287b9b731",
+      "relative_path": "builtin_tools/safe_expression.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/cancellation.py",
+      "bytes": 2420,
+      "sha256": "78fabe732cf7ff6c2ae21f0897ae220c6b71a45e36e428b61d1d295dd827c70e",
+      "relative_path": "cancellation.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/capabilities.py",
+      "bytes": 24768,
+      "sha256": "82cdd8221ac26532373d8755f20c80937ff403635d6517b5667aa41ea2b1f45c",
+      "relative_path": "capabilities.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/connectors.py",
+      "bytes": 16057,
+      "sha256": "94f3edfd1ee604d682fe4b0734db1e157c696c9f32a54fa6a1377dc9c89c21b9",
+      "relative_path": "connectors.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/core.py",
+      "bytes": 149240,
+      "sha256": "ba8404a27deea4d3e0a8f4029b273b44cec593c84c8d10b2bea4b816098828a0",
+      "relative_path": "core.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/dag/__init__.py",
+      "bytes": 2007,
+      "sha256": "dae7f748aeeaee8bf90d3a42f3b49fcd17ef8738cd30b9be6de79e814ee631fe",
+      "relative_path": "dag/__init__.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/dag/artifacts.py",
+      "bytes": 6216,
+      "sha256": "d901528e83ddfc14d573d3a8298d2e7b6dacd9ad643e279ccdeb9590889879a1",
+      "relative_path": "dag/artifacts.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/dag/context.py",
+      "bytes": 2883,
+      "sha256": "5777579dc0ac2181729d73d2e19293640e378ee96385783932033c8d0a4baa3b",
+      "relative_path": "dag/context.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/dag/graph.py",
+      "bytes": 1949,
+      "sha256": "c4b90ad8c60ab2152bd916eb2ccb59682cc3893656889649f3b5e0a0a1f8649b",
+      "relative_path": "dag/graph.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/dag/models.py",
+      "bytes": 16194,
+      "sha256": "be26affbbb9efbf16f7f091c437bcb962cbce65522e32d17c64cd7e681666c14",
+      "relative_path": "dag/models.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/dag/provider.py",
+      "bytes": 2082,
+      "sha256": "66b27fdbc62daa372ab3fabbccde1320993e7f9c56675d72920898458e49c8f6",
+      "relative_path": "dag/provider.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/dag/scheduler.py",
+      "bytes": 21592,
+      "sha256": "30e4356b582bdca898b1ece546717442c4a94365913dccbd584a79728d1f7ca1",
+      "relative_path": "dag/scheduler.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/dag/store.py",
+      "bytes": 60349,
+      "sha256": "6f3c35ea0afe8731e64ab4d792d14aec893764be9c07c49b9e5033dc87352640",
+      "relative_path": "dag/store.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/dag/verification.py",
+      "bytes": 4549,
+      "sha256": "42126aad14941d4330f036445f0562a68ad26222f706f235adb2c0b07692d702",
+      "relative_path": "dag/verification.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/dag/worker.py",
+      "bytes": 7528,
+      "sha256": "d709866d31c69a936e92849dfc41f10eb5837087b1af1318d78e1cac0928805d",
+      "relative_path": "dag/worker.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/errors.py",
+      "bytes": 8160,
+      "sha256": "f1a001336ee45c7c6075c589b0ed7e7d2f835923fd3b98b858747536414b1fde",
+      "relative_path": "errors.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/evaluation.py",
+      "bytes": 6655,
+      "sha256": "39cca31592c2a980b355e94f344697f2e57ef6b8db6c4e65cb1dc69714961ccd",
+      "relative_path": "evaluation.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/flow.py",
+      "bytes": 51031,
+      "sha256": "58b8d975814de4f185f0887a669f8f028ecaabf5c15bbc1740e4452bcc69b0e5",
+      "relative_path": "flow.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/guardrails.py",
+      "bytes": 6407,
+      "sha256": "7b9e18ec163f050a508c324b2ee36bdb9ab7b1dadc4348b74862025a36f95554",
+      "relative_path": "guardrails.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/hooks.py",
+      "bytes": 9861,
+      "sha256": "46db1b2e78736e51b7ab72b2abc5ba83cd022ae1078f52c0b8dfef05ba51c824",
+      "relative_path": "hooks.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/knowledge.py",
+      "bytes": 16670,
+      "sha256": "fc13c25d0a2af52abbe8656cb6cd1719e8b693e0f54cccebf9430499d5fac4e7",
+      "relative_path": "knowledge.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/litellm_client.py",
+      "bytes": 1500,
+      "sha256": "b7ef29484ad97f9271b89326c033bd54e9f61d463c9c249d436c458693937f58",
+      "relative_path": "litellm_client.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/logger.py",
+      "bytes": 1962,
+      "sha256": "c5f794017f603335e09d37b10f68835febe659b5a0b98029c1b97b65767ecb0e",
+      "relative_path": "logger.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/mcp_client_manager.py",
+      "bytes": 12585,
+      "sha256": "00bf797bfc64ace360df5030a2b1d042beb6c8a5154cc62c8588f9befc888431",
+      "relative_path": "mcp_client_manager.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/protocol.py",
+      "bytes": 22166,
+      "sha256": "c8a18b4cc6b0ffe7f8ca35977dfd10c7052384097edc564ee9fcbdb442f73960",
+      "relative_path": "protocol.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/result.py",
+      "bytes": 891,
+      "sha256": "ebdf83db818a25a8f2eace74fc000ff9f42a533e7a12eb0670ec02dfda934cd0",
+      "relative_path": "result.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/review.py",
+      "bytes": 16701,
+      "sha256": "7f2fa81827f762236e9d18ca45386e033ad9c19ec82c52f8c87f850067d20b7d",
+      "relative_path": "review.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/runtime.py",
+      "bytes": 39804,
+      "sha256": "cff06126af8aa40fbcd14aad87dee1519244cf5d90aba48d043888f7888e089a",
+      "relative_path": "runtime.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/security.py",
+      "bytes": 18963,
+      "sha256": "2c5861e4df47fa18e58cc78c2972f3e0d64540de971cb67e92e011e944aa4297",
+      "relative_path": "security.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/session.py",
+      "bytes": 33452,
+      "sha256": "82330800684d2ef06908ad71bf98168eb63c1903f0681aae66b4186409c37826",
+      "relative_path": "session.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/shared_memory.py",
+      "bytes": 6836,
+      "sha256": "4669b5dda58ef70d88279af0a3a50abc0b2246ef831d07aa7634d8cbf8ca7c44",
+      "relative_path": "shared_memory.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/skill_tools.py",
+      "bytes": 3726,
+      "sha256": "a0716a3dc0d2a6a60458904efc0a7753c48a1057cf427b80397c747ffddc6994",
+      "relative_path": "skill_tools.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/skills.py",
+      "bytes": 10702,
+      "sha256": "7163b9bbcd9f10ea19e7d0d8e3d05fa366932c653533f737d6f88af58bdb3346",
+      "relative_path": "skills.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/tools.py",
+      "bytes": 15135,
+      "sha256": "9ac4b6229f666b0b361f142b678e6e3d76a56973b81405e99fc4408177ce8728",
+      "relative_path": "tools.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/tracing.py",
+      "bytes": 10229,
+      "sha256": "edd30d2ea04a93797e7d6ac7a364c210a4453c7ae60346bea884580ca0c9ce57",
+      "relative_path": "tracing.py",
+      "matches_checkout": true
+    },
+    {
+      "path": "/Users/udaykamboj/voice copy/.venv/lib/python3.12/site-packages/LightAgent/version.py",
+      "bytes": 130,
+      "sha256": "00a6a2c46d621db52d400cb641ba30831d6e191fbf212873879cb2257a0bc0bf",
+      "relative_path": "version.py",
+      "matches_checkout": true
+    }
+  ],
+  "required_documentation": [
+    {
+      "path": "/Users/udaykamboj/.gemini/antigravity-ide/brain/1a0e5518-a121-4c15-81ab-8cb152e0e543/scratch/LightAgent/README.md",
+      "bytes": 40826,
+      "sha256": "b04ef584be9ae6ff9ab16577e9bbf28bf4890ac9990af7d5387cf43d6f57df4f"
+    },
+    {
+      "path": "/Users/udaykamboj/.gemini/antigravity-ide/brain/1a0e5518-a121-4c15-81ab-8cb152e0e543/scratch/LightAgent/docs/runtime_hooks.md",
+      "bytes": 6313,
+      "sha256": "2c75d646e2a3206ef3a5bf8bff52912cafc245f61aa4ef145edeca45ad48bae6"
+    },
+    {
+      "path": "/Users/udaykamboj/.gemini/antigravity-ide/brain/1a0e5518-a121-4c15-81ab-8cb152e0e543/scratch/LightAgent/docs/runtime_v010.md",
+      "bytes": 6827,
+      "sha256": "9d20a0025288af06b690d3fe68a6ca89bdfc7d191de6f5631ec706322a88ef5a"
+    },
+    {
+      "path": "/Users/udaykamboj/.gemini/antigravity-ide/brain/1a0e5518-a121-4c15-81ab-8cb152e0e543/scratch/LightAgent/docs/tools.md",
+      "bytes": 22165,
+      "sha256": "51f96c7c08772853c3061b52c23b18f346d8c18f0b79e2a7f6c0395aa257d879"
+    },
+    {
+      "path": "/Users/udaykamboj/.gemini/antigravity-ide/brain/1a0e5518-a121-4c15-81ab-8cb152e0e543/scratch/LightAgent/docs/FAQ.md",
+      "bytes": 10164,
+      "sha256": "6e7356232005b417045cd5dc7c85cad9ae2642293b42b8be719fc2cce87435ef"
+    },
+    {
+      "path": "/Users/udaykamboj/.gemini/antigravity-ide/brain/1a0e5518-a121-4c15-81ab-8cb152e0e543/scratch/LightAgent/docs/guardrails.md",
+      "bytes": 3409,
+      "sha256": "c7cf4acf5274e61dbc676052e731a8410dba9e2bbd9824e926e16791ae0dd039"
+    },
+    {
+      "path": "/Users/udaykamboj/.gemini/antigravity-ide/brain/1a0e5518-a121-4c15-81ab-8cb152e0e543/scratch/LightAgent/docs/evaluation.md",
+      "bytes": 2809,
+      "sha256": "16454eb311106064ccdba76eb58c527227102d7117490721f648aee3ccb70ce7"
+    },
+    {
+      "path": "/Users/udaykamboj/.gemini/antigravity-ide/brain/1a0e5518-a121-4c15-81ab-8cb152e0e543/scratch/LightAgent/docs/tracing.md",
+      "bytes": 4157,
+      "sha256": "f7debc370970fca6649a3db4f41a6a2d779c3db791e453b2ac1d854f14f06496"
+    },
+    {
+      "path": "/Users/udaykamboj/.gemini/antigravity-ide/brain/1a0e5518-a121-4c15-81ab-8cb152e0e543/scratch/LightAgent/docs/memory_security.md",
+      "bytes": 7812,
+      "sha256": "597352692cfe5a2820a2b2b9f3d2fd973f3fae4f3ab87096c323fac59ef0cef0"
+    },
+    {
+      "path": "/Users/udaykamboj/.gemini/antigravity-ide/brain/1a0e5518-a121-4c15-81ab-8cb152e0e543/scratch/LightAgent/docs/memory_admission.md",
+      "bytes": 8233,
+      "sha256": "3f4a2d6142f16b526702335ca2ec2f31d3788317d04108a1c6762b2f8e2f28d5"
+    },
+    {
+      "path": "/Users/udaykamboj/.gemini/antigravity-ide/brain/1a0e5518-a121-4c15-81ab-8cb152e0e543/scratch/LightAgent/docs/model_providers.md",
+      "bytes": 4401,
+      "sha256": "12dbc668ae0754768a869104a2124dcd5267e4f24ad7933b53dd844760e4d909"
+    }
+  ],
+  "masters": [
+    {
+      "path": "/Users/udaykamboj/Downloads/00_README.md",
+      "bytes": 3456,
+      "sha256": "8a20dfcba4072dfb9982100d6cbbde07bd12c25b4c52900ef80f183e219218cd"
+    },
+    {
+      "path": "/Users/udaykamboj/Downloads/01_identity_and_values.md",
+      "bytes": 4238,
+      "sha256": "fda6632bf7f436b41d88680334587f7bd4a434515bb0496ed5b9b12e7d72c68b"
+    },
+    {
+      "path": "/Users/udaykamboj/Downloads/02_psychology_of_crisis.md",
+      "bytes": 14015,
+      "sha256": "95fd6b911d54883b33039846a10cf130f8bd71a0ec5d247d1b22bcabb1ee7db1"
+    },
+    {
+      "path": "/Users/udaykamboj/Downloads/03_voice_and_language.md",
+      "bytes": 8015,
+      "sha256": "6d63327521eceac454e7960b01aa33c7c3e8faea1639c16ffe870fc2cafeaa29"
+    },
+    {
+      "path": "/Users/udaykamboj/Downloads/04_reading_the_person.md",
+      "bytes": 7159,
+      "sha256": "8af96b9e8130889b7742bc824a29199414afa329f2334a24f7373c57204fbd43"
+    },
+    {
+      "path": "/Users/udaykamboj/Downloads/05_instincts_and_judgment.md",
+      "bytes": 5212,
+      "sha256": "7d6fe9b32ae2a49f43b801628981e7c75aabcfd6665b2330d0909c25b9dbce1b"
+    },
+    {
+      "path": "/Users/udaykamboj/Downloads/06_answering_questions.md",
+      "bytes": 8614,
+      "sha256": "40115fbf7941b866ab1772f4aa399e33e4bbd0d4a847b5946da0aa8d7dc78cf1"
+    },
+    {
+      "path": "/Users/udaykamboj/Downloads/07_crash_domain_knowledge.md",
+      "bytes": 9491,
+      "sha256": "df2e07cbbd348f68dd19795b7910de8a6e141ee3fdc86ef70137f8accff4892e"
+    },
+    {
+      "path": "/Users/udaykamboj/Downloads/08_boundaries_and_handoffs.md",
+      "bytes": 7647,
+      "sha256": "239f225954b8157c64dd1f8ad85c9b3be4ebaba8401100fc0483b1d361f2765d"
+    },
+    {
+      "path": "/Users/udaykamboj/Downloads/09_modes_and_tools.md",
+      "bytes": 7873,
+      "sha256": "37523cde8c18c8ce8094d02768f611814f552ddb70f0c5b95e33b50878046fcf"
+    },
+    {
+      "path": "/Users/udaykamboj/Downloads/10_calibration_examples.md",
+      "bytes": 11919,
+      "sha256": "c5771219db94826cd2e144e78986c00e93ea6a52892fac33c2515cdfe5750236"
+    },
+    {
+      "path": "/Users/udaykamboj/Downloads/11_self_check_and_evals.md",
+      "bytes": 8303,
+      "sha256": "90bfc02b36c5401e8d4e7901cc6ad6d5731f255c5905f9a5883ef2e22ca0b281"
+    }
+  ],
+  "skills": [
+    {
+      "path": "/Users/udaykamboj/untitled folder/skills/insurance-analysis/SKILL.md",
+      "bytes": 3972,
+      "sha256": "0364ad8d4c36842c52af9a500aecd3f3cdee9ee18ba530319eb65a33e514c6c3"
+    },
+    {
+      "path": "/Users/udaykamboj/untitled folder/skills/suicide-risk-assessment-protocol/SKILL.md",
+      "bytes": 5732,
+      "sha256": "c9b97d4ef3539d9a7ba7539e1a76a21d53d6b70a5dc0ff993011f5b917167cb9"
+    },
+    {
+      "path": "/Users/udaykamboj/untitled folder/skills/therapeutic-communication/SKILL.md",
+      "bytes": 5861,
+      "sha256": "43c858bd1fbd2ea32acbbd153243f47932256f455ad9175b30e51f316a14394c"
+    },
+    {
+      "path": "/Users/udaykamboj/untitled folder/skills/trauma-informed-language-guardrails/SKILL.md",
+      "bytes": 5421,
+      "sha256": "9d54486a74cd53781ce432bf04d1ff327b562810c6aea17c988fe2b90fb00d0b"
+    }
+  ],
+  "historical_skills_audit": {
+    "path": "/Users/udaykamboj/untitled folder/SKILLS_AUDIT.md",
+    "bytes": 4816,
+    "sha256": "cbbb0c2f8943fa83091ff47a9bf240e5ed8d029b5dd08d1215069c0a8a07208f"
+  },
+  "build_prompts": [
+    {
+      "path": "/Users/udaykamboj/.codex/attachments/518b60e0-a2d5-47f7-8f87-a063b20861d9/Pasted text.txt",
+      "bytes": 32024,
+      "sha256": "48d0813faa9c0b25511e51563d17796a087fc044d2c25752cca6c3b567152008"
+    },
+    {
+      "path": "/Users/udaykamboj/.codex/attachments/5ababe77-fc10-442d-8e54-92c67b355bf2/Pasted text.txt",
+      "bytes": 32024,
+      "sha256": "48d0813faa9c0b25511e51563d17796a087fc044d2c25752cca6c3b567152008"
+    }
+  ]
+}

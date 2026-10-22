@@ -2,7 +2,7 @@
 
 Provides:
 - BrowserInputTransport: Ingests 16kHz PCM audio bytes and typed user messages.
-- BrowserSpeechBridge: Intercepts VAD and STT transcription frames immediately after Moonshine,
+- BrowserSpeechBridge: Intercepts VAD and STT transcription frames immediately after WhisperKit,
   streaming live interim words and finalized speech to the UI in real time.
 - BrowserOutputTransport: Streams synthesized 24kHz PCM audio frames and events to the browser.
 - BrowserPipelineObserver: Global pipeline observer capturing streaming LLM tokens, status, and interruptions.
@@ -24,6 +24,8 @@ from pipecat.frames.frames import (
     InterimTranscriptionFrame,
     InterruptionFrame,
     LLMMessagesAppendFrame,
+    LLMFullResponseStartFrame,
+    LLMFullResponseEndFrame,
     LLMTextFrame,
     LLMThoughtEndFrame,
     LLMThoughtStartFrame,
@@ -42,10 +44,11 @@ from pipecat.frames.frames import (
 )
 from pipecat.observers.base_observer import BaseObserver, FramePushed
 from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
+from src.services.english_only import non_english_script
 
 
 class BrowserSpeechBridge(FrameProcessor):
-    """Placed directly after Moonshine STT in the pipeline to stream live transcriptions to the UI.
+    """Placed directly after WhisperKit STT in the pipeline to stream live transcriptions to the UI.
 
     Because LLMUserAggregator consumes InterimTranscriptionFrame and TranscriptionFrame without
     pushing them downstream, this bridge intercepts them before aggregation and sends them over WebSocket.
@@ -71,23 +74,27 @@ class BrowserSpeechBridge(FrameProcessor):
         await super().process_frame(frame, direction)
 
         if isinstance(frame, InterimTranscriptionFrame):
-            # Real-time interim words from Moonshine while user is speaking
-            logger.debug(f"SpeechBridge: Live interim transcription: '{frame.text}'")
+            # Real-time interim words from WhisperKit while user is speaking
+            logger.debug("SpeechBridge: Live interim transcription received")
             await self._safe_send_json({
                 "type": "interim_transcription",
                 "text": frame.text,
                 "role": "user",
+                "words": (frame.result or {}).get("words", []),
+                "utterance_id": (frame.result or {}).get("utterance_id"),
             })
 
         elif isinstance(frame, TranscriptionFrame):
-            # Finalized transcription of user utterance from Moonshine STT
+            # Finalized transcription of user utterance from WhisperKit STT
             if getattr(frame, "user_id", None) != "manual":
-                logger.info(f"SpeechBridge: Finalized user transcription from STT: '{frame.text}'")
+                logger.info("SpeechBridge: Finalized user transcription received")
                 await self._safe_send_json({
                     "type": "user_transcription",
                     "text": frame.text,
                     "role": "user",
                     "is_final": True,
+                    "words": (frame.result or {}).get("words", []),
+                    "utterance_id": (frame.result or {}).get("utterance_id"),
                 })
 
         elif isinstance(frame, VADUserStartedSpeakingFrame):
@@ -96,6 +103,7 @@ class BrowserSpeechBridge(FrameProcessor):
                 "type": "user_started_speaking",
                 "state": "listening",
                 "user_speaking": True,
+                "utterance_id": frame.metadata.get("utterance_id"),
             })
 
         elif isinstance(frame, VADUserStoppedSpeakingFrame):
@@ -116,6 +124,7 @@ class AssistantTextBridge(FrameProcessor):
         super().__init__(**kwargs)
         self._websocket = websocket
         self._send_lock = send_lock
+        self._language_rejected = False
 
     async def _safe_send_json(self, payload: dict):
         try:
@@ -127,8 +136,20 @@ class AssistantTextBridge(FrameProcessor):
     async def process_frame(self, frame: Frame, direction: FrameDirection):
         await super().process_frame(frame, direction)
 
-        if isinstance(frame, (LLMTextFrame, TextFrame)) and not isinstance(frame, (TTSTextFrame, InterimTranscriptionFrame, TranscriptionFrame)):
+        if isinstance(frame, LLMFullResponseStartFrame):
+            self._language_rejected = False
+            await self._safe_send_json({"type": "response_start"})
+        elif isinstance(frame, LLMFullResponseEndFrame):
+            await self._safe_send_json({"type": "response_end", "failed": bool(frame.metadata.get("failed"))})
+        elif isinstance(frame, (LLMTextFrame, TextFrame)) and not isinstance(frame, (TTSTextFrame, InterimTranscriptionFrame, TranscriptionFrame)):
             if hasattr(frame, "text") and frame.text:
+                if self._language_rejected:
+                    return
+                if non_english_script(frame.text):
+                    self._language_rejected = True
+                    await self._safe_send_json({"type": "error", "code": "response_language",
+                        "error": "The model returned a reply in the wrong language. Please try again in English."})
+                    return
                 await self._safe_send_json({
                     "type": "bot_text_chunk",
                     "text": frame.text,
@@ -183,6 +204,7 @@ class BrowserPipelineObserver(BaseObserver):
             await self._safe_send_json({
                 "type": "error",
                 "error": str(frame.error),
+                "code": frame.metadata.get("code", "pipeline_error"),
             })
 
 
@@ -214,7 +236,7 @@ class BrowserInputTransport(FrameProcessor):
 
     async def push_user_text(self, text: str):
         """Push a direct text message from user manual typing."""
-        logger.info(f"Pushing direct user text to LLM: '{text}'")
+        logger.info("Pushing a direct user turn to the agent")
         await self.push_frame(
             LLMMessagesAppendFrame(
                 messages=[{"role": "user", "content": text}],

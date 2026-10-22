@@ -1,6 +1,6 @@
 # Real-Time AI Voice Assistant
 
-A real-time, conversational voice pipeline built with **[Pipecat](https://github.com/pipecat-ai/pipecat)**, powered by **[Moonshine](https://github.com/moonshine-ai/moonshine)** for local on-device Speech-to-Text (STT), **[OpenRouter](https://openrouter.ai/)** for streaming Large Language Model (LLM) inference, and **[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)** for expressive, high-fidelity local Text-to-Speech (TTS).
+A real-time, conversational voice pipeline built with **[Pipecat](https://github.com/pipecat-ai/pipecat)**, powered by **[WhisperKit + Whisper large-v3](https://github.com/argmaxinc/argmax-oss-swift)** for local on-device Speech-to-Text (STT), **[OpenRouter](https://openrouter.ai/)** for streaming Large Language Model (LLM) inference, and **[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)** for expressive, high-fidelity local Text-to-Speech (TTS).
 
 ---
 
@@ -20,10 +20,10 @@ A real-time, conversational voice pipeline built with **[Pipecat](https://github
                                          │ VAD Events + Audio
                                          ▼
                       ┌────────────────────────────────────────┐
-                      │          Moonshine STT Service         │
-                      │  (On-device ONNX Runtime, ~80ms ASR)   │
+                      │          WhisperKit large-v3 STT Service         │
+                      │  (On-device Core ML, live partial text)   │
                       └──────────────────┬─────────────────────┘
-                                         │ TranscriptionFrame
+                                         │ Interim + final transcription
                                          ▼
                       ┌────────────────────────────────────────┐
                       │         User Context Aggregator        │
@@ -57,10 +57,12 @@ A real-time, conversational voice pipeline built with **[Pipecat](https://github
 
 ### Key Technical Pillars
 
-1. **Ultra-Low Latency Speech Recognition (STT):**
-   - Uses **Moonshine** (`moonshine-voice` ONNX Runtime engine).
-   - Runs locally on CPU with zero cloud latency and no external API keys required.
-   - Benchmark: Transcribes an utterance in ~80 milliseconds on macOS.
+1. **Live Speech Recognition (STT):**
+   - Uses WhisperKit with the full `openai_whisper-large-v3` Core ML model on Apple Silicon.
+   - The browser continuously sends 16 kHz mono PCM. Silero VAD gates speech; live partial text appears while you speak and a final transcript is produced after a pause.
+   - Two persistent Swift workers keep models resident: WhisperKit tiny streams live draft tokens while WhisperKit large-v3 produces accurate final text and word timestamps. Live previews keep running while a previous final is decoding. Live decoding uses a rolling 25-second window and skips updates while busy; final decoding covers the entire utterance.
+   - Partial text can change. Actual update speed depends on your Mac and model inference time; `WHISPERKIT_INTERIM_INTERVAL=0.25` sets the minimum interval, not a latency guarantee.
+   - Speech recognition stays on-device. LLM and Cartesia TTS still use their configured cloud services.
 
 2. **Expressive Speech Generation (TTS):**
    - Custom `Qwen3TTSService` integrating Alibaba's **Qwen3-TTS** model family (`Qwen3-TTS-12Hz-0.6B-CustomVoice`).
@@ -100,7 +102,7 @@ A real-time, conversational voice pipeline built with **[Pipecat](https://github
 
 ## Prerequisites
 
-- **macOS** (Apple Silicon M1/M2/M3/M4 recommended) or **Linux / Windows** with CUDA.
+- **macOS 14+ on Apple Silicon**, with Xcode command line tools and Swift 5.10+ for the WhisperKit worker.
 - **Python 3.12** (or 3.10+).
 - **System Audio Dependencies:**
   - On macOS (Homebrew):
@@ -141,6 +143,38 @@ A real-time, conversational voice pipeline built with **[Pipecat](https://github
 
 ---
 
+## Build and prepare WhisperKit
+
+```bash
+swift build -c release --package-path native/WhisperKitSTT
+```
+
+The first server or CLI launch downloads large-v3 and specializes its Core ML models. Allow several minutes and several GB of free disk space. Models and tokenizers are cached in `data/whisperkit/`; subsequent sessions reuse them. Each worker uses a complete cached model directly; the preview worker also warms its decoder before announcing readiness. The server preloads shared preview and final workers before accepting sessions. The first run also downloads the small preview model.
+
+```env
+WHISPERKIT_MODEL=openai_whisper-large-v3
+WHISPERKIT_LANGUAGE=en
+WHISPERKIT_PREVIEW_MODEL=openai_whisper-tiny
+WHISPERKIT_INTERIM_INTERVAL=0.25
+```
+
+Use an empty language for automatic detection. Set `WHISPERKIT_MODEL_PATH` to an existing Core ML model directory to skip model downloads. `WHISPERKIT_BINARY` and `WHISPERKIT_CACHE_DIR` override the worker and cache locations. `openai_whisper-large-v3_947MB` is an optional compressed large-v3 variant; the default is the full model.
+
+For the browser UI:
+
+```bash
+.venv/bin/python -m uvicorn src.web.server:app --host 127.0.0.1 --port 7860
+```
+
+Open http://127.0.0.1:7860 and enable the microphone. Live text appears in the conversation, then is corrected and finalized after you pause. WebSocket transcript events include `words` with start/end seconds relative to the utterance.
+
+Run the focused streaming/protocol checks without downloading models:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p 'test_whisperkit_stt.py'
+node tests/test_live_transcription.cjs
+```
+
 ## Running the Verification Test Suite
 
 Run the automated end-to-end verification suite:
@@ -149,9 +183,9 @@ python test_voice_pipeline.py
 ```
 
 This script exercises:
-- **Test 1:** Moonshine STT standalone on-device transcription.
+- **Test 1:** WhisperKit large-v3 STT standalone on-device transcription.
 - **Test 2:** Qwen3-TTS standalone speech synthesis with audio verification saved to `qwen3_tts_test_output.wav`.
-- **Test 3:** Complete end-to-end pipeline (Mock audio input → VAD detection → Moonshine STT → Context Aggregator → LLM response → Qwen3-TTS audio output).
+- **Test 3:** Complete end-to-end pipeline (Mock audio input → VAD detection → WhisperKit large-v3 STT → Context Aggregator → LLM response → Qwen3-TTS audio output).
 - **Test 4:** Interruption & barge-in handling.
 
 ---

@@ -1,0 +1,242 @@
+{
+  "kind": "screening_not_acceptance",
+  "minimum_sample_gate": false,
+  "timestamp": "2026-10-22T04:10:57.776166+00:00",
+  "rounds_per_type": 1,
+  "startup_warmups_not_live_turns": [],
+  "audio": "STT/TTS fixed 200ms assumptions; actual audio unmeasured",
+  "models": {
+    "minimax/minimax-m3.1-flash:free": {
+      "non_tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 1,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 1.023959,
+            "p95": 1.023959,
+            "max": 1.023959,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 3.31075,
+            "p95": 3.31075,
+            "max": 3.31075,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 1,
+            "p50": 4.000041,
+            "p95": 4.000041,
+            "max": 4.000041,
+            "variance": 0.0
+          },
+          "sentence_filter": {
+            "n": 1,
+            "p50": 0.171917,
+            "p95": 0.171917,
+            "max": 0.171917,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 236.744667,
+            "p95": 236.744667,
+            "max": 236.744667,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 236.924583,
+            "p95": 236.924583,
+            "max": 236.924583,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 224.503292,
+            "p95": 224.503292,
+            "max": 224.503292,
+            "variance": 0.0
+          }
+        }
+      },
+      "tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 1,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 0.370375,
+            "p95": 0.370375,
+            "max": 0.370375,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 2.133042,
+            "p95": 2.133042,
+            "max": 2.133042,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 1,
+            "p50": 3.143125,
+            "p95": 3.143125,
+            "max": 3.143125,
+            "variance": 0.0
+          },
+          "sentence_filter": {
+            "n": 1,
+            "p50": 0.025,
+            "p95": 0.025,
+            "max": 0.025,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 42.957792,
+            "p95": 42.957792,
+            "max": 42.957792,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 42.986209,
+            "p95": 42.986209,
+            "max": 42.986209,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 34.829958,
+            "p95": 34.829958,
+            "max": 34.829958,
+            "variance": 0.0
+          }
+        }
+      }
+    },
+    "xingchen-agi/xing4.0-29b-a4b:free": {
+      "non_tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 1,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 0.425833,
+            "p95": 0.425833,
+            "max": 0.425833,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 2.437125,
+            "p95": 2.437125,
+            "max": 2.437125,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 1,
+            "p50": 3.765625,
+            "p95": 3.765625,
+            "max": 3.765625,
+            "variance": 0.0
+          },
+          "sentence_filter": {
+            "n": 1,
+            "p50": 0.042375,
+            "p95": 0.042375,
+            "max": 0.042375,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 278.971833,
+            "p95": 278.971833,
+            "max": 278.971833,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 279.0225,
+            "p95": 279.0225,
+            "max": 279.0225,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 269.315125,
+            "p95": 269.315125,
+            "max": 269.315125,
+            "variance": 0.0
+          }
+        }
+      },
+      "tool": {
+        "attempts": 1,
+        "errors": 0,
+        "provider_error_turns": 1,
+        "truncated_turns": 0,
+        "stages": {
+          "context_build": {
+            "n": 1,
+            "p50": 1.811416,
+            "p95": 1.811416,
+            "max": 1.811416,
+            "variance": 0.0
+          },
+          "retrieval": {
+            "n": 1,
+            "p50": 28.736292,
+            "p95": 28.736292,
+            "max": 28.736292,
+            "variance": 0.0
+          },
+          "hook": {
+            "n": 1,
+            "p50": 59.604583,
+            "p95": 59.604583,
+            "max": 59.604583,
+            "variance": 0.0
+          },
+          "sentence_filter": {
+            "n": 1,
+            "p50": 0.022167,
+            "p95": 0.022167,
+            "max": 0.022167,
+            "variance": 0.0
+          },
+          "first_sentence_complete_from_request": {
+            "n": 1,
+            "p50": 166.547666,
+            "p95": 166.547666,
+            "max": 166.547666,
+            "variance": 0.0
+          },
+          "first_sentence_from_request": {
+            "n": 1,
+            "p50": 166.573333,
+            "p95": 166.573333,
+            "max": 166.573333,
+            "variance": 0.0
+          },
+          "round_trip_1_total_ms": {
+            "n": 1,
+            "p50": 64.137584,
+            "p95": 64.137584,
+            "max": 64.137584,
+            "variance": 0.0
+          }
+        }
+      }
+    }
+  }
+}

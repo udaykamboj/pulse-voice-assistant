@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-10-22T06:04:43.401984+00:00",
+  "kind": "synthetic_browser_smoke_not_latency_acceptance",
+  "browser_url": "http://127.0.0.1:7861/",
+  "agent": "PulseAgent on pinned LightAgent",
+  "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "app_tests_passed": 56,
+  "pulse_backend_tests_passed": 66,
+  "consecutive_real_provider_replies_verified": 3,
+  "inputs": [
+    "hi who are u",
+    "car crash skill",
+    "who are you again?"
+  ],
+  "final_visible_status": "Assistant Ready",
+  "english_replies_verified": true,
+  "typed_reply_before_large_v3_ready": true,
+  "large_v3_ready_server_observed": true,
+  "shared_decoder_cancellation_regression_passed": true,
+  "pipeline_three_turns_while_stt_loading_regression_passed": true,
+  "browser_response_watchdog_ms": 22000,
+  "screenshot": "artifacts/pulse-browser-recovery.png",
+  "swift_module_cache_reclaimed_bytes": 403777996,
+  "device_audio_one_second_target_verified": false,
+  "real_device_actions_performed": false
+}

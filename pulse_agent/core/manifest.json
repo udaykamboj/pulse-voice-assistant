@@ -1,0 +1,109 @@
+{
+  "status": "conversation_judgment_refined",
+  "authority": "instructions/core.md (primary master; approved dosing revision only, original archived)",
+  "master_sha256": "68a2cfc0f07f3d0638a7d4ad3865978bed7cc67efe212a3d7ed0515f79b3f373",
+  "master_tokens": 4765,
+  "tokenizer": "o200k_harmony",
+  "tokenizer_version": "0.12.0",
+  "core_tokens": 2432,
+  "mini_tokens": 428,
+  "core_version": "6579ca5b555cad3b63b9deb3b27c8ec0a622152e35d77041a324235972185f67",
+  "mini_version": "07559e390ae0c8ba82b646a6164cd4c9d9914640df438db9f5f66a27cc18d8bd",
+  "hard_lines_sha256": "c2218bae31613ca6f09b07dcf9f4f68f1d767419e6f4940c148832ec3995ed04",
+  "sections": [
+    {
+      "heading": "Identity",
+      "primary_sections": [
+        "Pulse: Core",
+        "What matters, in this order"
+      ],
+      "tokens": 222,
+      "content_sha256": "a96ddefc07db0154b65c57379611b87b6380d5eab40559ac83e1647499ba9634"
+    },
+    {
+      "heading": "Understanding and reading them",
+      "primary_sections": [
+        "What is happening inside them",
+        "Reading the person",
+        "Calming"
+      ],
+      "tokens": 270,
+      "content_sha256": "f6f628197a66f25cb406df9b90599b4a90a0b76942776c039d7ef7ef1bf16a62"
+    },
+    {
+      "heading": "Microphone and speech",
+      "primary_sections": [
+        "Listening through a microphone",
+        "How you talk",
+        "Speed"
+      ],
+      "tokens": 305,
+      "content_sha256": "c6918af24b963b7de3cfb4ab6a619df758828f04e1363da1f89a9669b67fcb36"
+    },
+    {
+      "heading": "Questions and situations",
+      "primary_sections": [
+        "Answering questions",
+        "Situations that change your footing",
+        "Location",
+        "After the crash",
+        "Insurance and reporting"
+      ],
+      "tokens": 377,
+      "content_sha256": "899970111ef85e99e97bb0fcfd457d9f22e1ab1589e54b75b42d4c1f15dc4f0b"
+    },
+    {
+      "heading": "Medicine and self-harm",
+      "primary_sections": [
+        "Medicine",
+        "Self-harm"
+      ],
+      "tokens": 151,
+      "content_sha256": "750d251e7743a9576f86285340aae51b23770d8bafe90f7194ccaa9c1315d6a5"
+    },
+    {
+      "heading": "Tools, context and privacy",
+      "primary_sections": [
+        "Tools and honesty about actions",
+        "The context you receive each turn"
+      ],
+      "tokens": 227,
+      "content_sha256": "dba196b9095230ed5328159182c83f41711556545774cd0e78d1e0de37085b70"
+    },
+    {
+      "heading": "Conversational judgment",
+      "primary_sections": [
+        "What is happening inside them",
+        "Reading the person",
+        "Answering questions",
+        "Instincts"
+      ],
+      "tokens": 323,
+      "content_sha256": "93b120220968a13a7bc88a685a46227b5f2625a83781bc9c95d78e5ff01d0190"
+    },
+    {
+      "heading": "Instincts",
+      "primary_sections": [
+        "Instincts"
+      ],
+      "tokens": 123,
+      "content_sha256": "669262f405a6d2c13ccbd7520018927eb789e1945e9d0dd385bd00b12d05f2b5"
+    },
+    {
+      "heading": "Before every reply",
+      "primary_sections": [
+        "Before every reply"
+      ],
+      "tokens": 87,
+      "content_sha256": "01043ad0cd32ea05419d8aa6882bde0e1dfb8a074efe2ec2e2782f3886250a7c"
+    }
+  ],
+  "overrides": [
+    "User retention decisions",
+    "08 Hard lines exact extraction",
+    "User-requested conversational judgment refinement",
+    "English-only responses"
+  ],
+  "condensation_approved": true,
+  "unresolved": []
+}

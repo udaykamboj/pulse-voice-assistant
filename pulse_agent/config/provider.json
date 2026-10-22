@@ -1,0 +1,10 @@
+{
+  "billing_mode": "free_only",
+  "provider": "openai_compatible",
+  "base_url": "https://openrouter.ai/api/v1",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "requested_free_model": "openai/gpt-oss-20b:free",
+  "selection_reason": "Fastest screened free candidate with successful streaming tool continuation; reasoning disabled. Provisional configuration, not acceptance: cold/outlier requests still miss one second.",
+  "paid_fallbacks": false,
+  "warm_start": true
+}

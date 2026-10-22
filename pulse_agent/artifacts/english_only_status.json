@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-10-22T05:34:42.280952+00:00",
+  "owned_source_files_scanned": 83,
+  "files_with_unwanted_characters": [],
+  "app_tests_passed": 47,
+  "native_memory_and_tool_continuation_checked": true,
+  "output_rejection_before_chat_and_tts_checked": true,
+  "actual_browser_input": "hi",
+  "actual_browser_reply": "Hello! I'm the Voice Orb Co-Pilot. How can I help you today?",
+  "older_conversation_view_cleared": true,
+  "browser_proof": "artifacts/voice-ui-english-only.png",
+  "extra_translation_requests": 0,
+  "model": "nvidia/nemotron-3.5-lightning:free"
+}

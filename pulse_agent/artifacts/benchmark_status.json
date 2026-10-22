@@ -1,0 +1,312 @@
+{
+  "missing": [],
+  "disabled": [],
+  "reports": [
+    {
+      "candidate": {
+        "id": "openrouter_lightning_free",
+        "provider": "openai_compatible",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "base_url": "https://openrouter.ai/api/v1",
+        "qualifying_direct": false,
+        "free_only": true,
+        "enabled": true,
+        "reasoning": "disabled per live catalog: mandatory=false",
+        "region": "Free OpenRouter NVIDIA endpoint, zero price ceiling, latency sorted; not a validated winner"
+      },
+      "runs_per_scenario": 30,
+      "timestamp": "2026-10-22T04:34:07.062925+00:00",
+      "tier2_cap": 1500,
+      "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+      "lightagent_commit": "8318a5d7cb7a573b6ee63ed5e10d0d23bf10466f",
+      "runtime_fingerprint": "40cf899282d38f9f7ca65c30de8734b2d69703b66e4177db9cab5fac63140d05",
+      "cold_index_ms": 12.477958,
+      "stand_ins": {
+        "stt_final_ms": 200,
+        "tts_first_audio_ms": 200
+      },
+      "actual_audio_measured": false,
+      "scenario_types": {
+        "non_tool": {
+          "attempts": 30,
+          "errors": 0,
+          "invalid_scenario_turns": 0,
+          "provider_error_turns": 28,
+          "truncated_turns": 0,
+          "stages": {
+            "context_build": {
+              "n": 30,
+              "p50": 0.42310400000000004,
+              "p95": 0.798584,
+              "max": 1.729208,
+              "variance": 0.07188301231364556
+            },
+            "retrieval": {
+              "n": 30,
+              "p50": 1.5353545,
+              "p95": 2.423875,
+              "max": 2.5715,
+              "variance": 0.16498084965183998
+            },
+            "hook": {
+              "n": 30,
+              "p50": 2.8517704999999998,
+              "p95": 4.481709,
+              "max": 6.296709,
+              "variance": 0.7514516015478989
+            },
+            "sentence_filter": {
+              "n": 32,
+              "p50": 0.036604,
+              "p95": 0.078958,
+              "max": 0.080125,
+              "variance": 0.00025714479127246097
+            },
+            "first_sentence_complete_from_request": {
+              "n": 30,
+              "p50": 68.898854,
+              "p95": 314.946542,
+              "max": 399.3875,
+              "variance": 6264.1327659681165
+            },
+            "first_sentence_from_request": {
+              "n": 30,
+              "p50": 68.940833,
+              "p95": 314.987375,
+              "max": 399.464791,
+              "variance": 6265.666659866127
+            },
+            "round_trip_1_total_ms": {
+              "n": 30,
+              "p50": 56.24375,
+              "p95": 451.866917,
+              "max": 511.96725,
+              "variance": 11857.426044983851
+            },
+            "first_token_from_request": {
+              "n": 2,
+              "p50": 321.532271,
+              "p95": 368.53425,
+              "max": 368.53425,
+              "variance": 2209.1860299164414
+            },
+            "first_text_from_request": {
+              "n": 2,
+              "p50": 321.533375,
+              "p95": 368.535416,
+              "max": 368.535416,
+              "variance": 2209.19185816568
+            },
+            "estimated_speech_to_content_audio": {
+              "n": 2,
+              "p50": 757.2263545,
+              "p95": 799.465125,
+              "max": 799.465125,
+              "variance": 1784.1137333516692
+            },
+            "estimated_speech_to_first_audio": {
+              "n": 2,
+              "p50": 757.2263545,
+              "p95": 799.465125,
+              "max": 799.465125,
+              "variance": 1784.1137333516692
+            },
+            "round_trip_1_first_token_ms": {
+              "n": 2,
+              "p50": 315.059396,
+              "p95": 362.484583,
+              "max": 362.484583,
+              "variance": 2249.1483619849682
+            },
+            "round_trip_1_first_text_ms": {
+              "n": 2,
+              "p50": 315.059396,
+              "p95": 362.484583,
+              "max": 362.484583,
+              "variance": 2249.1483619849682
+            }
+          },
+          "latency_target_ms": 1000,
+          "estimated_first_audio_p95_ms": 799.465125,
+          "gate_basis": "every_attempt_under_1000ms_estimated_not_measured_audio",
+          "latency_pass": false,
+          "model_content_every_attempt_under_1000ms": false
+        },
+        "tool": {
+          "attempts": 30,
+          "errors": 0,
+          "invalid_scenario_turns": 30,
+          "provider_error_turns": 30,
+          "truncated_turns": 0,
+          "stages": {
+            "context_build": {
+              "n": 30,
+              "p50": 0.360458,
+              "p95": 0.666958,
+              "max": 0.713375,
+              "variance": 0.013308492174316667
+            },
+            "retrieval": {
+              "n": 30,
+              "p50": 1.5455,
+              "p95": 2.412958,
+              "max": 2.525542,
+              "variance": 0.16029543081196557
+            },
+            "hook": {
+              "n": 30,
+              "p50": 2.8560625,
+              "p95": 3.832625,
+              "max": 4.32525,
+              "variance": 0.34301512084895996
+            },
+            "sentence_filter": {
+              "n": 30,
+              "p50": 0.037062,
+              "p95": 0.063708,
+              "max": 0.120292,
+              "variance": 0.00036617983439555553
+            },
+            "first_sentence_complete_from_request": {
+              "n": 30,
+              "p50": 57.6044375,
+              "p95": 207.812,
+              "max": 353.133416,
+              "variance": 3962.9595822502783
+            },
+            "first_sentence_from_request": {
+              "n": 30,
+              "p50": 57.6405625,
+              "p95": 207.882333,
+              "max": 353.217958,
+              "variance": 3964.757879046055
+            },
+            "round_trip_1_total_ms": {
+              "n": 30,
+              "p50": 50.8902705,
+              "p95": 197.432958,
+              "max": 346.20225,
+              "variance": 3939.3590124580596
+            }
+          },
+          "latency_target_ms": 1000,
+          "estimated_first_audio_p95_ms": null,
+          "gate_basis": "every_attempt_under_1000ms_estimated_not_measured_audio",
+          "latency_pass": false,
+          "model_content_every_attempt_under_1000ms": false
+        }
+      },
+      "minimum_sample_gate": true,
+      "connection_warmup": {
+        "attempted": true,
+        "status": 200,
+        "success": true,
+        "note": "HTTP pool warmed; provider may reconnect; no region assumed"
+      },
+      "startup_model_warmup": {
+        "kind": "synthetic_startup_only",
+        "completed": true,
+        "duration_ms": 565.513667,
+        "model_ids": [
+          "nvidia/nemotron-3.5-lightning:free"
+        ],
+        "usage": [
+          {
+            "completion_tokens": 3,
+            "prompt_tokens": 3784,
+            "total_tokens": 3787,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cached_tokens": 2096,
+              "cache_write_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 0,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            }
+          }
+        ],
+        "finish_reasons": [
+          "stop"
+        ],
+        "note": "Preloads the full Core/tool prefix; cache hits and real response speed still require measurement"
+      },
+      "cache_hit_usage": [
+        {
+          "run": 22,
+          "scenario_type": "non_tool",
+          "cached_tokens": 0,
+          "provider_usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 4327,
+            "total_tokens": 4347,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 0,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            }
+          }
+        },
+        {
+          "run": 24,
+          "scenario_type": "non_tool",
+          "cached_tokens": 4192,
+          "provider_usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 4327,
+            "total_tokens": 4347,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cached_tokens": 4192,
+              "cache_write_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 0,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            }
+          }
+        }
+      ],
+      "latency_pass": false
+    }
+  ],
+  "winner": null,
+  "reason": "Free-only candidate remains unvalidated until fresh latency and behavior evidence pass"
+}

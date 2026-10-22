@@ -1,0 +1,136 @@
+{
+  "lightagent_version": "0.11.0",
+  "tests_run": 17,
+  "failures": 0,
+  "errors": 0,
+  "network": "forbidden",
+  "evidence": {
+    "hook_context": {
+      "fields": [
+        "phase",
+        "payload",
+        "trace_id",
+        "parent_trace_id",
+        "run_id",
+        "run_group_id",
+        "user_id",
+        "agent_name",
+        "flow_id",
+        "step_name",
+        "metadata"
+      ],
+      "request_keys": [
+        "messages",
+        "model",
+        "stream",
+        "tool_choice",
+        "tools"
+      ],
+      "session_field": false
+    },
+    "passed_tests": [
+      "test_01_hook_can_replace_first_messages_and_exposes_identity",
+      "test_02_compaction_and_tool_continuations_reinject_core",
+      "test_03_role_survives_compaction_without_hook_but_is_not_exact_core_message",
+      "test_04_plain_hook_failure_continues_but_loses_exact_first_core",
+      "test_05_skills_are_lazy_and_programmatic_activation_returns_text_only",
+      "test_06_output_guardrails_do_not_run_on_streamed_text",
+      "test_07_no_tool_filtering_or_planning_in_normal_path_and_defaults_add_tools",
+      "test_08_tot_swarm_and_learning_are_off_by_default",
+      "test_09_memory_namespace_and_write_hook_block_real_backend_call",
+      "test_10_memory_without_policy_stores_user_query_automatically",
+      "test_11_openai_chunks_are_objects_not_sse_and_error_stream_is_a_string",
+      "test_12_metadata_is_forwarded_as_request_kwargs_not_private_context",
+      "test_13_hook_metadata_is_not_automatically_attached_to_model_trace",
+      "test_14_sessions_capture_raw_messages_with_trace_disabled",
+      "test_15_fts5_is_offline_deterministic_and_preserves_metadata",
+      "test_16_nonstream_tool_continuation_with_context_budget_has_serialization_bug",
+      "test_17_runtime_tool_schemas_can_exclude_default_builtins"
+    ],
+    "compaction": {
+      "requests": 3,
+      "hook_calls": 3,
+      "removed_counts": [
+        16
+      ]
+    },
+    "role_fallback": {
+      "contains_core": true,
+      "exact_core_first": false,
+      "removed_count": 8
+    },
+    "hook_failure": "fail-open preserves role content, not exact Core-first invariant",
+    "skills": {
+      "lazy_body": true,
+      "activation_returns_text": true,
+      "use_skills_false_keeps_skill_tools": true
+    },
+    "stream_guardrails": {
+      "nonstream_guard_calls": 1,
+      "stream_guard_calls": 0,
+      "unguarded_stream_marker_observed": true
+    },
+    "tool_filtering_mock_timings": {
+      "False": {
+        "median_ms": 0.907,
+        "requests_per_run": 1,
+        "tool_names": [
+          "pulse_probe_tool",
+          "safe_expression",
+          "upload_file_to_oss"
+        ]
+      },
+      "True": {
+        "median_ms": 0.878,
+        "requests_per_run": 1,
+        "tool_names": [
+          "pulse_probe_tool",
+          "safe_expression",
+          "upload_file_to_oss"
+        ]
+      }
+    },
+    "defaults": {
+      "tree_of_thought": false,
+      "light_swarm": null,
+      "self_learning": false,
+      "filter_tools": true,
+      "auto_discover_skills": true
+    },
+    "memory": {
+      "scoped_user_id": "probe-env:alice",
+      "write_hook_called": true,
+      "backend_writes": 0
+    },
+    "default_memory_write": "The raw query is stored before the model call",
+    "stream_shape": {
+      "normal": "ChatCompletionChunk",
+      "errors": "plain strings",
+      "sse_serialization_required": true
+    },
+    "metadata_forwarding": "Application keys become top-level provider request kwargs",
+    "hook_trace_metadata": "Arbitrary HookDecision.metadata core_version is not exported",
+    "session_privacy": {
+      "trace_enabled": false,
+      "session_keeps_full_messages": true
+    },
+    "retrieval": {
+      "fts5_available": true,
+      "deterministic": true,
+      "metadata_preserved": true,
+      "custom_tag_filter": false,
+      "malformed_query_error": "OperationalError"
+    },
+    "nonstream_compaction_bug": {
+      "reproduced": true,
+      "error": "ChatCompletionMessage is not JSON serializable",
+      "alternative": "Use the verified streaming conversation path; do not patch installed code"
+    },
+    "runtime_tool_allowlist": {
+      "advertised_tools": [
+        "pulse_probe_tool"
+      ],
+      "note": "Dispatcher still needs tool_guardrails to reject unapproved names"
+    }
+  }
+}

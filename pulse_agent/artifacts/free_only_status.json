@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-10-22T03:34:18.542402+00:00",
+  "billing_mode": "free_only",
+  "configured_model": "openrouter/free",
+  "requested_free_model": "openai/gpt-oss-20b:free",
+  "requested_model_in_live_catalog": false,
+  "model_costs_observed": [
+    0,
+    0
+  ],
+  "free_access_working": true,
+  "one_second_target_met": false,
+  "core_unchanged": true,
+  "key_or_spending_limit_changed": false,
+  "note": "Initial free route sample; not a complete model/latency certification. Its runtime fingerprint is historical if code changed afterward.",
+  "current_runtime_fingerprint": "74c315d42548a36f36a5a6007e2325554b303a8b7ec2e16be7badc91f43ccac4"
+}

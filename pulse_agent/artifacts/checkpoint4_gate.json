@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-10-22T03:35:27.979791+00:00",
+  "status": "blocked",
+  "reason": "Checkpoint 4 blocked: current-policy latency and behavior verification incomplete",
+  "billing_mode": "free_only",
+  "target_ms_exclusive": 1000,
+  "runtime_fingerprint": "74c315d42548a36f36a5a6007e2325554b303a8b7ec2e16be7badc91f43ccac4"
+}

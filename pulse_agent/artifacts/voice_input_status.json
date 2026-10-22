@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-10-22T06:38:11.566676+00:00",
+  "kind": "synthetic_audio_real_provider_smoke_not_acceptance_benchmark",
+  "model": "Whisper large-v3",
+  "compute_route": "gpu_encoder_neural_engine_decoder",
+  "live_preview": "Whisper tiny",
+  "word_timestamps": true,
+  "temperature_fallbacks": 0,
+  "raw_audio_or_transcript_in_artifacts": false,
+  "sample_seconds": 3.28,
+  "sample_sha256": "f9060bdd5d18e3df079de89fb314efc83b157e9f036f6153f39e19143c196a2a",
+  "app_tests_passed": 59,
+  "javascript_checks_passed": true,
+  "swift_release_build_succeeded": true,
+  "owned_source_cjk_scan_files": 84,
+  "owned_source_cjk_findings": 0,
+  "pulse_core_unchanged": true,
+  "lightagent_vendor_unchanged": true,
+  "credentials_unchanged": true,
+  "llm_model": "nvidia/nemotron-3.5-lightning:free",
+  "one_second_audio_target_met": false,
+  "physical_device_playback_measured": false,
+  "direct_tts_filtered_sentences": true,
+  "cartesia_max_buffer_delay_ms": 0,
+  "final_turns": [
+    {
+      "turn": 0,
+      "vad_stop_seconds": 4.112,
+      "stt_final_after_vad_stop_ms": 2289,
+      "first_model_text_after_stt_final_ms": 595,
+      "fresh_first_audio_after_vad_stop_ms": 2960,
+      "fresh_first_audio_after_stt_final_ms": 671,
+      "response_completed": true,
+      "errors": []
+    },
+    {
+      "turn": 1,
+      "vad_stop_seconds": 4.034,
+      "stt_final_after_vad_stop_ms": 2363,
+      "first_model_text_after_stt_final_ms": 320,
+      "fresh_first_audio_after_vad_stop_ms": 2767,
+      "fresh_first_audio_after_stt_final_ms": 404,
+      "response_completed": true,
+      "errors": []
+    }
+  ],
+  "historical_attempts": {
+    "default_compute_final_after_vad_stop_ms": [
+      27416,
+      21213
+    ],
+    "all_gpu_final_decode_ms": 4879,
+    "standalone_hybrid_decode_ms": [
+      2366,
+      2280
+    ],
+    "earlier_deployed_hybrid_provider_timeout": true,
+    "earlier_deployed_hybrid_queue_delay_observed": true,
+    "before_direct_tts_second_turn_provider_latency_outlier_retained": true
+  },
+  "notes": [
+    "Fresh audio counted only after the new response_start; prior-turn audio is excluded.",
+    "Times start at VAD stop, after the configured silence detector; physical speech-end latency is longer.",
+    "These two smoke turns are not the 30+30 acceptance benchmark or a clinical behavior evaluation.",
+    "Live decoding no longer repeats temperature fallback passes; noisy speech accuracy still needs evaluation."
+  ]
+}

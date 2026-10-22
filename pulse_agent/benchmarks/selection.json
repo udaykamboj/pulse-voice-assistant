@@ -1,0 +1,8 @@
+{
+  "primary": null,
+  "configured_candidate": "openrouter_lightning_free",
+  "billing_mode": "free_only",
+  "behavior_compared_candidates": [],
+  "status": "configured_free_lightning_not_accepted_full_verification_incomplete",
+  "reason": "The replacement key supplied by the user passes a minimal zero-priced provider test and actual browser Hello. Historical quota failures remain recorded; no fresh full latency/behavior acceptance is claimed. Primary remains unset."
+}

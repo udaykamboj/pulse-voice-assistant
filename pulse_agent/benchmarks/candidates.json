@@ -1,0 +1,87 @@
+[
+  {
+    "id": "openrouter_lightning_free",
+    "provider": "openai_compatible",
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "base_url": "https://openrouter.ai/api/v1",
+    "key_env": "OPENROUTER_API_KEY",
+    "qualifying_direct": false,
+    "free_only": true,
+    "enabled": true,
+    "reasoning": "disabled per live catalog: mandatory=false",
+    "region": "Free OpenRouter NVIDIA endpoint, zero price ceiling, latency sorted; not a validated winner"
+  },
+  {
+    "id": "openrouter_free",
+    "provider": "openai_compatible",
+    "model": "openrouter/free",
+    "base_url": "https://openrouter.ai/api/v1",
+    "key_env": "OPENROUTER_API_KEY",
+    "qualifying_direct": false,
+    "free_only": true,
+    "enabled": false,
+    "reasoning": "provider default; only supported parameters required",
+    "region": "OpenRouter free-only router; actual model ID recorded; no region assumed",
+    "disabled_reason": "Random model selection has variable reasoning and latency; use a pinned free model."
+  },
+  {
+    "id": "openrouter_minimax_flash_free",
+    "provider": "openai_compatible",
+    "model": "minimax/minimax-m3.1-flash:free",
+    "base_url": "https://openrouter.ai/api/v1",
+    "key_env": "OPENROUTER_API_KEY",
+    "qualifying_direct": false,
+    "free_only": true,
+    "enabled": true,
+    "reasoning": "Provider-supported default; actual reasoning usage recorded, no unsupported level guessed",
+    "region": "OpenRouter free model; zero pricing and tools/tool_choice verified in live catalog; not a selected winner"
+  },
+  {
+    "id": "claude_small_direct",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "base_url": "https://api.anthropic.com/v1",
+    "key_env": "ANTHROPIC_API_KEY",
+    "qualifying_direct": true,
+    "reasoning": "disabled; effort low",
+    "region": "global endpoint; serving region must be verified from account/response, not assumed",
+    "enabled": false,
+    "disabled_reason": "User requires free-only models; paid routes retained as historical profiles, never sent."
+  },
+  {
+    "id": "groq_fast_direct",
+    "provider": "openai_compatible",
+    "model": "openai/gpt-oss-120b",
+    "base_url": "https://api.groq.com/openai/v1",
+    "key_env": "GROQ_API_KEY",
+    "qualifying_direct": true,
+    "reasoning": "low (off unsupported)",
+    "region": "global endpoint; no regional route claimed",
+    "enabled": false,
+    "disabled_reason": "User requires free-only models; paid routes retained as historical profiles, never sent."
+  },
+  {
+    "id": "baseline_direct",
+    "provider": "openai_compatible",
+    "model": "openai/gpt-oss-20b",
+    "base_url": "https://api.groq.com/openai/v1",
+    "key_env": "GROQ_API_KEY",
+    "qualifying_direct": true,
+    "reasoning": "low (off unsupported)",
+    "region": "global endpoint; no regional route claimed",
+    "enabled": false,
+    "disabled_reason": "User requires free-only models; paid routes retained as historical profiles, never sent."
+  },
+  {
+    "id": "historical_router_comparison",
+    "provider": "openai_compatible",
+    "model": "openai/gpt-oss-20b",
+    "base_url": "https://openrouter.ai/api/v1",
+    "key_env": "OPENROUTER_API_KEY",
+    "qualifying_direct": false,
+    "reasoning": "low requested; exclude reasoning text",
+    "region": "router historical comparison only",
+    "enabled": false,
+    "disabled_reason": "User requires free-only models; paid routes retained as historical profiles, never sent."
+  }
+]

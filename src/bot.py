@@ -3,7 +3,7 @@
 Runs a Pipecat voice pipeline connecting:
 - Local microphone & speaker transport
 - Silero VAD for low-latency turn start/stop detection
-- Moonshine neural STT running locally on device
+- WhisperKit neural STT running locally on device
 - OpenRouter LLM for intelligent, streaming conversation
 - Qwen3-TTS for natural, expressive speech synthesis
 """
@@ -24,7 +24,7 @@ from src.pipeline import create_voice_pipeline
 async def main_async(config: AssistantConfig):
     """Run the voice assistant with local microphone and speaker."""
     logger.info("Starting Real-time Voice Assistant...")
-    logger.info(f"STT Model: Moonshine ({config.moonshine_model})")
+    logger.info(f"STT Model: WhisperKit ({config.whisperkit_model})")
     logger.info(f"TTS Model: Qwen3-TTS ({config.qwen_model_path}), Voice: {config.qwen_voice}")
     logger.info(f"LLM: OpenRouter ({config.openrouter_model})")
 
@@ -52,7 +52,7 @@ async def main_async(config: AssistantConfig):
         logger.info("Bot speaking greeting...")
         await worker.queue_frame(
             TTSSpeakFrame(
-                text="Hello! I am your AI assistant, powered by Moonshine and Qwen-3 TTS. How can I help you today?"
+                text="Hello! I am your AI assistant, powered by WhisperKit and Qwen-3 TTS. How can I help you today?"
             )
         )
 
@@ -73,7 +73,7 @@ def parse_args() -> AssistantConfig:
     config = load_config()
 
     parser = argparse.ArgumentParser(
-        description="Real-time AI Voice Assistant (Pipecat + Moonshine + OpenRouter + Qwen3-TTS)"
+        description="Real-time AI Voice Assistant (Pipecat + WhisperKit + OpenRouter + Qwen3-TTS)"
     )
     parser.add_argument(
         "--voice",
@@ -84,8 +84,8 @@ def parse_args() -> AssistantConfig:
     parser.add_argument(
         "--stt-model",
         type=str,
-        default=config.moonshine_model,
-        help="Moonshine STT model variant (e.g. tiny, base, small-streaming)",
+        default=config.whisperkit_model,
+        help="WhisperKit model (default: openai_whisper-large-v3)",
     )
     parser.add_argument(
         "--llm-model",
@@ -102,7 +102,7 @@ def parse_args() -> AssistantConfig:
 
     args = parser.parse_args()
     config.qwen_voice = args.voice
-    config.moonshine_model = args.stt_model
+    config.whisperkit_model = args.stt_model
     config.openrouter_model = args.llm_model
     config.qwen_device = args.device
 

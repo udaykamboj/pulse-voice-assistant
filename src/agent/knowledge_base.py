@@ -26,7 +26,7 @@ DEFAULT_SYSTEM_DOCS = [
         "content": (
             "The assistant runs as a Pipecat + LightAgent hybrid architecture. "
             "Pipecat manages real-time 16kHz audio input, Silero voice activity detection (VAD), "
-            "Moonshine on-device neural speech-to-text (STT), Cartesia Sonic 24kHz neural text-to-speech (TTS), "
+            "WhisperKit large-v3 on-device live speech-to-text (STT), Cartesia Sonic 24kHz neural text-to-speech (TTS), "
             "and barge-in interruption handling. LightAgent serves as the core reasoning and agent brain, "
             "handling dynamic context compaction, tool dispatching, session persistence, skills, and memory."
         ),
@@ -35,8 +35,8 @@ DEFAULT_SYSTEM_DOCS = [
         "title": "Audio Input & Microphone Configuration",
         "source": "docs/audio_controls.md",
         "content": (
-            "The assistant operates with 16kHz mono audio input. Silero VAD operates with 0.85 confidence "
-            "threshold and 420ms voice start detection to prevent room clicks and background noise from interrupting. "
+            "The assistant operates with 16kHz mono audio input. Silero VAD operates with 0.7 confidence "
+            "threshold and 120ms voice start detection to prevent room clicks and background noise from interrupting. "
             "The microphone defaults to muted upon page load for privacy. Users can toggle mute via the microphone button "
             "or keyboard shortcuts. When muted, no audio samples are transmitted to the STT model."
         ),

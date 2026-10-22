@@ -1,0 +1,28 @@
+# Candidate policy; executable enforcement belongs to Phase 4. No actions are wired.
+authority: explicit setup consent and current device permissions
+source: instructions/09_modes_and_tools.md
+pre_approved:
+  - action: emergency_call_prompt
+    permission: show the device emergency call prompt; never claim a call connected
+  - action: alert_contacts
+    permission: only opted-in contacts and approved fields; otherwise confirm_first
+  - action: share_location
+    permission: only opted-in recipients, purpose and fields; otherwise confirm_first
+  - action: find_tow
+    permission: read-only lookup after safety; no booking or payment
+confirm_first:
+  - action: log_timeline
+    permission: save a reviewed structured fact, never raw speech
+  - action: contact_new_recipient
+    permission: explicit recipient, purpose and fields
+  - action: book_tow_or_submit_claim
+    permission: review the concrete request and obtain an explicit yes
+never:
+  - silently_place_emergency_call
+  - share_unapproved_medical_or_location_fields
+  - hide_or_distort_reporting_facts
+  - persist_raw_crisis_conversation
+  - claim_unconfirmed_tool_success
+must_run_from_code_later:
+  - incident_report_on_eligible_mode_event_from_confirmed_timeline_only
+  - app_owned_unresponsive_countdown_and_escalation

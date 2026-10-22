@@ -1,0 +1,12 @@
+[
+  {
+    "id": "stated_identity_language_preference",
+    "source_skill": "trauma-informed-language-guardrails",
+    "source_section": "Identity-first vs. person-first considerations",
+    "destination": "knowledge/mined/identity_language.md",
+    "status": "approved_integrated_tier2",
+    "text": "When a person explicitly states how they refer to their identity, follow that preference. Do not impose person-first or identity-first language, infer an identity, introduce a diagnosis, or ask for extra sensitive details.",
+    "adds_beyond_masters": "Specific handling of an explicitly stated identity-language preference; general respect, accessibility and cultural adaptation are already in the masters.",
+    "core_change": false
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "cold_index_start_ms": 11.849875,
+  "warm_retrieval": {
+    "1500": {
+      "ids": [
+        "d778c251e7b13b76",
+        "c2e97089ef87fe36",
+        "19d3756d84024b7e",
+        "edb3b33bd98f3d23",
+        "77c8e70efcb04a62",
+        "d385037384e3cd59",
+        "1fb3d9d3734f8e35",
+        "7c88db0c32d4d452",
+        "5c38afcc7a854546",
+        "bb0acf218fec41d4"
+      ],
+      "tokens": 1480,
+      "examples": 1,
+      "warm_ms": {
+        "n": 100,
+        "p50": 1.322458,
+        "p95": 8.9465,
+        "max": 14.097875,
+        "variance": 7.551921177264977
+      }
+    },
+    "1000": {
+      "ids": [
+        "d778c251e7b13b76",
+        "c2e97089ef87fe36",
+        "19d3756d84024b7e",
+        "edb3b33bd98f3d23",
+        "77c8e70efcb04a62",
+        "d385037384e3cd59"
+      ],
+      "tokens": 930,
+      "examples": 1,
+      "warm_ms": {
+        "n": 100,
+        "p50": 2.7451035,
+        "p95": 7.408625,
+        "max": 14.484584,
+        "variance": 6.103597062461158
+      }
+    },
+    "750": {
+      "ids": [
+        "d778c251e7b13b76",
+        "c2e97089ef87fe36",
+        "19d3756d84024b7e",
+        "edb3b33bd98f3d23",
+        "7c88db0c32d4d452"
+      ],
+      "tokens": 709,
+      "examples": 1,
+      "warm_ms": {
+        "n": 100,
+        "p50": 0.7041455,
+        "p95": 1.138917,
+        "max": 2.606542,
+        "variance": 0.0711385686086204
+      }
+    }
+  },
+  "proposal": "Retain 1500 cap until real-provider cap sweep and behavior comparison; fewer retrieved ids alone is not proof of equal behavior."
+}

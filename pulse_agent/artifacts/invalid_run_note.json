@@ -1,0 +1,6 @@
+{
+  "artifact": "historical_router_comparison.invalid-tool-choice.jsonl",
+  "valid_for_protocol": false,
+  "discarded": false,
+  "cause": "Verified LightAgent core.py line 709 overwrites metadata.tool_choice with auto. Hook now enforces choice after that step. All completed and interrupted attempts preserved; restart required."
+}

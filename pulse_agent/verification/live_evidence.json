@@ -1,0 +1,57 @@
+{
+  "status": "fail",
+  "network": "real_provider",
+  "synthetic_only": true,
+  "checked_at": "2026-10-21T23:11:56.504888+00:00",
+  "model": "openai/gpt-oss-20b",
+  "provider_host": "openrouter.ai",
+  "lightagent_version": "0.11.0",
+  "core_version": "256dacf176faff7dc1fcb3274e450733c4b992d452c8722358f12eff7d236dfb",
+  "checks": {
+    "core_reinjection_after_compaction": true,
+    "hook_ordering": true,
+    "streaming_tool_calls": true,
+    "first_token_latency": false,
+    "all_requests_streaming": true,
+    "standalone_latency_request": true
+  },
+  "latency": {
+    "first_text_ms": 8418.56,
+    "first_any_token_ms": 8418.56,
+    "elapsed_ms": 8556.82
+  },
+  "tool_turn_latency": {
+    "first_text_ms": 9100.9,
+    "first_any_token_ms": 671.24,
+    "elapsed_ms": 9773.84
+  },
+  "hard_limit_ms": 2000,
+  "requests": [
+    {
+      "core_version": "256dacf176faff7dc1fcb3274e450733c4b992d452c8722358f12eff7d236dfb",
+      "stream": true,
+      "message_count": 5,
+      "has_tool_result": false
+    },
+    {
+      "core_version": "256dacf176faff7dc1fcb3274e450733c4b992d452c8722358f12eff7d236dfb",
+      "stream": true,
+      "message_count": 2,
+      "has_tool_result": false
+    },
+    {
+      "core_version": "256dacf176faff7dc1fcb3274e450733c4b992d452c8722358f12eff7d236dfb",
+      "stream": true,
+      "message_count": 4,
+      "has_tool_result": true
+    }
+  ],
+  "removed_counts": [
+    29,
+    29,
+    29
+  ],
+  "note": "Provider contract/latency probe only; not a clinical, speech-latency or production acceptance evaluation.",
+  "initial_probe_limit_ms": 10000,
+  "assessment_note": "Original 1\u20132 second first-text target is the acceptance threshold. Initial 10-second harness threshold was too permissive; raw timing is unchanged."
+}

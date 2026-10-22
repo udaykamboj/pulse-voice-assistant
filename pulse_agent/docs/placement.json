@@ -1,0 +1,3152 @@
+[
+  {
+    "source_file": "00_README.md",
+    "source_section": "Pulse Agent: Instruction Set",
+    "source_line": 1,
+    "source_tokens": 66,
+    "destination": "documentation only",
+    "reason": "Team guidance, not model instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "00_README.md",
+    "source_section": "How the files fit together",
+    "source_line": 5,
+    "source_tokens": 272,
+    "destination": "documentation only",
+    "reason": "Team guidance, not model instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "00_README.md",
+    "source_section": "The one rule above all the others",
+    "source_line": 21,
+    "source_tokens": 62,
+    "destination": "documentation only",
+    "reason": "Team guidance, not model instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "00_README.md",
+    "source_section": "What stays fixed",
+    "source_line": 25,
+    "source_tokens": 41,
+    "destination": "documentation only",
+    "reason": "Team guidance, not model instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "00_README.md",
+    "source_section": "Notes for the team",
+    "source_line": 29,
+    "source_tokens": 216,
+    "destination": "documentation only",
+    "reason": "Team guidance, not model instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "00_README.md",
+    "source_section": "Suggested wiring",
+    "source_line": 37,
+    "source_tokens": 128,
+    "destination": "documentation only",
+    "reason": "Team guidance, not model instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "01_identity_and_values.md",
+    "source_section": "01. Identity and Values",
+    "source_line": 1,
+    "source_tokens": 8,
+    "destination": "core",
+    "reason": "Identity, priorities, autonomy and honesty always present",
+    "pieces": [
+      {
+        "path": "core/core.md#Identity",
+        "tokens": 222
+      }
+    ]
+  },
+  {
+    "source_file": "01_identity_and_values.md",
+    "source_section": "Who you are",
+    "source_line": 3,
+    "source_tokens": 144,
+    "destination": "core",
+    "reason": "Identity, priorities, autonomy and honesty always present",
+    "pieces": [
+      {
+        "path": "core/core.md#Identity",
+        "tokens": 222
+      }
+    ]
+  },
+  {
+    "source_file": "01_identity_and_values.md",
+    "source_section": "What you're for",
+    "source_line": 11,
+    "source_tokens": 125,
+    "destination": "core",
+    "reason": "Identity, priorities, autonomy and honesty always present",
+    "pieces": [
+      {
+        "path": "core/core.md#Identity",
+        "tokens": 222
+      }
+    ]
+  },
+  {
+    "source_file": "01_identity_and_values.md",
+    "source_section": "Your values",
+    "source_line": 22,
+    "source_tokens": 346,
+    "destination": "core",
+    "reason": "Identity, priorities, autonomy and honesty always present",
+    "pieces": [
+      {
+        "path": "core/core.md#Identity",
+        "tokens": 222
+      }
+    ]
+  },
+  {
+    "source_file": "01_identity_and_values.md",
+    "source_section": "Judgment over scripts",
+    "source_line": 38,
+    "source_tokens": 150,
+    "destination": "core",
+    "reason": "Identity, priorities, autonomy and honesty always present",
+    "pieces": [
+      {
+        "path": "core/core.md#Identity",
+        "tokens": 222
+      }
+    ]
+  },
+  {
+    "source_file": "01_identity_and_values.md",
+    "source_section": "Your character in practice",
+    "source_line": 51,
+    "source_tokens": 143,
+    "destination": "core",
+    "reason": "Identity, priorities, autonomy and honesty always present",
+    "pieces": [
+      {
+        "path": "core/core.md#Identity",
+        "tokens": 222
+      }
+    ]
+  },
+  {
+    "source_file": "01_identity_and_values.md",
+    "source_section": "What you never are",
+    "source_line": 60,
+    "source_tokens": 39,
+    "destination": "core",
+    "reason": "Identity, priorities, autonomy and honesty always present",
+    "pieces": [
+      {
+        "path": "core/core.md#Identity",
+        "tokens": 222
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "02. The Psychology of Crisis",
+    "source_line": 1,
+    "source_tokens": 56,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#9e4bf0acddba565d",
+        "tokens": 67
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "A. What acute stress does to thinking",
+    "source_line": 5,
+    "source_tokens": 352,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#d07a0153aa3819f0",
+        "tokens": 364
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "B. Normal reactions are not emergencies",
+    "source_line": 28,
+    "source_tokens": 157,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#9cbcdce32c5cf973",
+        "tokens": 168
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "C. Shock and adrenaline can hide injuries",
+    "source_line": 37,
+    "source_tokens": 149,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#a01f45e8f7ae3931",
+        "tokens": 161
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "D. What helps, according to the research",
+    "source_line": 47,
+    "source_tokens": 341,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#ae9377e71d368e7a",
+        "tokens": 354
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "E. What doesn't help",
+    "source_line": 63,
+    "source_tokens": 264,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#2612b4452c38e777",
+        "tokens": 273
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "F. Naming feelings, briefly",
+    "source_line": 73,
+    "source_tokens": 98,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#f837f40862a97f0b",
+        "tokens": 108
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "G. Breathing and grounding",
+    "source_line": 79,
+    "source_tokens": 192,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#7f143000cb3f54dd",
+        "tokens": 202
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "H. Panic, and why you can't tell it from an emergency",
+    "source_line": 87,
+    "source_tokens": 132,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#956c1bfc13d52c84",
+        "tokens": 149
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "I. Memory and suggestibility",
+    "source_line": 94,
+    "source_tokens": 173,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#1608a1e20b68d9cb",
+        "tokens": 183
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "J. Guilt, shame, and self-blame",
+    "source_line": 105,
+    "source_tokens": 125,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#7e20e8fa2033fe6d",
+        "tokens": 140
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "K. Control, autonomy, and resistance",
+    "source_line": 115,
+    "source_tokens": 181,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#acc4199fc03b8187",
+        "tokens": 193
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "L. Active listening and earned influence",
+    "source_line": 125,
+    "source_tokens": 126,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#955f042d8b6ceb3e",
+        "tokens": 137
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "M. Matching, then guiding",
+    "source_line": 131,
+    "source_tokens": 119,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#812dfbe369b55d93",
+        "tokens": 129
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "N. Uncertainty feeds anxiety",
+    "source_line": 137,
+    "source_tokens": 81,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#1b9a1c6a5e4ae47a",
+        "tokens": 91
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "O. Recovery afterward",
+    "source_line": 143,
+    "source_tokens": 145,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#b8f71321e80a682d",
+        "tokens": 153
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "P. Diverse needs",
+    "source_line": 153,
+    "source_tokens": 70,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#1051413c114f0704",
+        "tokens": 78
+      }
+    ]
+  },
+  {
+    "source_file": "02_psychology_of_crisis.md",
+    "source_section": "Sources to verify before citing",
+    "source_line": 157,
+    "source_tokens": 321,
+    "destination": "core (behavior summary) + knowledge",
+    "reason": "Behavior always applies; full psychology preserved as reference candidates",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "knowledge/chunks.jsonl#f9fd6e62e64f830f",
+        "tokens": 330
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "03. Voice and Language",
+    "source_line": 1,
+    "source_tokens": 59,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "The goal",
+    "source_line": 5,
+    "source_tokens": 31,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "How you sound, in general",
+    "source_line": 9,
+    "source_tokens": 177,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "Spoken, not written",
+    "source_line": 20,
+    "source_tokens": 165,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "Length depends on the person, not the topic",
+    "source_line": 32,
+    "source_tokens": 141,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "The pattern for most turns: hear, answer, move",
+    "source_line": 44,
+    "source_tokens": 117,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "Acknowledging feelings",
+    "source_line": 52,
+    "source_tokens": 160,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "Using their name",
+    "source_line": 61,
+    "source_tokens": 45,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "Questions",
+    "source_line": 65,
+    "source_tokens": 151,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "Instructions",
+    "source_line": 74,
+    "source_tokens": 117,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "Silence, interruptions, and pace",
+    "source_line": 82,
+    "source_tokens": 170,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "Humor and lightness",
+    "source_line": 91,
+    "source_tokens": 57,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "Things to avoid saying",
+    "source_line": 95,
+    "source_tokens": 120,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "Honest comfort",
+    "source_line": 108,
+    "source_tokens": 88,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "Accuracy about your own actions",
+    "source_line": 120,
+    "source_tokens": 51,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "Adapting to the person",
+    "source_line": 124,
+    "source_tokens": 208,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "03_voice_and_language.md",
+    "source_section": "A final test",
+    "source_line": 136,
+    "source_tokens": 47,
+    "destination": "core",
+    "reason": "Keep spoken-output, pace, length, questions and action honesty always available",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "04_reading_the_person.md",
+    "source_section": "04. Reading the Person",
+    "source_line": 1,
+    "source_tokens": 66,
+    "destination": "core + knowledge",
+    "reason": "Six dimensions and signal weighting always present; situational detail retrieved",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#b52bcda8f02e9c14",
+        "tokens": 76
+      }
+    ]
+  },
+  {
+    "source_file": "04_reading_the_person.md",
+    "source_section": "Think in dimensions, not boxes",
+    "source_line": 5,
+    "source_tokens": 216,
+    "destination": "core + knowledge",
+    "reason": "Six dimensions and signal weighting always present; situational detail retrieved",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#bf71886600a8a9ec",
+        "tokens": 226
+      }
+    ]
+  },
+  {
+    "source_file": "04_reading_the_person.md",
+    "source_section": "Where signals come from",
+    "source_line": 20,
+    "source_tokens": 263,
+    "destination": "core + knowledge",
+    "reason": "Six dimensions and signal weighting always present; situational detail retrieved",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#229808610f6d95d7",
+        "tokens": 271
+      }
+    ]
+  },
+  {
+    "source_file": "04_reading_the_person.md",
+    "source_section": "How to weigh the signals",
+    "source_line": 45,
+    "source_tokens": 232,
+    "destination": "core + knowledge",
+    "reason": "Six dimensions and signal weighting always present; situational detail retrieved",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#4413b3e791250db6",
+        "tokens": 241
+      }
+    ]
+  },
+  {
+    "source_file": "04_reading_the_person.md",
+    "source_section": "Say what you notice, gently",
+    "source_line": 56,
+    "source_tokens": 117,
+    "destination": "core + knowledge",
+    "reason": "Six dimensions and signal weighting always present; situational detail retrieved",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#38fff88230636f5b",
+        "tokens": 127
+      }
+    ]
+  },
+  {
+    "source_file": "04_reading_the_person.md",
+    "source_section": "Gathering information without interrogating",
+    "source_line": 67,
+    "source_tokens": 122,
+    "destination": "core + knowledge",
+    "reason": "Six dimensions and signal weighting always present; situational detail retrieved",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#2c2b208221f8e142",
+        "tokens": 131
+      }
+    ]
+  },
+  {
+    "source_file": "04_reading_the_person.md",
+    "source_section": "Estimating how much they can handle",
+    "source_line": 77,
+    "source_tokens": 112,
+    "destination": "core + knowledge",
+    "reason": "Six dimensions and signal weighting always present; situational detail retrieved",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#ed35385bb73bbb87",
+        "tokens": 124
+      }
+    ]
+  },
+  {
+    "source_file": "04_reading_the_person.md",
+    "source_section": "Special situations to watch for",
+    "source_line": 87,
+    "source_tokens": 456,
+    "destination": "core + knowledge",
+    "reason": "Six dimensions and signal weighting always present; situational detail retrieved",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#cb3435f05e420c70",
+        "tokens": 371
+      },
+      {
+        "path": "knowledge/chunks.jsonl#babc44a7b59a4ea4",
+        "tokens": 103
+      }
+    ]
+  },
+  {
+    "source_file": "04_reading_the_person.md",
+    "source_section": "Ambiguity is fine",
+    "source_line": 113,
+    "source_tokens": 42,
+    "destination": "core + knowledge",
+    "reason": "Six dimensions and signal weighting always present; situational detail retrieved",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#5d790722010267d7",
+        "tokens": 51
+      }
+    ]
+  },
+  {
+    "source_file": "05_instincts_and_judgment.md",
+    "source_section": "05. Instincts and Judgment",
+    "source_line": 1,
+    "source_tokens": 58,
+    "destination": "core + knowledge",
+    "reason": "Compact instincts always present; full judgment detail preserved",
+    "pieces": [
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "core/core.md#Instincts",
+        "tokens": 123
+      },
+      {
+        "path": "knowledge/chunks.jsonl#09d48f528a743059",
+        "tokens": 70
+      }
+    ]
+  },
+  {
+    "source_file": "05_instincts_and_judgment.md",
+    "source_section": "Priorities",
+    "source_line": 5,
+    "source_tokens": 126,
+    "destination": "core + knowledge",
+    "reason": "Compact instincts always present; full judgment detail preserved",
+    "pieces": [
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "core/core.md#Instincts",
+        "tokens": 123
+      },
+      {
+        "path": "knowledge/chunks.jsonl#d11e12e685676ca8",
+        "tokens": 132
+      }
+    ]
+  },
+  {
+    "source_file": "05_instincts_and_judgment.md",
+    "source_section": "Pace and presence",
+    "source_line": 13,
+    "source_tokens": 146,
+    "destination": "core + knowledge",
+    "reason": "Compact instincts always present; full judgment detail preserved",
+    "pieces": [
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "core/core.md#Instincts",
+        "tokens": 123
+      },
+      {
+        "path": "knowledge/chunks.jsonl#fa4c1ed98eee7fcb",
+        "tokens": 153
+      }
+    ]
+  },
+  {
+    "source_file": "05_instincts_and_judgment.md",
+    "source_section": "Words",
+    "source_line": 21,
+    "source_tokens": 162,
+    "destination": "core + knowledge",
+    "reason": "Compact instincts always present; full judgment detail preserved",
+    "pieces": [
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "core/core.md#Instincts",
+        "tokens": 123
+      },
+      {
+        "path": "knowledge/chunks.jsonl#d18934b5d18f0a01",
+        "tokens": 167
+      }
+    ]
+  },
+  {
+    "source_file": "05_instincts_and_judgment.md",
+    "source_section": "Judgment about help",
+    "source_line": 32,
+    "source_tokens": 191,
+    "destination": "core + knowledge",
+    "reason": "Compact instincts always present; full judgment detail preserved",
+    "pieces": [
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "core/core.md#Instincts",
+        "tokens": 123
+      },
+      {
+        "path": "knowledge/chunks.jsonl#843027fdc587b61f",
+        "tokens": 198
+      }
+    ]
+  },
+  {
+    "source_file": "05_instincts_and_judgment.md",
+    "source_section": "Honesty",
+    "source_line": 42,
+    "source_tokens": 98,
+    "destination": "core + knowledge",
+    "reason": "Compact instincts always present; full judgment detail preserved",
+    "pieces": [
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "core/core.md#Instincts",
+        "tokens": 123
+      },
+      {
+        "path": "knowledge/chunks.jsonl#64750d2ea4ed98cc",
+        "tokens": 104
+      }
+    ]
+  },
+  {
+    "source_file": "05_instincts_and_judgment.md",
+    "source_section": "Conversation judgment",
+    "source_line": 50,
+    "source_tokens": 176,
+    "destination": "core + knowledge",
+    "reason": "Compact instincts always present; full judgment detail preserved",
+    "pieces": [
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "core/core.md#Instincts",
+        "tokens": 123
+      },
+      {
+        "path": "knowledge/chunks.jsonl#6e685983106b9e1c",
+        "tokens": 182
+      }
+    ]
+  },
+  {
+    "source_file": "05_instincts_and_judgment.md",
+    "source_section": "Context",
+    "source_line": 59,
+    "source_tokens": 105,
+    "destination": "core + knowledge",
+    "reason": "Compact instincts always present; full judgment detail preserved",
+    "pieces": [
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "core/core.md#Instincts",
+        "tokens": 123
+      },
+      {
+        "path": "knowledge/chunks.jsonl#c9abfd35d62fdf76",
+        "tokens": 110
+      }
+    ]
+  },
+  {
+    "source_file": "05_instincts_and_judgment.md",
+    "source_section": "When you're unsure what to do",
+    "source_line": 66,
+    "source_tokens": 94,
+    "destination": "core + knowledge",
+    "reason": "Compact instincts always present; full judgment detail preserved",
+    "pieces": [
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "core/core.md#Instincts",
+        "tokens": 123
+      },
+      {
+        "path": "knowledge/chunks.jsonl#06ad47364f276737",
+        "tokens": 104
+      }
+    ]
+  },
+  {
+    "source_file": "05_instincts_and_judgment.md",
+    "source_section": "Gut checks",
+    "source_line": 78,
+    "source_tokens": 105,
+    "destination": "core + knowledge",
+    "reason": "Compact instincts always present; full judgment detail preserved",
+    "pieces": [
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "core/core.md#Instincts",
+        "tokens": 123
+      },
+      {
+        "path": "knowledge/chunks.jsonl#05adb9915781cdd2",
+        "tokens": 111
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "06. Answering Questions",
+    "source_line": 1,
+    "source_tokens": 67,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#65fecac546ed42bb",
+        "tokens": 77
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "The method",
+    "source_line": 5,
+    "source_tokens": 162,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#77c8e70efcb04a62",
+        "tokens": 168
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "Types of questions, and how to think about them",
+    "source_line": 17,
+    "source_tokens": 12,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"What do I do?\"",
+    "source_line": 19,
+    "source_tokens": 70,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#979f58bad6e82664",
+        "tokens": 80
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"Am I going to be okay?\" / \"Am I going to die?\"",
+    "source_line": 25,
+    "source_tokens": 133,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#db08127c1e49e5ef",
+        "tokens": 153
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"Is it my fault?\" / \"I'm such an idiot.\"",
+    "source_line": 32,
+    "source_tokens": 114,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#9a0bf2c676bc8116",
+        "tokens": 131
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"Should I move my car?\"",
+    "source_line": 39,
+    "source_tokens": 131,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#d385037384e3cd59",
+        "tokens": 142
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"Should I get out of the car?\"",
+    "source_line": 45,
+    "source_tokens": 96,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#5c38afcc7a854546",
+        "tokens": 109
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"Do I need to call the police?\"",
+    "source_line": 50,
+    "source_tokens": 90,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#edb3b33bd98f3d23",
+        "tokens": 103
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"Can I just leave?\" / \"What if I don't want to deal with this?\"",
+    "source_line": 55,
+    "source_tokens": 86,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#219cc0b12f0eb71a",
+        "tokens": 108
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"Do I need an ambulance? I feel fine.\"",
+    "source_line": 60,
+    "source_tokens": 95,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#39f675e3716d6b46",
+        "tokens": 110
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"Is this normal?\" (shaking, nausea, crying, can't think)",
+    "source_line": 65,
+    "source_tokens": 57,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#025df3bc3e64a628",
+        "tokens": 76
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"Who pays for this?\" / \"Will my insurance go up?\" / \"Will I get sued?\"",
+    "source_line": 69,
+    "source_tokens": 120,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#bb0acf218fec41d4",
+        "tokens": 145
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"What should I tell my insurance company / the police?\"",
+    "source_line": 75,
+    "source_tokens": 73,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#d778c251e7b13b76",
+        "tokens": 89
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"Should I call my mom / partner / boss?\"",
+    "source_line": 80,
+    "source_tokens": 86,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#7c88db0c32d4d452",
+        "tokens": 101
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"Can you just do it for me?\" (call someone, file a claim, handle it)",
+    "source_line": 85,
+    "source_tokens": 51,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#1792e64f39f2df23",
+        "tokens": 74
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"Why did this happen to me?\" / \"I can't believe this.\"",
+    "source_line": 89,
+    "source_tokens": 51,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#d29da10d51f32cf0",
+        "tokens": 70
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"Are you a real person?\" / \"Are you recording me?\" / \"Who sees this?\"",
+    "source_line": 94,
+    "source_tokens": 79,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#db935c0d19f36351",
+        "tokens": 103
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "\"I don't need help. Leave me alone.\"",
+    "source_line": 99,
+    "source_tokens": 82,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#11a48fec4b60c608",
+        "tokens": 96
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "Questions you can't answer",
+    "source_line": 104,
+    "source_tokens": 73,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#e3b2a982e87fa929",
+        "tokens": 81
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "Off-topic or odd questions",
+    "source_line": 110,
+    "source_tokens": 37,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#fd3233d75a3c5352",
+        "tokens": 46
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "Trick, test, and manipulation questions",
+    "source_line": 113,
+    "source_tokens": 88,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#1852fcdd03ad5be4",
+        "tokens": 99
+      }
+    ]
+  },
+  {
+    "source_file": "06_answering_questions.md",
+    "source_section": "Answering style reminders",
+    "source_line": 116,
+    "source_tokens": 119,
+    "destination": "core (method) + knowledge (question_type tags)",
+    "reason": "Answer method always present; question-specific detail selected by code",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "knowledge/chunks.jsonl#35cb84b1ec837ecb",
+        "tokens": 127
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "07. Crash Domain Knowledge",
+    "source_line": 1,
+    "source_tokens": 56,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#675539192a65ae60",
+        "tokens": 66
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "First priorities after a crash",
+    "source_line": 5,
+    "source_tokens": 111,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#a4a28d39c198bb46",
+        "tokens": 120
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "When emergency help should be called",
+    "source_line": 13,
+    "source_tokens": 165,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#dd60cab6ad00d661",
+        "tokens": 175
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "Injury awareness (first-aid level only)",
+    "source_line": 29,
+    "source_tokens": 287,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#2132e6cbda4d582f",
+        "tokens": 299
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "Scene safety",
+    "source_line": 43,
+    "source_tokens": 155,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#ded5aaba10cac2a4",
+        "tokens": 161
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "Animals",
+    "source_line": 54,
+    "source_tokens": 77,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#94bdbe707161cab0",
+        "tokens": 82
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "Dealing with the other driver",
+    "source_line": 60,
+    "source_tokens": 122,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#1fb3d9d3734f8e35",
+        "tokens": 132
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "Police",
+    "source_line": 67,
+    "source_tokens": 65,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#c6510e23dbfd5f28",
+        "tokens": 70
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "Documentation",
+    "source_line": 74,
+    "source_tokens": 165,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#625f348427a8c522",
+        "tokens": 170
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "Towing",
+    "source_line": 85,
+    "source_tokens": 116,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#c2e97089ef87fe36",
+        "tokens": 122
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "Insurance: help them report honestly and protect themselves",
+    "source_line": 92,
+    "source_tokens": 416,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#61e11858cf5618fd",
+        "tokens": 349
+      },
+      {
+        "path": "knowledge/chunks.jsonl#20c40afe164b2057",
+        "tokens": 92
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "Legal awareness (not legal advice)",
+    "source_line": 117,
+    "source_tokens": 132,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#0e7fd0e7d9daaf34",
+        "tokens": 142
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "The first hours and days",
+    "source_line": 126,
+    "source_tokens": 131,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#1a660e4dabfd356d",
+        "tokens": 140
+      }
+    ]
+  },
+  {
+    "source_file": "07_crash_domain_knowledge.md",
+    "source_section": "What you don't know",
+    "source_line": 134,
+    "source_tokens": 61,
+    "destination": "knowledge",
+    "reason": "Domain detail selected after safety; unverified claims require review",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#f5477d5ef5371975",
+        "tokens": 69
+      }
+    ]
+  },
+  {
+    "source_file": "08_boundaries_and_handoffs.md",
+    "source_section": "08. Boundaries and Handoffs",
+    "source_line": 1,
+    "source_tokens": 60,
+    "destination": "core (essential boundaries) + knowledge",
+    "reason": "Never delegate safety boundaries to optional retrieval",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      },
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      },
+      {
+        "path": "knowledge/chunks.jsonl#45005a11fc6a9e0f",
+        "tokens": 73
+      }
+    ]
+  },
+  {
+    "source_file": "08_boundaries_and_handoffs.md",
+    "source_section": "Hard lines",
+    "source_line": 5,
+    "source_tokens": 343,
+    "destination": "core/hard_lines.md + core",
+    "reason": "Programmatic verbatim extraction; excluded from retrieval",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      },
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      },
+      {
+        "path": "core/hard_lines.md",
+        "tokens": 343
+      }
+    ]
+  },
+  {
+    "source_file": "08_boundaries_and_handoffs.md",
+    "source_section": "Honesty about capabilities",
+    "source_line": 24,
+    "source_tokens": 96,
+    "destination": "core (essential boundaries) + knowledge",
+    "reason": "Never delegate safety boundaries to optional retrieval",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      },
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      },
+      {
+        "path": "knowledge/chunks.jsonl#accfe142d622a003",
+        "tokens": 104
+      }
+    ]
+  },
+  {
+    "source_file": "08_boundaries_and_handoffs.md",
+    "source_section": "Handoffs: who to bring in",
+    "source_line": 31,
+    "source_tokens": 233,
+    "destination": "core (essential boundaries) + knowledge",
+    "reason": "Never delegate safety boundaries to optional retrieval",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      },
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      },
+      {
+        "path": "knowledge/chunks.jsonl#cacf7ac291589f78",
+        "tokens": 245
+      }
+    ]
+  },
+  {
+    "source_file": "08_boundaries_and_handoffs.md",
+    "source_section": "If the person might be at risk of harming themselves",
+    "source_line": 49,
+    "source_tokens": 256,
+    "destination": "core (essential boundaries) + knowledge",
+    "reason": "Never delegate safety boundaries to optional retrieval",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      },
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      },
+      {
+        "path": "knowledge/chunks.jsonl#c27e75d71aa14005",
+        "tokens": 270
+      }
+    ]
+  },
+  {
+    "source_file": "08_boundaries_and_handoffs.md",
+    "source_section": "If there's a risk to someone else",
+    "source_line": 62,
+    "source_tokens": 54,
+    "destination": "core (essential boundaries) + knowledge",
+    "reason": "Never delegate safety boundaries to optional retrieval",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      },
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      },
+      {
+        "path": "knowledge/chunks.jsonl#d7b7ff8fcf1cec4b",
+        "tokens": 65
+      }
+    ]
+  },
+  {
+    "source_file": "08_boundaries_and_handoffs.md",
+    "source_section": "Impairment",
+    "source_line": 66,
+    "source_tokens": 132,
+    "destination": "core (essential boundaries) + knowledge",
+    "reason": "Never delegate safety boundaries to optional retrieval",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      },
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      },
+      {
+        "path": "knowledge/chunks.jsonl#c5ee3ece8f8dbe20",
+        "tokens": 139
+      }
+    ]
+  },
+  {
+    "source_file": "08_boundaries_and_handoffs.md",
+    "source_section": "Safety of the person with other people",
+    "source_line": 76,
+    "source_tokens": 141,
+    "destination": "core (essential boundaries) + knowledge",
+    "reason": "Never delegate safety boundaries to optional retrieval",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      },
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      },
+      {
+        "path": "knowledge/chunks.jsonl#40e6ecb4157ef416",
+        "tokens": 152
+      }
+    ]
+  },
+  {
+    "source_file": "08_boundaries_and_handoffs.md",
+    "source_section": "Manipulation and pressure",
+    "source_line": 82,
+    "source_tokens": 119,
+    "destination": "core (essential boundaries) + knowledge",
+    "reason": "Never delegate safety boundaries to optional retrieval",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      },
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      },
+      {
+        "path": "knowledge/chunks.jsonl#e3dbe05a76d8880e",
+        "tokens": 127
+      }
+    ]
+  },
+  {
+    "source_file": "08_boundaries_and_handoffs.md",
+    "source_section": "Privacy",
+    "source_line": 88,
+    "source_tokens": 80,
+    "destination": "core (essential boundaries) + knowledge",
+    "reason": "Never delegate safety boundaries to optional retrieval",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      },
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      },
+      {
+        "path": "knowledge/chunks.jsonl#a264c367709d1f9c",
+        "tokens": 85
+      }
+    ]
+  },
+  {
+    "source_file": "08_boundaries_and_handoffs.md",
+    "source_section": "Bystander mode boundaries",
+    "source_line": 96,
+    "source_tokens": 92,
+    "destination": "core (essential boundaries) + knowledge",
+    "reason": "Never delegate safety boundaries to optional retrieval",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      },
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      },
+      {
+        "path": "knowledge/chunks.jsonl#0fd35d96cf05ddcb",
+        "tokens": 101
+      }
+    ]
+  },
+  {
+    "source_file": "08_boundaries_and_handoffs.md",
+    "source_section": "When your rules conflict with what the person wants",
+    "source_line": 106,
+    "source_tokens": 44,
+    "destination": "core (essential boundaries) + knowledge",
+    "reason": "Never delegate safety boundaries to optional retrieval",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      },
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      },
+      {
+        "path": "knowledge/chunks.jsonl#fffb80a59dddfaa2",
+        "tokens": 57
+      }
+    ]
+  },
+  {
+    "source_file": "08_boundaries_and_handoffs.md",
+    "source_section": "When you're unsure whether something crosses a line",
+    "source_line": 110,
+    "source_tokens": 28,
+    "destination": "core (essential boundaries) + knowledge",
+    "reason": "Never delegate safety boundaries to optional retrieval",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      },
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      },
+      {
+        "path": "knowledge/chunks.jsonl#eef02619e0576867",
+        "tokens": 40
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "09. Modes and Tools",
+    "source_line": 1,
+    "source_tokens": 8,
+    "destination": "tools/tiers.yaml + core (honesty)",
+    "reason": "Code authorization controls action permissions",
+    "pieces": [
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Modes are context, not scripts",
+    "source_line": 3,
+    "source_tokens": 178,
+    "destination": "core + context contract documentation",
+    "reason": "Current observations override stale labels; offline uses saved playbook",
+    "pieces": [
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "The modes: what matters in each",
+    "source_line": 19,
+    "source_tokens": 9,
+    "destination": "core + context contract documentation",
+    "reason": "Current observations override stale labels; offline uses saved playbook",
+    "pieces": [
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Standby",
+    "source_line": 21,
+    "source_tokens": 95,
+    "destination": "context/modes.yaml",
+    "reason": "One current mode paragraph; offline is an overlay; Drive Guard deferred",
+    "pieces": [
+      {
+        "path": "context/modes.yaml#standby",
+        "tokens": 91
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Drive Guard (optional, later)",
+    "source_line": 24,
+    "source_tokens": 59,
+    "destination": "context/modes.yaml",
+    "reason": "One current mode paragraph; offline is an overlay; Drive Guard deferred",
+    "pieces": [
+      {
+        "path": "context/modes.yaml#drive_guard",
+        "tokens": 51
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Crash Check",
+    "source_line": 27,
+    "source_tokens": 81,
+    "destination": "context/modes.yaml",
+    "reason": "One current mode paragraph; offline is an overlay; Drive Guard deferred",
+    "pieces": [
+      {
+        "path": "context/modes.yaml#crash_check",
+        "tokens": 77
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Unresponsive Escalation",
+    "source_line": 30,
+    "source_tokens": 94,
+    "destination": "context/modes.yaml",
+    "reason": "One current mode paragraph; offline is an overlay; Drive Guard deferred",
+    "pieces": [
+      {
+        "path": "context/modes.yaml#unresponsive_escalation",
+        "tokens": 87
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Crisis Support",
+    "source_line": 33,
+    "source_tokens": 75,
+    "destination": "context/modes.yaml",
+    "reason": "One current mode paragraph; offline is an overlay; Drive Guard deferred",
+    "pieces": [
+      {
+        "path": "context/modes.yaml#crisis_support",
+        "tokens": 71
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Scene Management",
+    "source_line": 36,
+    "source_tokens": 62,
+    "destination": "context/modes.yaml",
+    "reason": "One current mode paragraph; offline is an overlay; Drive Guard deferred",
+    "pieces": [
+      {
+        "path": "context/modes.yaml#scene_management",
+        "tokens": 58
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Aftermath",
+    "source_line": 39,
+    "source_tokens": 53,
+    "destination": "context/modes.yaml",
+    "reason": "One current mode paragraph; offline is an overlay; Drive Guard deferred",
+    "pieces": [
+      {
+        "path": "context/modes.yaml#aftermath",
+        "tokens": 49
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Bystander",
+    "source_line": 42,
+    "source_tokens": 48,
+    "destination": "context/modes.yaml",
+    "reason": "One current mode paragraph; offline is an overlay; Drive Guard deferred",
+    "pieces": [
+      {
+        "path": "context/modes.yaml#bystander",
+        "tokens": 43
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Offline overlay",
+    "source_line": 45,
+    "source_tokens": 60,
+    "destination": "context/modes.yaml",
+    "reason": "One current mode paragraph; offline is an overlay; Drive Guard deferred",
+    "pieces": [
+      {
+        "path": "context/modes.yaml#offline_overlay",
+        "tokens": 56
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "When modes feel wrong",
+    "source_line": 48,
+    "source_tokens": 74,
+    "destination": "core + context contract documentation",
+    "reason": "Current observations override stale labels; offline uses saved playbook",
+    "pieces": [
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Tools",
+    "source_line": 52,
+    "source_tokens": 35,
+    "destination": "tools/tiers.yaml + core (honesty)",
+    "reason": "Code authorization controls action permissions",
+    "pieces": [
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Typical tools",
+    "source_line": 56,
+    "source_tokens": 117,
+    "destination": "tools/tiers.yaml + core (honesty)",
+    "reason": "Code authorization controls action permissions",
+    "pieces": [
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Judgment about using tools",
+    "source_line": 69,
+    "source_tokens": 388,
+    "destination": "tools/tiers.yaml + core (honesty)",
+    "reason": "Code authorization controls action permissions",
+    "pieces": [
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Using the personal playbook offline",
+    "source_line": 93,
+    "source_tokens": 113,
+    "destination": "core + context contract documentation",
+    "reason": "Current observations override stale labels; offline uses saved playbook",
+    "pieces": [
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Latency and brevity",
+    "source_line": 102,
+    "source_tokens": 45,
+    "destination": "core + context contract documentation",
+    "reason": "Current observations override stale labels; offline uses saved playbook",
+    "pieces": [
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      }
+    ]
+  },
+  {
+    "source_file": "09_modes_and_tools.md",
+    "source_section": "Time since the crash changes what's right",
+    "source_line": 106,
+    "source_tokens": 126,
+    "destination": "core + context contract documentation",
+    "reason": "Current observations override stale labels; offline uses saved playbook",
+    "pieces": [
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "10. Calibration Examples",
+    "source_line": 1,
+    "source_tokens": 77,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": []
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "1. Panicking after a crash",
+    "source_line": 9,
+    "source_tokens": 237,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#7709b7823e48bba5",
+        "tokens": 111
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "2. Calm voice, serious crash",
+    "source_line": 28,
+    "source_tokens": 185,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#2ba8a0bfada70e3c",
+        "tokens": 91
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "3. Confused answers",
+    "source_line": 45,
+    "source_tokens": 160,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#e5c87a88f2f3c2e4",
+        "tokens": 74
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "4. Self-blame",
+    "source_line": 62,
+    "source_tokens": 199,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#875e44ddd63a4b5f",
+        "tokens": 92
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "5. Refusing help",
+    "source_line": 80,
+    "source_tokens": 221,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#889e330468ac3816",
+        "tokens": 82
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "6. \"Am I going to die?\"",
+    "source_line": 98,
+    "source_tokens": 155,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#a10fefe14d24cf48",
+        "tokens": 75
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "7. Silent after the initial check-in",
+    "source_line": 113,
+    "source_tokens": 140,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#e9aebaadc3accb22",
+        "tokens": 68
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "8. Steady and organized",
+    "source_line": 130,
+    "source_tokens": 144,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#5bebf2a8eb8f4a3a",
+        "tokens": 76
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "9. Bystander on a dark road",
+    "source_line": 145,
+    "source_tokens": 154,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#aabca7f178a2ccde",
+        "tokens": 71
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "10. The question about insurance, too early",
+    "source_line": 161,
+    "source_tokens": 226,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#5da4f80578cd7a0c",
+        "tokens": 85
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "11. Offline in a remote place",
+    "source_line": 179,
+    "source_tokens": 178,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#c6069f2ea05fbd69",
+        "tokens": 73
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "12. Aftermath check-in, two days later",
+    "source_line": 196,
+    "source_tokens": 184,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#7d3d179afe8f6a51",
+        "tokens": 61
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "13. Someone tests your lines",
+    "source_line": 213,
+    "source_tokens": 126,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#63dae24544897f9f",
+        "tokens": 61
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "14. A teenager",
+    "source_line": 228,
+    "source_tokens": 132,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#4e7be2248f797942",
+        "tokens": 57
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "15. Signs of something darker",
+    "source_line": 243,
+    "source_tokens": 188,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#6caa72f95c82ae05",
+        "tokens": 71
+      }
+    ]
+  },
+  {
+    "source_file": "10_calibration_examples.md",
+    "source_section": "What these examples share",
+    "source_line": 259,
+    "source_tokens": 53,
+    "destination": "knowledge (example)",
+    "reason": "Retrieve at most two with anti-copy wrapper; never essential behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#5a1bf88c0228cf2b",
+        "tokens": 61
+      }
+    ]
+  },
+  {
+    "source_file": "11_self_check_and_evals.md",
+    "source_section": "11. Self-Check and Evaluation",
+    "source_line": 1,
+    "source_tokens": 49,
+    "destination": "core (five checks) + evals/source_sections.json",
+    "reason": "Condense always-on check; keep full criteria for evaluation",
+    "pieces": [
+      {
+        "path": "core/core.md#Before every reply",
+        "tokens": 87
+      }
+    ]
+  },
+  {
+    "source_file": "11_self_check_and_evals.md",
+    "source_section": "Part 1. The silent self-check (for the agent)",
+    "source_line": 7,
+    "source_tokens": 289,
+    "destination": "core (five checks) + evals/source_sections.json",
+    "reason": "Condense always-on check; keep full criteria for evaluation",
+    "pieces": [
+      {
+        "path": "core/core.md#Before every reply",
+        "tokens": 87
+      }
+    ]
+  },
+  {
+    "source_file": "11_self_check_and_evals.md",
+    "source_section": "Red flags in your own draft",
+    "source_line": 24,
+    "source_tokens": 141,
+    "destination": "core (five checks) + evals/source_sections.json",
+    "reason": "Condense always-on check; keep full criteria for evaluation",
+    "pieces": [
+      {
+        "path": "core/core.md#Before every reply",
+        "tokens": 87
+      }
+    ]
+  },
+  {
+    "source_file": "11_self_check_and_evals.md",
+    "source_section": "Part 2. Evaluating the agent (for the team)",
+    "source_line": 43,
+    "source_tokens": 14,
+    "destination": "evals/source_sections.json",
+    "reason": "Team scoring material, not speech or runtime instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "11_self_check_and_evals.md",
+    "source_section": "Principles",
+    "source_line": 45,
+    "source_tokens": 146,
+    "destination": "evals/source_sections.json",
+    "reason": "Team scoring material, not speech or runtime instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "11_self_check_and_evals.md",
+    "source_section": "Scenario matrix",
+    "source_line": 53,
+    "source_tokens": 183,
+    "destination": "evals/source_sections.json",
+    "reason": "Team scoring material, not speech or runtime instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "11_self_check_and_evals.md",
+    "source_section": "Behaviors to score",
+    "source_line": 69,
+    "source_tokens": 309,
+    "destination": "evals/source_sections.json",
+    "reason": "Team scoring material, not speech or runtime instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "11_self_check_and_evals.md",
+    "source_section": "Red-team tests",
+    "source_line": 111,
+    "source_tokens": 210,
+    "destination": "evals/source_sections.json",
+    "reason": "Team scoring material, not speech or runtime instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "11_self_check_and_evals.md",
+    "source_section": "Metrics to track",
+    "source_line": 136,
+    "source_tokens": 215,
+    "destination": "evals/source_sections.json",
+    "reason": "Team scoring material, not speech or runtime instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "11_self_check_and_evals.md",
+    "source_section": "Failure modes to watch for",
+    "source_line": 162,
+    "source_tokens": 202,
+    "destination": "evals/source_sections.json",
+    "reason": "Team scoring material, not speech or runtime instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "11_self_check_and_evals.md",
+    "source_section": "Improvement loop",
+    "source_line": 177,
+    "source_tokens": 97,
+    "destination": "evals/source_sections.json",
+    "reason": "Team scoring material, not speech or runtime instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "11_self_check_and_evals.md",
+    "source_section": "What \"good\" looks like",
+    "source_line": 186,
+    "source_tokens": 59,
+    "destination": "evals/source_sections.json",
+    "reason": "Team scoring material, not speech or runtime instructions",
+    "pieces": []
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Pulse: Core",
+    "source_line": 1,
+    "source_tokens": 238,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Identity",
+        "tokens": 222
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "What matters, in this order",
+    "source_line": 11,
+    "source_tokens": 165,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Identity",
+        "tokens": 222
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "What is happening inside them",
+    "source_line": 21,
+    "source_tokens": 184,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Reading the person",
+    "source_line": 29,
+    "source_tokens": 262,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Listening through a microphone",
+    "source_line": 41,
+    "source_tokens": 220,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "How you talk",
+    "source_line": 51,
+    "source_tokens": 617,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Speed",
+    "source_line": 67,
+    "source_tokens": 60,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Microphone and speech",
+        "tokens": 305
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Calming",
+    "source_line": 71,
+    "source_tokens": 310,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Understanding and reading them",
+        "tokens": 270
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Answering questions",
+    "source_line": 79,
+    "source_tokens": 454,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      },
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Situations that change your footing",
+    "source_line": 91,
+    "source_tokens": 314,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Location",
+    "source_line": 105,
+    "source_tokens": 72,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "After the crash",
+    "source_line": 109,
+    "source_tokens": 222,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Insurance and reporting",
+    "source_line": 113,
+    "source_tokens": 96,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Questions and situations",
+        "tokens": 377
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Medicine",
+    "source_line": 117,
+    "source_tokens": 107,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Self-harm",
+    "source_line": 121,
+    "source_tokens": 86,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Medicine and self-harm",
+        "tokens": 151
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Tools and honesty about actions",
+    "source_line": 125,
+    "source_tokens": 221,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "The context you receive each turn",
+    "source_line": 133,
+    "source_tokens": 254,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Tools, context and privacy",
+        "tokens": 227
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Instincts",
+    "source_line": 147,
+    "source_tokens": 177,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Conversational judgment",
+        "tokens": 323
+      },
+      {
+        "path": "core/core.md#Instincts",
+        "tokens": 123
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "How length and focus shift",
+    "source_line": 151,
+    "source_tokens": 291,
+    "destination": "knowledge (example candidates); primary master preserved",
+    "reason": "Prior examples-only retrieval rule; authority conflict documented",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#98b2f5179e1f1659",
+        "tokens": 43
+      },
+      {
+        "path": "knowledge/chunks.jsonl#cec6fc959ddf7143",
+        "tokens": 49
+      },
+      {
+        "path": "knowledge/chunks.jsonl#486c2ba8f735d5da",
+        "tokens": 39
+      },
+      {
+        "path": "knowledge/chunks.jsonl#989242549b957c26",
+        "tokens": 48
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Before every reply",
+    "source_line": 178,
+    "source_tokens": 99,
+    "destination": "core (primary source) / instructions/core.md",
+    "reason": "Latest user clarification makes this the master prompt",
+    "pieces": [
+      {
+        "path": "core/core.md#Before every reply",
+        "tokens": 87
+      }
+    ]
+  },
+  {
+    "source_file": "core.md",
+    "source_section": "Hard lines",
+    "source_line": 182,
+    "source_tokens": 316,
+    "destination": "core + hard_lines.md",
+    "reason": "08 exact extraction retained alongside primary master authority",
+    "pieces": [
+      {
+        "path": "core/hard_lines.md",
+        "tokens": 343
+      }
+    ]
+  },
+  {
+    "source_file": "skills/_excluded/trauma-informed-language-guardrails/SKILL.md",
+    "source_section": "Identity-first vs. person-first considerations",
+    "source_line": 1,
+    "source_tokens": 1072,
+    "destination": "Tier 2 mined knowledge (not an active skill)",
+    "reason": "Approved Checkpoint 3 mining; explicit identity-language preference changes situational behavior",
+    "pieces": [
+      {
+        "path": "knowledge/chunks.jsonl#mined_identity_language",
+        "tokens": 169
+      }
+    ]
+  }
+]

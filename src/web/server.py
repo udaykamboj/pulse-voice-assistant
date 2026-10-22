@@ -3,6 +3,7 @@
 import asyncio
 import json
 import os
+import contextlib
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -19,6 +20,7 @@ from pipecat.transcriptions.language import Language
 from src.config import load_config, AssistantConfig
 from src.pipeline import create_voice_pipeline
 from src.services.qwen_tts_service import Qwen3TTSService
+from src.services.whisperkit_stt import WhisperKitClient
 from src.web.browser_transport import BrowserTransport
 from qwen_tts import Qwen3TTSModel
 from uuid import uuid4
@@ -27,37 +29,81 @@ import torch
 # Global shared model weights so neural weights stay resident in memory
 _shared_model: Qwen3TTSModel | None = None
 _config: AssistantConfig = load_config()
+_shared_stt: WhisperKitClient | None = None
+_shared_preview_stt: WhisperKitClient | None = None
+
+
+async def close_after_worker(worker_task, websocket):
+    """A connected browser must never keep sending turns to a stopped pipeline."""
+    try:
+        await asyncio.shield(worker_task)
+    except asyncio.CancelledError:
+        return
+    except Exception:
+        logger.warning("Voice pipeline ended with an error")
+    try:
+        await websocket.close(code=1012)  # Browser's reconnect path creates a fresh session.
+    except Exception:
+        pass
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Preload TTS model on server startup if using local Qwen3-TTS."""
-    global _shared_model
-    if _config.tts_engine == "qwen":
-        logger.info("Server starting up: Pre-loading Qwen3-TTS weights...")
-        device = _config.qwen_device or ("cuda" if torch.cuda.is_available() else "cpu")
-        dtype = torch.bfloat16 if device in ("cuda", "mps") else torch.float32
+    """Keep WhisperKit resident; optionally preload local Qwen3-TTS."""
+    # Third-party debug logs can include raw speech/TTS text. The browser's
+    # normalized error observer remains active; conversation logging does not.
+    logger.disable("pipecat")
+    global _shared_model, _shared_stt, _shared_preview_stt
+    _shared_stt = WhisperKitClient(
+        model=_config.whisperkit_model, binary=_config.whisperkit_binary,
+        model_path=_config.whisperkit_model_path, cache_dir=_config.whisperkit_cache_dir,
+        warmup=True, compute_units=os.getenv("WHISPERKIT_FINAL_COMPUTE_UNITS", "gpu_encoder"),
+        decode_timeout=20,
+    )
+    _shared_preview_stt = WhisperKitClient(
+        model=_config.whisperkit_preview_model, binary=_config.whisperkit_binary,
+        cache_dir=_config.whisperkit_cache_dir, warmup=True,
+    )
+    async def warm_microphone():
+        try:
+            await asyncio.gather(_shared_stt.start(), _shared_preview_stt.start())
+        except Exception:
+            logger.warning("Microphone warm-up failed; typed conversation remains available")
+    microphone_warmup = asyncio.create_task(warm_microphone())
+    try:
+        # The voice models load in the background. Typed chat must not wait for
+        # Core ML specialization, either at server start or after STT recovery.
+        if _config.tts_engine == "qwen":
+            logger.info("Server starting up: Pre-loading Qwen3-TTS weights...")
+            device = _config.qwen_device or ("cuda" if torch.cuda.is_available() else "cpu")
+            dtype = torch.bfloat16 if device in ("cuda", "mps") else torch.float32
 
-        if device == "cpu":
-            try:
-                torch.set_num_threads(8)
-            except Exception:
-                pass
+            if device == "cpu":
+                try:
+                    torch.set_num_threads(8)
+                except Exception:
+                    pass
 
-        _shared_model = Qwen3TTSModel.from_pretrained(
-            _config.qwen_model_path,
-            dtype=dtype,
-        )
-        target_device = torch.device(device)
-        _shared_model.device = target_device
-        if hasattr(_shared_model, "model"):
-            _shared_model.model.to(target_device)
+            _shared_model = Qwen3TTSModel.from_pretrained(
+                _config.qwen_model_path,
+                dtype=dtype,
+            )
+            target_device = torch.device(device)
+            _shared_model.device = target_device
+            if hasattr(_shared_model, "model"):
+                _shared_model.model.to(target_device)
 
-        logger.info(f"Qwen3-TTS ready on {device}. Starting web server...")
-    else:
-        logger.info(f"Server starting up: Using Cartesia Sonic TTS ({_config.cartesia_model}) with instant cloud synthesis...")
-    yield
-    logger.info("Shutting down server...")
+            logger.info(f"Qwen3-TTS ready on {device}. Starting web server...")
+        else:
+            logger.info(f"Server starting up: Using Cartesia Sonic TTS ({_config.cartesia_model}) with instant cloud synthesis...")
+        yield
+    finally:
+        microphone_warmup.cancel()
+        with contextlib.suppress(asyncio.CancelledError):
+            await microphone_warmup
+        await _shared_stt.close()
+        await _shared_preview_stt.close()
+        logger.info("Shutting down server...")
 
 
 app = FastAPI(title="Pipecat Real-Time Voice Assistant", lifespan=lifespan)
@@ -93,13 +139,16 @@ async def get_config():
         _config.openrouter_api_key.strip()
         and _config.openrouter_api_key.strip() not in ("your_openrouter_api_key_here", "placeholder_openrouter_key")
     )
-    agent_mode = getattr(_config, "agent_mode", "hybrid")
+    agent_mode = getattr(_config, "agent_mode", "pulse")
     if _config.tts_engine == "cartesia":
         return {
-            "pipeline": f"Moonshine + {'LightAgent Hybrid' if agent_mode == 'hybrid' else 'Baseline OpenRouter'} + Cartesia Sonic",
+            "pipeline": "WhisperKit + Pulse (LightAgent) + Cartesia Sonic",
             "agent_mode": agent_mode,
-            "stt_model": f"Moonshine ({_config.moonshine_model})",
-            "llm_model": "Groq GPT-OSS 20B (openai/gpt-oss-20b)",
+            "stt_model": f"WhisperKit ({_config.whisperkit_model}) · Live",
+            "stt_streaming": True,
+            "stt_ready": bool(_shared_stt and _shared_stt.is_ready),
+            "stt_preview_model": _config.whisperkit_preview_model,
+            "llm_model": _config.openrouter_model,
             "tts_model": f"Cartesia Sonic ({_config.cartesia_model})",
             "current_voice": _config.cartesia_voice,
             "supported_voices": [
@@ -115,9 +164,12 @@ async def get_config():
             "has_openrouter_key": has_key,
         }
     return {
-        "pipeline": f"Moonshine + {'LightAgent Hybrid' if agent_mode == 'hybrid' else 'Baseline OpenRouter'} + Qwen3-TTS",
+        "pipeline": "WhisperKit + Pulse (LightAgent) + Qwen3-TTS",
         "agent_mode": agent_mode,
-        "stt_model": f"Moonshine ({_config.moonshine_model})",
+        "stt_model": f"WhisperKit ({_config.whisperkit_model}) · Live",
+        "stt_streaming": True,
+        "stt_ready": bool(_shared_stt and _shared_stt.is_ready),
+        "stt_preview_model": _config.whisperkit_preview_model,
         "llm_model": _config.openrouter_model,
         "tts_model": "Qwen3-TTS (0.6B)",
         "current_voice": _config.qwen_voice,
@@ -152,9 +204,11 @@ async def update_config(payload: dict):
 
     if "agent_mode" in payload:
         mode = payload.get("agent_mode")
-        if mode in ("hybrid", "baseline"):
-            _config.agent_mode = mode
-            updated["agent_mode"] = mode
+        if mode in ("pulse", "hybrid"):
+            _config.agent_mode = "pulse"
+            updated["agent_mode"] = "pulse"
+        else:
+            return JSONResponse({"error": "This browser is configured for Pulse."}, status_code=400)
 
     return {"status": "ok", "updated": updated}
 
@@ -190,8 +244,35 @@ async def websocket_endpoint(websocket: WebSocket):
             "voice": _config.cartesia_voice if _config.tts_engine == "cartesia" else _config.qwen_voice,
             "model": _config.openrouter_model,
             "input_sample_rate": _config.input_sample_rate,
+            "stt": f"WhisperKit {_config.whisperkit_model} (on-device live STT)",
             "output_sample_rate": _config.output_sample_rate,
         }
+
+    tts_holder = [None]
+
+    async def update_pipeline_voice(voice_id: str):
+        if _config.tts_engine == "cartesia":
+            _config.cartesia_voice = voice_id
+        else:
+            _config.qwen_voice = voice_id
+
+        target_tts = tts_holder[0] or session_tts
+        if target_tts:
+            try:
+                if hasattr(target_tts, "set_voice"):
+                    await target_tts.set_voice(voice_id)
+                elif hasattr(target_tts, "_settings"):
+                    target_tts._settings.voice = voice_id
+                logger.info(f"Dynamically switched pipeline voice to '{voice_id}' via agent tool.")
+            except Exception as e:
+                logger.error(f"Error setting TTS voice via agent tool: {e}")
+
+        try:
+            await websocket.send_text(
+                json.dumps({"type": "voice_updated", "voice": voice_id})
+            )
+        except Exception:
+            pass
 
     # Build Pipecat pipeline
     worker, context = create_voice_pipeline(
@@ -200,13 +281,18 @@ async def websocket_endpoint(websocket: WebSocket):
         custom_tts=session_tts,
         session_id=session_id,
         app_state_getter=get_current_app_state,
+        voice_updater=update_pipeline_voice,
+        stt_client=_shared_stt,
+        stt_preview_client=_shared_preview_stt,
     )
     llm_instance = getattr(worker, "_llm_service", None)
     tts_instance = getattr(worker, "_tts_service", None)
+    tts_holder[0] = tts_instance
     stt_instance = getattr(worker, "_stt_service", None)
 
     runner = PipelineRunner(handle_sigint=False)
     worker_task = asyncio.create_task(runner.run(worker))
+    connection_monitor = asyncio.create_task(close_after_worker(worker_task, websocket))
 
     audio_packet_count = 0
     is_injecting_test = False
@@ -241,7 +327,7 @@ async def websocket_endpoint(websocket: WebSocket):
                     # Direct typed text message from UI
                     user_text = data.get("text", "").strip()
                     if user_text:
-                        logger.info(f"Received typed text from user: '{user_text}'")
+                        logger.info("Received a typed user turn")
                         await transport.input().push_user_text(user_text)
 
                 elif msg_type == "interrupt":
@@ -318,12 +404,21 @@ async def websocket_endpoint(websocket: WebSocket):
     except Exception as e:
         logger.error(f"WebSocket session error: {e}")
     finally:
+        connection_monitor.cancel()
+        try:
+            await connection_monitor
+        except asyncio.CancelledError:
+            pass
         logger.info("Cleaning up pipeline worker session...")
         try:
             await worker.cancel()
             await worker_task
         except Exception:
             pass
+
+        if llm_instance and hasattr(llm_instance, "end_session"):
+            await llm_instance.end_session()
+        context.set_messages([])
 
 
 def start_server(host: str = "0.0.0.0", port: int = 7860):

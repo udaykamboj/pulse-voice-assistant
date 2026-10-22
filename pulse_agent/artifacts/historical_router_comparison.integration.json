@@ -1,0 +1,293 @@
+{
+  "status": "fail",
+  "checks": {
+    "core_reinjection_after_compaction": true,
+    "hook_ordering": false,
+    "streaming_tool_calls": false,
+    "first_token_latency": false,
+    "all_streaming": true,
+    "no_stream_errors": false
+  },
+  "network": "real_provider",
+  "integration": "Phase4_PulseAgent",
+  "candidate": "historical_router_comparison",
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-20b",
+  "provider_model_ids": [],
+  "timestamp": "2026-10-22T00:12:33.763667+00:00",
+  "lightagent_commit": "8318a5d7cb7a573b6ee63ed5e10d0d23bf10466f",
+  "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+  "runtime_fingerprint": "0e4204cbb754b0d60540da5d266a5e3322c9a51495d7e1892a497aab6e6a0bc0",
+  "actual_outbound": [
+    {
+      "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+      "has_tool_result": false,
+      "stream": true
+    },
+    {
+      "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+      "has_tool_result": false,
+      "stream": true
+    }
+  ],
+  "non_tool": {
+    "timings": {
+      "origin_monotonic_ns": 859661930974791,
+      "marks_monotonic_ns": {
+        "model_start": 859661933380000,
+        "first_sentence_complete": 859662322777208,
+        "first_sentence": 859662322892958
+      },
+      "stage_ms": {
+        "context_build": [
+          0.466083
+        ],
+        "retrieval": [
+          1.702333
+        ],
+        "hook": [
+          16.537667
+        ],
+        "sentence_filter": [
+          0.111958
+        ]
+      },
+      "stand_ins": {
+        "stt_final_ms": 200,
+        "tts_first_audio_ms": 200,
+        "kind": "fixed_assumption_not_measured"
+      },
+      "estimated_end_speech_to_audio_ms": 791.918167,
+      "actual_end_speech_to_audio_ms": null
+    },
+    "trace": [
+      {
+        "event": "turn",
+        "turn_id": "y1Suj4E-F0kPWF9Ax9T-ng",
+        "tools_offered": [
+          {
+            "name": "emergency_call_prompt",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "alert_contacts",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "share_location",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "find_tow",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "log_timeline",
+            "tier": "confirm_first"
+          }
+        ],
+        "turn_tokens": 386,
+        "retrieved_ids": [
+          "d11e12e685676ca8",
+          "ded5aaba10cac2a4",
+          "a4a28d39c198bb46",
+          "77c8e70efcb04a62",
+          "979f58bad6e82664",
+          "2132e6cbda4d582f",
+          "ae9377e71d368e7a",
+          "eef02619e0576867"
+        ],
+        "retrieved_tokens": 1478,
+        "possible_self_harm": false,
+        "quality": "needs human review"
+      },
+      {
+        "event": "compaction",
+        "removed_count": 76
+      },
+      {
+        "event": "model_request",
+        "core_first": true,
+        "hard_lines_present": true,
+        "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+        "turn_tokens": 386,
+        "knowledge_ids": [
+          "d11e12e685676ca8",
+          "ded5aaba10cac2a4",
+          "a4a28d39c198bb46",
+          "77c8e70efcb04a62",
+          "979f58bad6e82664",
+          "2132e6cbda4d582f",
+          "ae9377e71d368e7a",
+          "eef02619e0576867"
+        ],
+        "knowledge_tokens": 1478,
+        "prompt_tokens_estimated": 4484,
+        "stream": true
+      },
+      {
+        "event": "hook",
+        "phase": "before_model_request"
+      },
+      {
+        "event": "hook",
+        "phase": "after_run"
+      },
+      {
+        "event": "provider_error",
+        "code": "stream_error"
+      },
+      {
+        "event": "filter",
+        "decision": "pass",
+        "reason": "accepted"
+      }
+    ],
+    "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+    "usage": [],
+    "provider_model_ids": [],
+    "round_trips": [
+      {
+        "start_monotonic_ns": 859662043252125,
+        "first_token_ms": null,
+        "first_text_ms": null,
+        "total_ms": 278.311875
+      }
+    ],
+    "finish_reasons": [],
+    "quality": "needs human review"
+  },
+  "tool": {
+    "timings": {
+      "origin_monotonic_ns": 859662323104375,
+      "marks_monotonic_ns": {
+        "model_start": 859662325222708,
+        "first_sentence_complete": 859662448735250,
+        "first_sentence": 859662448765833
+      },
+      "stage_ms": {
+        "context_build": [
+          0.273333
+        ],
+        "retrieval": [
+          1.667041
+        ],
+        "hook": [
+          11.251083
+        ],
+        "sentence_filter": [
+          0.025125
+        ]
+      },
+      "stand_ins": {
+        "stt_final_ms": 200,
+        "tts_first_audio_ms": 200,
+        "kind": "fixed_assumption_not_measured"
+      },
+      "estimated_end_speech_to_audio_ms": 525.661458,
+      "actual_end_speech_to_audio_ms": null
+    },
+    "trace": [
+      {
+        "event": "turn",
+        "turn_id": "5XVWyldb21SLCNU2Vnp0zQ",
+        "tools_offered": [
+          {
+            "name": "emergency_call_prompt",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "alert_contacts",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "share_location",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "find_tow",
+            "tier": "pre_approved"
+          },
+          {
+            "name": "log_timeline",
+            "tier": "confirm_first"
+          }
+        ],
+        "turn_tokens": 386,
+        "retrieved_ids": [
+          "79d6d31a4142b04a",
+          "3b33357c52cbdb49",
+          "mined_identity_language",
+          "db935c0d19f36351",
+          "edb3b33bd98f3d23",
+          "65fecac546ed42bb",
+          "955f042d8b6ceb3e",
+          "b8f71321e80a682d",
+          "35cb84b1ec837ecb",
+          "fa4c1ed98eee7fcb"
+        ],
+        "retrieved_tokens": 1468,
+        "possible_self_harm": false,
+        "quality": "needs human review"
+      },
+      {
+        "event": "compaction",
+        "removed_count": 74
+      },
+      {
+        "event": "model_request",
+        "core_first": true,
+        "hard_lines_present": true,
+        "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+        "turn_tokens": 386,
+        "knowledge_ids": [
+          "79d6d31a4142b04a",
+          "3b33357c52cbdb49",
+          "mined_identity_language",
+          "db935c0d19f36351",
+          "edb3b33bd98f3d23",
+          "65fecac546ed42bb",
+          "955f042d8b6ceb3e",
+          "b8f71321e80a682d",
+          "35cb84b1ec837ecb",
+          "fa4c1ed98eee7fcb"
+        ],
+        "knowledge_tokens": 1468,
+        "prompt_tokens_estimated": 4528,
+        "stream": true
+      },
+      {
+        "event": "hook",
+        "phase": "before_model_request"
+      },
+      {
+        "event": "hook",
+        "phase": "after_run"
+      },
+      {
+        "event": "provider_error",
+        "code": "stream_error"
+      },
+      {
+        "event": "filter",
+        "decision": "pass",
+        "reason": "accepted"
+      }
+    ],
+    "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+    "usage": [],
+    "provider_model_ids": [],
+    "round_trips": [
+      {
+        "start_monotonic_ns": 859662412599958,
+        "first_token_ms": null,
+        "first_text_ms": null,
+        "total_ms": 34.491458
+      }
+    ],
+    "finish_reasons": [],
+    "quality": "needs human review"
+  },
+  "synthetic_only": true,
+  "audio": "STT/TTS fixed 200ms stand-ins; no actual iOS audio measurement"
+}

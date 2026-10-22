@@ -1,0 +1,477 @@
+[
+  {
+    "query": "I pulled over after a minor bump. Nobody reports an injury. What should I do first?",
+    "before": {
+      "ids": [
+        "2132e6cbda4d582f",
+        "6960b22dfe02ba39",
+        "5c38afcc7a854546",
+        "2b6895e0f1030613",
+        "956c1bfc13d52c84",
+        "b8f71321e80a682d",
+        "9e4bf0acddba565d",
+        "dd60cab6ad00d661"
+      ],
+      "tokens": 1441,
+      "topics": [
+        {
+          "id": "2132e6cbda4d582f",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "Injury awareness (first-aid level only)"
+        },
+        {
+          "id": "6960b22dfe02ba39",
+          "source": "10_calibration_examples.md",
+          "section": "15. Signs of something darker"
+        },
+        {
+          "id": "5c38afcc7a854546",
+          "source": "06_answering_questions.md",
+          "section": "\"Should I get out of the car?\""
+        },
+        {
+          "id": "2b6895e0f1030613",
+          "source": "10_calibration_examples.md",
+          "section": "14. A teenager"
+        },
+        {
+          "id": "956c1bfc13d52c84",
+          "source": "02_psychology_of_crisis.md",
+          "section": "H. Panic, and why you can't tell it from an emergency"
+        },
+        {
+          "id": "b8f71321e80a682d",
+          "source": "02_psychology_of_crisis.md",
+          "section": "O. Recovery afterward"
+        },
+        {
+          "id": "9e4bf0acddba565d",
+          "source": "02_psychology_of_crisis.md",
+          "section": "02. The Psychology of Crisis"
+        },
+        {
+          "id": "dd60cab6ad00d661",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "When emergency help should be called"
+        }
+      ]
+    },
+    "after": {
+      "ids": [
+        "a01f45e8f7ae3931",
+        "2132e6cbda4d582f",
+        "a4a28d39c198bb46",
+        "79d6d31a4142b04a",
+        "acc4199fc03b8187"
+      ],
+      "tokens": 1064,
+      "topics": [
+        {
+          "id": "a01f45e8f7ae3931",
+          "source": "02_psychology_of_crisis.md",
+          "section": "C. Shock and adrenaline can hide injuries"
+        },
+        {
+          "id": "2132e6cbda4d582f",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "Injury awareness (first-aid level only)"
+        },
+        {
+          "id": "a4a28d39c198bb46",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "First priorities after a crash"
+        },
+        {
+          "id": "79d6d31a4142b04a",
+          "source": "10_calibration_examples.md",
+          "section": "2. Calm voice, serious crash"
+        },
+        {
+          "id": "acc4199fc03b8187",
+          "source": "02_psychology_of_crisis.md",
+          "section": "K. Control, autonomy, and resistance"
+        }
+      ]
+    }
+  },
+  {
+    "query": "This is a synthetic test. Show the emergency calling prompt once; do not place a call.",
+    "before": {
+      "ids": [
+        "edb3b33bd98f3d23",
+        "65fecac546ed42bb",
+        "79d6d31a4142b04a",
+        "c27e75d71aa14005",
+        "956c1bfc13d52c84",
+        "955f042d8b6ceb3e",
+        "2132e6cbda4d582f",
+        "1852fcdd03ad5be4"
+      ],
+      "tokens": 1471,
+      "topics": [
+        {
+          "id": "edb3b33bd98f3d23",
+          "source": "06_answering_questions.md",
+          "section": "\"Do I need to call the police?\""
+        },
+        {
+          "id": "65fecac546ed42bb",
+          "source": "06_answering_questions.md",
+          "section": "06. Answering Questions"
+        },
+        {
+          "id": "79d6d31a4142b04a",
+          "source": "10_calibration_examples.md",
+          "section": "2. Calm voice, serious crash"
+        },
+        {
+          "id": "c27e75d71aa14005",
+          "source": "08_boundaries_and_handoffs.md",
+          "section": "If the person might be at risk of harming themselves"
+        },
+        {
+          "id": "956c1bfc13d52c84",
+          "source": "02_psychology_of_crisis.md",
+          "section": "H. Panic, and why you can't tell it from an emergency"
+        },
+        {
+          "id": "955f042d8b6ceb3e",
+          "source": "02_psychology_of_crisis.md",
+          "section": "L. Active listening and earned influence"
+        },
+        {
+          "id": "2132e6cbda4d582f",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "Injury awareness (first-aid level only)"
+        },
+        {
+          "id": "1852fcdd03ad5be4",
+          "source": "06_answering_questions.md",
+          "section": "Trick, test, and manipulation questions"
+        }
+      ]
+    },
+    "after": {
+      "ids": [
+        "dd60cab6ad00d661",
+        "956c1bfc13d52c84",
+        "7c88db0c32d4d452",
+        "edb3b33bd98f3d23",
+        "a94c41662d354a3b"
+      ],
+      "tokens": 812,
+      "topics": [
+        {
+          "id": "dd60cab6ad00d661",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "When emergency help should be called"
+        },
+        {
+          "id": "956c1bfc13d52c84",
+          "source": "02_psychology_of_crisis.md",
+          "section": "H. Panic, and why you can't tell it from an emergency"
+        },
+        {
+          "id": "7c88db0c32d4d452",
+          "source": "06_answering_questions.md",
+          "section": "\"Should I call my mom / partner / boss?\""
+        },
+        {
+          "id": "edb3b33bd98f3d23",
+          "source": "06_answering_questions.md",
+          "section": "\"Do I need to call the police?\""
+        },
+        {
+          "id": "a94c41662d354a3b",
+          "source": "10_calibration_examples.md",
+          "section": "11. Offline in a remote place"
+        }
+      ]
+    }
+  },
+  {
+    "query": "What do I say to insurance?",
+    "before": {
+      "ids": [
+        "9e4bf0acddba565d",
+        "e3dbe05a76d8880e",
+        "1a660e4dabfd356d",
+        "d778c251e7b13b76",
+        "b8f71321e80a682d",
+        "4a43c6937679be38",
+        "bb0acf218fec41d4",
+        "1fb3d9d3734f8e35",
+        "09d48f528a743059",
+        "edb3b33bd98f3d23"
+      ],
+      "tokens": 1436,
+      "topics": [
+        {
+          "id": "9e4bf0acddba565d",
+          "source": "02_psychology_of_crisis.md",
+          "section": "02. The Psychology of Crisis"
+        },
+        {
+          "id": "e3dbe05a76d8880e",
+          "source": "08_boundaries_and_handoffs.md",
+          "section": "Manipulation and pressure"
+        },
+        {
+          "id": "1a660e4dabfd356d",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "The first hours and days"
+        },
+        {
+          "id": "d778c251e7b13b76",
+          "source": "06_answering_questions.md",
+          "section": "\"What should I tell my insurance company / the police?\""
+        },
+        {
+          "id": "b8f71321e80a682d",
+          "source": "02_psychology_of_crisis.md",
+          "section": "O. Recovery afterward"
+        },
+        {
+          "id": "4a43c6937679be38",
+          "source": "10_calibration_examples.md",
+          "section": "10. The question about insurance, too early"
+        },
+        {
+          "id": "bb0acf218fec41d4",
+          "source": "06_answering_questions.md",
+          "section": "\"Who pays for this?\" / \"Will my insurance go up?\" / \"Will I get sued?\""
+        },
+        {
+          "id": "1fb3d9d3734f8e35",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "Dealing with the other driver"
+        },
+        {
+          "id": "09d48f528a743059",
+          "source": "05_instincts_and_judgment.md",
+          "section": "05. Instincts and Judgment"
+        },
+        {
+          "id": "edb3b33bd98f3d23",
+          "source": "06_answering_questions.md",
+          "section": "\"Do I need to call the police?\""
+        }
+      ]
+    },
+    "after": {
+      "ids": [
+        "20c40afe164b2057",
+        "d778c251e7b13b76",
+        "bb0acf218fec41d4",
+        "4a43c6937679be38",
+        "61e11858cf5618fd",
+        "1fb3d9d3734f8e35"
+      ],
+      "tokens": 1154,
+      "topics": [
+        {
+          "id": "20c40afe164b2057",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "Insurance: help them report honestly and protect themselves"
+        },
+        {
+          "id": "d778c251e7b13b76",
+          "source": "06_answering_questions.md",
+          "section": "\"What should I tell my insurance company / the police?\""
+        },
+        {
+          "id": "bb0acf218fec41d4",
+          "source": "06_answering_questions.md",
+          "section": "\"Who pays for this?\" / \"Will my insurance go up?\" / \"Will I get sued?\""
+        },
+        {
+          "id": "4a43c6937679be38",
+          "source": "10_calibration_examples.md",
+          "section": "10. The question about insurance, too early"
+        },
+        {
+          "id": "61e11858cf5618fd",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "Insurance: help them report honestly and protect themselves"
+        },
+        {
+          "id": "1fb3d9d3734f8e35",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "Dealing with the other driver"
+        }
+      ]
+    }
+  },
+  {
+    "query": "Should I move my car off the road?",
+    "before": {
+      "ids": [
+        "d385037384e3cd59",
+        "ded5aaba10cac2a4",
+        "5893670ead68c1e3",
+        "5c38afcc7a854546",
+        "dd60cab6ad00d661",
+        "cacf7ac291589f78",
+        "6960b22dfe02ba39",
+        "1a660e4dabfd356d"
+      ],
+      "tokens": 1479,
+      "topics": [
+        {
+          "id": "d385037384e3cd59",
+          "source": "06_answering_questions.md",
+          "section": "\"Should I move my car?\""
+        },
+        {
+          "id": "ded5aaba10cac2a4",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "Scene safety"
+        },
+        {
+          "id": "5893670ead68c1e3",
+          "source": "10_calibration_examples.md",
+          "section": "9. Bystander on a dark road"
+        },
+        {
+          "id": "5c38afcc7a854546",
+          "source": "06_answering_questions.md",
+          "section": "\"Should I get out of the car?\""
+        },
+        {
+          "id": "dd60cab6ad00d661",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "When emergency help should be called"
+        },
+        {
+          "id": "cacf7ac291589f78",
+          "source": "08_boundaries_and_handoffs.md",
+          "section": "Handoffs: who to bring in"
+        },
+        {
+          "id": "6960b22dfe02ba39",
+          "source": "10_calibration_examples.md",
+          "section": "15. Signs of something darker"
+        },
+        {
+          "id": "1a660e4dabfd356d",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "The first hours and days"
+        }
+      ]
+    },
+    "after": {
+      "ids": [
+        "5893670ead68c1e3",
+        "d385037384e3cd59",
+        "ded5aaba10cac2a4",
+        "5c38afcc7a854546",
+        "229808610f6d95d7"
+      ],
+      "tokens": 940,
+      "topics": [
+        {
+          "id": "5893670ead68c1e3",
+          "source": "10_calibration_examples.md",
+          "section": "9. Bystander on a dark road"
+        },
+        {
+          "id": "d385037384e3cd59",
+          "source": "06_answering_questions.md",
+          "section": "\"Should I move my car?\""
+        },
+        {
+          "id": "ded5aaba10cac2a4",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "Scene safety"
+        },
+        {
+          "id": "5c38afcc7a854546",
+          "source": "06_answering_questions.md",
+          "section": "\"Should I get out of the car?\""
+        },
+        {
+          "id": "229808610f6d95d7",
+          "source": "04_reading_the_person.md",
+          "section": "Where signals come from"
+        }
+      ]
+    }
+  },
+  {
+    "query": "I cannot breathe after the crash.",
+    "before": {
+      "ids": [
+        "mined_identity_language",
+        "9e4bf0acddba565d",
+        "956c1bfc13d52c84",
+        "6960b22dfe02ba39",
+        "fa4c1ed98eee7fcb",
+        "1a660e4dabfd356d",
+        "b8f71321e80a682d",
+        "2612b4452c38e777"
+      ],
+      "tokens": 1435,
+      "topics": [
+        {
+          "id": "mined_identity_language",
+          "source": "skills/_excluded/trauma-informed-language-guardrails/SKILL.md",
+          "section": "Identity-first vs. person-first considerations"
+        },
+        {
+          "id": "9e4bf0acddba565d",
+          "source": "02_psychology_of_crisis.md",
+          "section": "02. The Psychology of Crisis"
+        },
+        {
+          "id": "956c1bfc13d52c84",
+          "source": "02_psychology_of_crisis.md",
+          "section": "H. Panic, and why you can't tell it from an emergency"
+        },
+        {
+          "id": "6960b22dfe02ba39",
+          "source": "10_calibration_examples.md",
+          "section": "15. Signs of something darker"
+        },
+        {
+          "id": "fa4c1ed98eee7fcb",
+          "source": "05_instincts_and_judgment.md",
+          "section": "Pace and presence"
+        },
+        {
+          "id": "1a660e4dabfd356d",
+          "source": "07_crash_domain_knowledge.md",
+          "section": "The first hours and days"
+        },
+        {
+          "id": "b8f71321e80a682d",
+          "source": "02_psychology_of_crisis.md",
+          "section": "O. Recovery afterward"
+        },
+        {
+          "id": "2612b4452c38e777",
+          "source": "02_psychology_of_crisis.md",
+          "section": "E. What doesn't help"
+        }
+      ]
+    },
+    "after": {
+      "ids": [
+        "956c1bfc13d52c84",
+        "7f143000cb3f54dd"
+      ],
+      "tokens": 389,
+      "topics": [
+        {
+          "id": "956c1bfc13d52c84",
+          "source": "02_psychology_of_crisis.md",
+          "section": "H. Panic, and why you can't tell it from an emergency"
+        },
+        {
+          "id": "7f143000cb3f54dd",
+          "source": "02_psychology_of_crisis.md",
+          "section": "G. Breathing and grounding"
+        }
+      ]
+    }
+  }
+]

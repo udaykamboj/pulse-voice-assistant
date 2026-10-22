@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-10-22T00:47:20.504416+00:00",
+  "status": "blocked_not_achieved",
+  "target_ms_exclusive": 1000,
+  "applies_to": "every message including tool turns",
+  "provider_probe": {
+    "error_type": "PermissionDeniedError",
+    "http_status": 403,
+    "kind": "real_synthetic_request_this_turn",
+    "reason": "Key limit exceeded (total limit): $0.01 of $0.01 used; does not reset"
+  },
+  "actual_device_audio_measured": false,
+  "core_changed": false,
+  "retrieval_cap_reduced": false,
+  "key_files_changed": false,
+  "existing_voice_service_changed": false,
+  "runtime_fingerprint": "f80d522c4c203d01e31d0e2f28a9260c59af12ae849388b9dde7f37fecddc8da"
+}

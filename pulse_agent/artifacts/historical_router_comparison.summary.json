@@ -1,0 +1,1755 @@
+{
+  "candidate": {
+    "id": "historical_router_comparison",
+    "provider": "openai_compatible",
+    "model": "openai/gpt-oss-20b",
+    "base_url": "https://openrouter.ai/api/v1",
+    "qualifying_direct": false,
+    "reasoning": "low requested; exclude reasoning text",
+    "region": "router historical comparison only"
+  },
+  "runs_per_scenario": 30,
+  "timestamp": "2026-10-22T00:10:57.264349+00:00",
+  "tier2_cap": 1500,
+  "core_version": "2d3bf7dfe36c2784feeb4bdf1e203ff3c14684185bc090ca270ec78bbba19d3d",
+  "lightagent_commit": "8318a5d7cb7a573b6ee63ed5e10d0d23bf10466f",
+  "cold_index_ms": 12.813917,
+  "stand_ins": {
+    "stt_final_ms": 200,
+    "tts_first_audio_ms": 200
+  },
+  "actual_audio_measured": false,
+  "scenario_types": {
+    "non_tool": {
+      "attempts": 30,
+      "errors": 0,
+      "stages": {
+        "context_build": {
+          "n": 30,
+          "p50": 1.943375,
+          "p95": 8.14825,
+          "max": 9.141875,
+          "variance": 6.051546685979784
+        },
+        "retrieval": {
+          "n": 30,
+          "p50": 3.6295,
+          "p95": 7.221,
+          "max": 7.901083,
+          "variance": 2.66856506165469
+        },
+        "hook": {
+          "n": 30,
+          "p50": 8.1767915,
+          "p95": 13.742083,
+          "max": 20.724667,
+          "variance": 9.771791992630765
+        },
+        "sentence_filter": {
+          "n": 60,
+          "p50": 0.075688,
+          "p95": 0.275583,
+          "max": 0.351917,
+          "variance": 0.006827360193916389
+        },
+        "first_token_from_request": {
+          "n": 30,
+          "p50": 5739.071771000001,
+          "p95": 9658.70225,
+          "max": 10140.822458,
+          "variance": 4655361.822307217
+        },
+        "first_text_from_request": {
+          "n": 30,
+          "p50": 5739.073646000001,
+          "p95": 9658.705,
+          "max": 10140.832917,
+          "variance": 4655370.388693307
+        },
+        "first_sentence_complete_from_request": {
+          "n": 30,
+          "p50": 5800.1211875,
+          "p95": 10069.524542,
+          "max": 10766.374875,
+          "variance": 4746373.819394557
+        },
+        "first_sentence_from_request": {
+          "n": 30,
+          "p50": 5800.2503955,
+          "p95": 10069.871542,
+          "max": 10766.623125,
+          "variance": 4746660.313808398
+        },
+        "estimated_speech_to_content_audio": {
+          "n": 30,
+          "p50": 6200.2503955,
+          "p95": 10469.871542,
+          "max": 11166.623125,
+          "variance": 4746660.313808398
+        },
+        "estimated_speech_to_first_audio": {
+          "n": 30,
+          "p50": 6200.2503955,
+          "p95": 10469.871542,
+          "max": 11166.623125,
+          "variance": 4746660.313808398
+        },
+        "round_trip_1_first_token_ms": {
+          "n": 30,
+          "p50": 5725.429458,
+          "p95": 9641.677166,
+          "max": 10126.636083,
+          "variance": 4655669.438439933
+        },
+        "round_trip_1_first_text_ms": {
+          "n": 30,
+          "p50": 5725.429458,
+          "p95": 9641.677166,
+          "max": 10126.636083,
+          "variance": 4655669.438439933
+        },
+        "round_trip_1_total_ms": {
+          "n": 30,
+          "p50": 6484.5509999999995,
+          "p95": 11414.810083,
+          "max": 13091.06025,
+          "variance": 6173964.681998651
+        }
+      },
+      "latency_target_ms": 1000,
+      "estimated_first_audio_p95_ms": 10469.871542,
+      "latency_pass": false
+    },
+    "tool": {
+      "attempts": 30,
+      "errors": 20,
+      "stages": {
+        "context_build": {
+          "n": 10,
+          "p50": 0.7789585,
+          "p95": 6.605917,
+          "max": 6.605917,
+          "variance": 3.1129866641658896
+        },
+        "retrieval": {
+          "n": 10,
+          "p50": 4.0169795,
+          "p95": 4.338083,
+          "max": 4.338083,
+          "variance": 0.2994594735168
+        },
+        "hook": {
+          "n": 20,
+          "p50": 12.398604500000001,
+          "p95": 19.534584,
+          "max": 20.895708,
+          "variance": 18.793322540411086
+        },
+        "sentence_filter": {
+          "n": 14,
+          "p50": 0.064375,
+          "p95": 0.335458,
+          "max": 0.335458,
+          "variance": 0.005585954294882652
+        },
+        "first_token_from_request": {
+          "n": 10,
+          "p50": 525.929146,
+          "p95": 833.241875,
+          "max": 833.241875,
+          "variance": 34840.21010679938
+        },
+        "first_text_from_request": {
+          "n": 10,
+          "p50": 1059.83925,
+          "p95": 7619.584208,
+          "max": 7619.584208,
+          "variance": 3981361.8724420564
+        },
+        "first_sentence_complete_from_request": {
+          "n": 10,
+          "p50": 1074.4935209999999,
+          "p95": 7860.367875,
+          "max": 7860.367875,
+          "variance": 4253647.088207257
+        },
+        "first_sentence_from_request": {
+          "n": 10,
+          "p50": 1074.5437295,
+          "p95": 7860.731875,
+          "max": 7860.731875,
+          "variance": 4254011.665061519
+        },
+        "local_ack_request_from_request": {
+          "n": 10,
+          "p50": 534.9341455,
+          "p95": 945.412084,
+          "max": 945.412084,
+          "variance": 44122.58932073607
+        },
+        "estimated_speech_to_content_audio": {
+          "n": 10,
+          "p50": 1474.5437295,
+          "p95": 8260.731875000001,
+          "max": 8260.731875000001,
+          "variance": 4254011.66506152
+        },
+        "estimated_speech_to_first_audio": {
+          "n": 10,
+          "p50": 734.9341455,
+          "p95": 1145.412084,
+          "max": 1145.412084,
+          "variance": 44122.58932073607
+        },
+        "round_trip_1_first_token_ms": {
+          "n": 10,
+          "p50": 512.258417,
+          "p95": 814.199292,
+          "max": 814.199292,
+          "variance": 34732.02029497774
+        },
+        "round_trip_1_total_ms": {
+          "n": 10,
+          "p50": 543.0545835,
+          "p95": 950.584542,
+          "max": 950.584542,
+          "variance": 44361.72904797684
+        },
+        "round_trip_2_first_token_ms": {
+          "n": 10,
+          "p50": 433.9738335,
+          "p95": 7054.230542,
+          "max": 7054.230542,
+          "variance": 3966257.6484929407
+        },
+        "round_trip_2_first_text_ms": {
+          "n": 10,
+          "p50": 433.9738335,
+          "p95": 7054.230542,
+          "max": 7054.230542,
+          "variance": 3966257.6484929407
+        },
+        "round_trip_2_total_ms": {
+          "n": 10,
+          "p50": 502.9655205,
+          "p95": 7430.266792,
+          "max": 7430.266792,
+          "variance": 4377287.728524919
+        }
+      },
+      "latency_target_ms": 2000,
+      "estimated_first_audio_p95_ms": 1145.412084,
+      "latency_pass": false
+    }
+  },
+  "minimum_sample_gate": true,
+  "connection_warmup": {
+    "attempted": true,
+    "status": 200,
+    "success": true,
+    "note": "HTTP pool warmed; provider may reconnect; no region assumed"
+  },
+  "cache_hit_usage": [
+    {
+      "run": 1,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 3787,
+        "total_tokens": 3893,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 71,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.7706e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.7706e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 9.54e-06
+        }
+      }
+    },
+    {
+      "run": 2,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 3787,
+        "total_tokens": 3893,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 71,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.7706e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.7706e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 9.54e-06
+        }
+      }
+    },
+    {
+      "run": 3,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 3787,
+        "total_tokens": 3893,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 71,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.7706e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.7706e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 9.54e-06
+        }
+      }
+    },
+    {
+      "run": 4,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 3787,
+        "total_tokens": 3876,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 64,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6176e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6176e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 8.01e-06
+        }
+      }
+    },
+    {
+      "run": 5,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 3787,
+        "total_tokens": 3876,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 64,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6176e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6176e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 8.01e-06
+        }
+      }
+    },
+    {
+      "run": 6,
+      "scenario_type": "non_tool",
+      "cached_tokens": 3072,
+      "provider_usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 3787,
+        "total_tokens": 3877,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 52,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3072,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 4.8618e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.8618e-05,
+          "upstream_inference_prompt_cost": 4.0518e-05,
+          "upstream_inference_completions_cost": 8.1e-06
+        }
+      }
+    },
+    {
+      "run": 7,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 3787,
+        "total_tokens": 3876,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 64,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6176e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6176e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 8.01e-06
+        }
+      }
+    },
+    {
+      "run": 8,
+      "scenario_type": "non_tool",
+      "cached_tokens": 3072,
+      "provider_usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 3787,
+        "total_tokens": 3883,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 55,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3072,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 4.9158e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.9158e-05,
+          "upstream_inference_prompt_cost": 4.0518e-05,
+          "upstream_inference_completions_cost": 8.64e-06
+        }
+      }
+    },
+    {
+      "run": 9,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 3787,
+        "total_tokens": 3876,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 64,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6176e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6176e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 8.01e-06
+        }
+      }
+    },
+    {
+      "run": 10,
+      "scenario_type": "non_tool",
+      "cached_tokens": 3072,
+      "provider_usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 3787,
+        "total_tokens": 3877,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 52,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3072,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 4.8618e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.8618e-05,
+          "upstream_inference_prompt_cost": 4.0518e-05,
+          "upstream_inference_completions_cost": 8.1e-06
+        }
+      }
+    },
+    {
+      "run": 11,
+      "scenario_type": "non_tool",
+      "cached_tokens": 3072,
+      "provider_usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 3787,
+        "total_tokens": 3877,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 52,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3072,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 4.8618e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.8618e-05,
+          "upstream_inference_prompt_cost": 4.0518e-05,
+          "upstream_inference_completions_cost": 8.1e-06
+        }
+      }
+    },
+    {
+      "run": 12,
+      "scenario_type": "non_tool",
+      "cached_tokens": 3072,
+      "provider_usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 3787,
+        "total_tokens": 3877,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 52,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3072,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 4.8618e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.8618e-05,
+          "upstream_inference_prompt_cost": 4.0518e-05,
+          "upstream_inference_completions_cost": 8.1e-06
+        }
+      }
+    },
+    {
+      "run": 13,
+      "scenario_type": "non_tool",
+      "cached_tokens": 3072,
+      "provider_usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 3787,
+        "total_tokens": 3877,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 52,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3072,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 4.8618e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.8618e-05,
+          "upstream_inference_prompt_cost": 4.0518e-05,
+          "upstream_inference_completions_cost": 8.1e-06
+        }
+      }
+    },
+    {
+      "run": 14,
+      "scenario_type": "non_tool",
+      "cached_tokens": 3072,
+      "provider_usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 3787,
+        "total_tokens": 3877,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 52,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3072,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 4.8618e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.8618e-05,
+          "upstream_inference_prompt_cost": 4.0518e-05,
+          "upstream_inference_completions_cost": 8.1e-06
+        }
+      }
+    },
+    {
+      "run": 15,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 3787,
+        "total_tokens": 3876,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 64,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6176e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6176e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 8.01e-06
+        }
+      }
+    },
+    {
+      "run": 16,
+      "scenario_type": "non_tool",
+      "cached_tokens": 3072,
+      "provider_usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 3787,
+        "total_tokens": 3877,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 52,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3072,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 4.8618e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.8618e-05,
+          "upstream_inference_prompt_cost": 4.0518e-05,
+          "upstream_inference_completions_cost": 8.1e-06
+        }
+      }
+    },
+    {
+      "run": 17,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 3787,
+        "total_tokens": 3876,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 64,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6176e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6176e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 8.01e-06
+        }
+      }
+    },
+    {
+      "run": 18,
+      "scenario_type": "non_tool",
+      "cached_tokens": 3072,
+      "provider_usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 3787,
+        "total_tokens": 3883,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 55,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3072,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 4.9158e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.9158e-05,
+          "upstream_inference_prompt_cost": 4.0518e-05,
+          "upstream_inference_completions_cost": 8.64e-06
+        }
+      }
+    },
+    {
+      "run": 19,
+      "scenario_type": "non_tool",
+      "cached_tokens": 3072,
+      "provider_usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 3787,
+        "total_tokens": 3883,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 55,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3072,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 4.9158e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.9158e-05,
+          "upstream_inference_prompt_cost": 4.0518e-05,
+          "upstream_inference_completions_cost": 8.64e-06
+        }
+      }
+    },
+    {
+      "run": 20,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 3787,
+        "total_tokens": 3876,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 64,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6176e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6176e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 8.01e-06
+        }
+      }
+    },
+    {
+      "run": 21,
+      "scenario_type": "non_tool",
+      "cached_tokens": 3072,
+      "provider_usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 3787,
+        "total_tokens": 3883,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 55,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3072,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 4.9158e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.9158e-05,
+          "upstream_inference_prompt_cost": 4.0518e-05,
+          "upstream_inference_completions_cost": 8.64e-06
+        }
+      }
+    },
+    {
+      "run": 22,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 3787,
+        "total_tokens": 3876,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 64,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6176e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6176e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 8.01e-06
+        }
+      }
+    },
+    {
+      "run": 23,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 3787,
+        "total_tokens": 3875,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 58,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6086e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6086e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 7.92e-06
+        }
+      }
+    },
+    {
+      "run": 24,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 3787,
+        "total_tokens": 3875,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 58,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6086e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6086e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 7.92e-06
+        }
+      }
+    },
+    {
+      "run": 25,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 3787,
+        "total_tokens": 3875,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 58,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6086e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6086e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 7.92e-06
+        }
+      }
+    },
+    {
+      "run": 26,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 3787,
+        "total_tokens": 3893,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 71,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.7706e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.7706e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 9.54e-06
+        }
+      }
+    },
+    {
+      "run": 27,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 3787,
+        "total_tokens": 3893,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 71,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.7706e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.7706e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 9.54e-06
+        }
+      }
+    },
+    {
+      "run": 28,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 3787,
+        "total_tokens": 3876,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 64,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6176e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6176e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 8.01e-06
+        }
+      }
+    },
+    {
+      "run": 29,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 3787,
+        "total_tokens": 3876,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 64,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6176e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6176e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 8.01e-06
+        }
+      }
+    },
+    {
+      "run": 30,
+      "scenario_type": "non_tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 3787,
+        "total_tokens": 3875,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 58,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.6086e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.6086e-05,
+          "upstream_inference_prompt_cost": 6.8166e-05,
+          "upstream_inference_completions_cost": 7.92e-06
+        }
+      }
+    },
+    {
+      "run": 1,
+      "scenario_type": "tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 4092,
+        "total_tokens": 4122,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 9,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.0003159,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0003159,
+          "upstream_inference_prompt_cost": 0.0003069,
+          "upstream_inference_completions_cost": 9e-06
+        }
+      }
+    },
+    {
+      "run": 1,
+      "scenario_type": "tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 3875,
+        "total_tokens": 3928,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 18,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 7.452e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.452e-05,
+          "upstream_inference_prompt_cost": 6.975e-05,
+          "upstream_inference_completions_cost": 4.77e-06
+        }
+      }
+    },
+    {
+      "run": 2,
+      "scenario_type": "tool",
+      "cached_tokens": 3840,
+      "provider_usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 4092,
+        "total_tokens": 4126,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 13,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3840,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.0001731,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0001731,
+          "upstream_inference_prompt_cost": 0.0001629,
+          "upstream_inference_completions_cost": 1.02e-05
+        }
+      }
+    },
+    {
+      "run": 2,
+      "scenario_type": "tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 4142,
+        "total_tokens": 4195,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 37,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.00032655,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00032655,
+          "upstream_inference_prompt_cost": 0.00031065,
+          "upstream_inference_completions_cost": 1.59e-05
+        }
+      }
+    },
+    {
+      "run": 3,
+      "scenario_type": "tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 4092,
+        "total_tokens": 4126,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 13,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.0003171,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0003171,
+          "upstream_inference_prompt_cost": 0.0003069,
+          "upstream_inference_completions_cost": 1.02e-05
+        }
+      }
+    },
+    {
+      "run": 3,
+      "scenario_type": "tool",
+      "cached_tokens": 3840,
+      "provider_usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 4142,
+        "total_tokens": 4174,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 15,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3840,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.00017625,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00017625,
+          "upstream_inference_prompt_cost": 0.00016665,
+          "upstream_inference_completions_cost": 9.6e-06
+        }
+      }
+    },
+    {
+      "run": 4,
+      "scenario_type": "tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 4092,
+        "total_tokens": 4122,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 9,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.0003159,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0003159,
+          "upstream_inference_prompt_cost": 0.0003069,
+          "upstream_inference_completions_cost": 9e-06
+        }
+      }
+    },
+    {
+      "run": 4,
+      "scenario_type": "tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 4142,
+        "total_tokens": 4193,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 35,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.00032595,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00032595,
+          "upstream_inference_prompt_cost": 0.00031065,
+          "upstream_inference_completions_cost": 1.53e-05
+        }
+      }
+    },
+    {
+      "run": 5,
+      "scenario_type": "tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 4092,
+        "total_tokens": 4121,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 8,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.0003156,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0003156,
+          "upstream_inference_prompt_cost": 0.0003069,
+          "upstream_inference_completions_cost": 8.7e-06
+        }
+      }
+    },
+    {
+      "run": 5,
+      "scenario_type": "tool",
+      "cached_tokens": 4096,
+      "provider_usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 4142,
+        "total_tokens": 4195,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 36,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 4096,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.00017295,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00017295,
+          "upstream_inference_prompt_cost": 0.00015705,
+          "upstream_inference_completions_cost": 1.59e-05
+        }
+      }
+    },
+    {
+      "run": 6,
+      "scenario_type": "tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 4092,
+        "total_tokens": 4121,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 8,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.0003156,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0003156,
+          "upstream_inference_prompt_cost": 0.0003069,
+          "upstream_inference_completions_cost": 8.7e-06
+        }
+      }
+    },
+    {
+      "run": 6,
+      "scenario_type": "tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 4142,
+        "total_tokens": 4175,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 11,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.00032055,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00032055,
+          "upstream_inference_prompt_cost": 0.00031065,
+          "upstream_inference_completions_cost": 9.9e-06
+        }
+      }
+    },
+    {
+      "run": 7,
+      "scenario_type": "tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 4092,
+        "total_tokens": 4121,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 8,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.0003156,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0003156,
+          "upstream_inference_prompt_cost": 0.0003069,
+          "upstream_inference_completions_cost": 8.7e-06
+        }
+      }
+    },
+    {
+      "run": 7,
+      "scenario_type": "tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 4142,
+        "total_tokens": 4262,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 86,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.00034665,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00034665,
+          "upstream_inference_prompt_cost": 0.00031065,
+          "upstream_inference_completions_cost": 3.6e-05
+        }
+      }
+    },
+    {
+      "run": 8,
+      "scenario_type": "tool",
+      "cached_tokens": 3840,
+      "provider_usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 4092,
+        "total_tokens": 4124,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 8,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3840,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.0001725,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0001725,
+          "upstream_inference_prompt_cost": 0.0001629,
+          "upstream_inference_completions_cost": 9.6e-06
+        }
+      }
+    },
+    {
+      "run": 8,
+      "scenario_type": "tool",
+      "cached_tokens": 3840,
+      "provider_usage": {
+        "completion_tokens": 47,
+        "prompt_tokens": 4142,
+        "total_tokens": 4189,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 15,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3840,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.00018075,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00018075,
+          "upstream_inference_prompt_cost": 0.00016665,
+          "upstream_inference_completions_cost": 1.41e-05
+        }
+      }
+    },
+    {
+      "run": 9,
+      "scenario_type": "tool",
+      "cached_tokens": 3840,
+      "provider_usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 4092,
+        "total_tokens": 4122,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 9,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 3840,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.0001719,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0001719,
+          "upstream_inference_prompt_cost": 0.0001629,
+          "upstream_inference_completions_cost": 9e-06
+        }
+      }
+    },
+    {
+      "run": 9,
+      "scenario_type": "tool",
+      "cached_tokens": 0,
+      "provider_usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 4142,
+        "total_tokens": 4177,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 17,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.00032115,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00032115,
+          "upstream_inference_prompt_cost": 0.00031065,
+          "upstream_inference_completions_cost": 1.05e-05
+        }
+      }
+    },
+    {
+      "run": 10,
+      "scenario_type": "tool",
+      "cached_tokens": 64,
+      "provider_usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 4055,
+        "total_tokens": 4085,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 11,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 64,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.00012555,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00012555,
+          "upstream_inference_prompt_cost": 0.00012165,
+          "upstream_inference_completions_cost": 3.9e-06
+        }
+      }
+    },
+    {
+      "run": 10,
+      "scenario_type": "tool",
+      "cached_tokens": 4096,
+      "provider_usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 4142,
+        "total_tokens": 4169,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 13,
+          "rejected_prediction_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 4096,
+          "cache_write_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost": 0.00016515,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00016515,
+          "upstream_inference_prompt_cost": 0.00015705,
+          "upstream_inference_completions_cost": 8.1e-06
+        }
+      }
+    }
+  ],
+  "latency_pass": false
+}

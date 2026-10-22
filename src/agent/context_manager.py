@@ -115,6 +115,55 @@ class UserProfileManager:
             return ""
         return "User Profile & Preferences:\n" + "\n".join(f"- {p}" for p in parts)
 
+    # --------------------------------------------------------------------------
+    # LightAgent MemoryProtocol Implementation
+    # --------------------------------------------------------------------------
+    def retrieve(self, query: str, user_id: str = "default_user") -> Dict[str, Any]:
+        """Retrieve memories conforming to LightAgent MemoryProtocol specifications.
+        
+        Returns a dictionary with key 'results' containing a list of memory dicts with 'memory'.
+        """
+        results: List[Dict[str, str]] = []
+        if self._profile.name:
+            results.append({"memory": f"User's name is {self._profile.name}."})
+        if self._profile.preferred_tone:
+            results.append({"memory": f"User preferred tone is {self._profile.preferred_tone}."})
+        for k, v in self._profile.preferences.items():
+            results.append({"memory": f"User preference - {k}: {v}."})
+        for k, v in self._profile.facts.items():
+            results.append({"memory": f"Known user fact - {k}: {v}."})
+
+        return {"results": results}
+
+    def store(
+        self,
+        data: str,
+        user_id: str = "default_user",
+        metadata: Optional[Dict[str, Any]] = None,
+    ) -> bool:
+        """Store or update user memory conforming to LightAgent MemoryProtocol specifications."""
+        cleaned = (data or "").strip()
+        if not cleaned:
+            return False
+
+        lower = cleaned.lower()
+        if "my name is " in lower:
+            name_val = cleaned[lower.find("my name is ") + 11:].strip().rstrip(".!?,")
+            if name_val:
+                self.set_name(name_val)
+                return True
+        elif "call me " in lower:
+            name_val = cleaned[lower.find("call me ") + 8:].strip().rstrip(".!?,")
+            if name_val:
+                self.set_name(name_val)
+                return True
+
+        if metadata and metadata.get("key") and metadata.get("value"):
+            self.set_preference(str(metadata["key"]), str(metadata["value"]))
+            return True
+
+        return True
+
 
 class SessionContextManager:
     """Event-sourced session store with compaction, token budgeting, and full transcript preservation."""

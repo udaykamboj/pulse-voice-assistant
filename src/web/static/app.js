@@ -1,6 +1,6 @@
 /**
  * Real-Time Voice Assistant Client
- * Moonshine STT + OpenRouter LLM + Qwen3-TTS + Pipecat
+ * WhisperKit STT + OpenRouter LLM + Qwen3-TTS + Pipecat
  * 
  * Features:
  * - Real-time speech transcription directly into the chat conversation (NOT the text input box)
@@ -198,14 +198,32 @@ class VoiceAssistantApp {
       const res = await fetch("/api/config");
       const config = await res.json();
       this.updateVoiceOptions(config.supported_voices, config.current_voice);
+      this.updateSttReadiness(config.stt_ready);
 
       if (this.pipelineTitle && config.pipeline) {
-        this.pipelineTitle.textContent = config.pipeline;
-        document.title = "Voice Agent";
+        this.pipelineTitle.textContent = config.pipeline + (config.stt_ready === false ? " · Voice warming" : "");
+        document.title = "Pulse";
+      }
+      clearTimeout(this.sttReadinessTimer);
+      if (config.stt_ready === false) {
+        this.sttReadinessTimer = setTimeout(() => this.fetchConfig(), 2000);
       }
     } catch (e) {
       console.warn("Could not load /api/config:", e);
+      if (this.sttReady === false) {
+        clearTimeout(this.sttReadinessTimer);
+        this.sttReadinessTimer = setTimeout(() => this.fetchConfig(), 2000);
+      }
     }
+  }
+
+  updateSttReadiness(ready) {
+    if (ready === false && this.sttReady !== false) {
+      this.appendMessage("system", "Voice input is getting ready. You can type meanwhile.");
+    } else if (ready === true && this.sttReady === false) {
+      this.appendMessage("system", "Voice input is ready.");
+    }
+    this.sttReady = ready;
   }
 
   updateVoiceOptions(voices, currentVoice) {
@@ -258,6 +276,10 @@ class VoiceAssistantApp {
 
     this.ws.onopen = () => {
       console.log("WebSocket connected to Pipecat voice pipeline.");
+      this.fetchConfig();
+      this.liveUtterances = new Map();
+      this.currentLiveUtteranceId = null;
+      this.currentLiveUserTextElement = null;
       this.setMuteState(true);
       this.updateStatus("active", "Assistant Ready");
       this.startMicrophone();
@@ -265,11 +287,18 @@ class VoiceAssistantApp {
 
     this.ws.onclose = () => {
       console.log("WebSocket closed. Reconnecting in 2s...");
+      if (this.awaitingResponse) {
+        this.appendMessage("system", "The connection interrupted your reply. Reconnecting; please send your message again.");
+      }
+      this.finishResponseWait();
+      this.showTyping(false);
+      this.setStopButtonActive(false);
       this.updateStatus("idle", "Disconnected");
       setTimeout(() => this.connectWebSocket(), 2000);
     };
 
     this.ws.onerror = (err) => {
+      this.showTyping(false);
       console.error("WebSocket error:", err);
     };
 
@@ -290,21 +319,41 @@ class VoiceAssistantApp {
 
   handleJsonMessage(data) {
     switch (data.type) {
+      case "response_start":
+        this.responseFailed = false;
+        this.beginResponseWait();
+        this.showTyping(true, "Thinking...");
+        this.updateStatus("thinking", "Thinking...");
+        break;
+
+      case "response_end":
+        if (data.failed) this.responseFailed = true;
+        if (this.awaitingResponse && !this.responseHasText && !this.responseFailed) {
+          this.handleJsonMessage({type: "error", code: "model_request_failed", error: "The model finished without a reply. Please try again."});
+        }
+        this.finishResponseWait();
+        this.showTyping(false);
+        if (!this.responseFailed && !this.isSpeaking) {
+          this.updateStatus("active", "Assistant Ready");
+        }
+        break;
+
       case "user_started_speaking":
         this.isUserSpeaking = true;
+        this.updateLiveUserInterim("", data.utterance_id);
         if (!this.isSpeaking) {
           this.updateStatus("listening", "Listening...");
         }
         break;
 
       case "interim_transcription":
-        // Live speech-to-text words from Moonshine while talking!
+        // Live speech-to-text words from WhisperKit while talking!
         if (data.text && data.text.trim()) {
           if (this.isSpeaking) {
             // Only interrupt if genuine spoken words are recognized
             this.triggerInterruption();
           }
-          this.updateLiveUserInterim(data.text);
+          this.updateLiveUserInterim(data.text, data.utterance_id);
         }
         break;
 
@@ -314,11 +363,12 @@ class VoiceAssistantApp {
           if (this.isSpeaking) {
             this.triggerInterruption();
           }
-          this.finalizeUserSpeech(data.text);
+          this.finalizeUserSpeech(data.text, data.utterance_id);
           this.resetAssistantTurn();
+          this.beginResponseWait();
           this.showTyping(true, "Thinking...");
         } else {
-          this.discardEmptyLiveUserSpeech();
+          this.finalizeUserSpeech("", data.utterance_id);
           if (!this.isSpeaking) {
             this.updateStatus("active", "Assistant Ready");
           }
@@ -328,8 +378,8 @@ class VoiceAssistantApp {
       case "user_stopped_speaking":
         this.isUserSpeaking = false;
         if (this.currentLiveUserTextElement && this.currentLiveUserTextElement.textContent.trim()) {
-          this.updateStatus("thinking", "Thinking...");
-          this.showTyping(true, "Thinking...");
+          this.updateStatus("transcribing", "Transcribing...");
+          this.showTyping(true, "Transcribing...");
         } else {
           this.discardEmptyLiveUserSpeech();
           if (!this.isSpeaking) {
@@ -340,6 +390,7 @@ class VoiceAssistantApp {
 
       case "interrupted":
         // Pipeline emitted InterruptionFrame
+        this.finishResponseWait();
         this.stopAllPlayback();
         break;
 
@@ -351,6 +402,7 @@ class VoiceAssistantApp {
 
       case "bot_text_chunk":
         // Streaming tokens from OpenRouter LLM
+        this.responseHasText = true;
         this.showTyping(false);
         this.streamAssistantToken(data.text);
         break;
@@ -409,12 +461,40 @@ class VoiceAssistantApp {
 
       case "voice_updated":
         console.log("Voice updated to:", data.voice);
+        if (data.voice) {
+          if (this.settingsVoiceSelect) this.settingsVoiceSelect.value = data.voice;
+          if (this.popoverVoiceSelect) this.popoverVoiceSelect.value = data.voice;
+        }
         break;
 
       case "error":
-        console.error("Pipeline error received:", data.error);
+        this.responseFailed = true;
+        this.finishResponseWait();
+        this.showTyping(false);
+        this.updateStatus("error", "Reply unavailable");
+        this.setStopButtonActive(false);
+        const modelErrors = new Set(["free_daily_quota", "model_rate_limit", "model_authentication",
+          "model_unavailable", "model_request_failed", "model_timeout", "response_language", "stt_timeout", "stt_failed"]);
+        this.appendMessage("system", modelErrors.has(data.code) ? data.error : "The voice service could not complete the reply. Please try again.");
         break;
     }
+  }
+
+  beginResponseWait() {
+    this.finishResponseWait();
+    this.awaitingResponse = true;
+    this.responseHasText = false;
+    this.responseTimer = setTimeout(() => {
+      if (this.awaitingResponse) {
+        this.handleJsonMessage({type: "error", code: "model_timeout", error: "The reply did not arrive. Please try again."});
+      }
+    }, 22000);
+  }
+
+  finishResponseWait() {
+    clearTimeout(this.responseTimer);
+    this.responseTimer = null;
+    this.awaitingResponse = false;
   }
 
   /* -------------------------------------------------------------------------- */
@@ -684,7 +764,7 @@ class VoiceAssistantApp {
 
       const source = this.audioContext.createMediaStreamSource(this.micStream);
 
-      // Digital pre-gain to ensure voice signals cleanly cross VAD and Moonshine ASR thresholds
+      // Digital pre-gain to ensure voice signals cleanly cross VAD and WhisperKit ASR thresholds
       this.micGainNode = this.audioContext.createGain();
       this.micGainNode.gain.value = this.currentMicGain;
       source.connect(this.micGainNode);
@@ -708,7 +788,7 @@ class VoiceAssistantApp {
         const outputFloat32 = e.outputBuffer.getChannelData(0);
         outputFloat32.fill(0);
 
-        if (this.isMuted || this._isInjectingTest || !this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+        if (this.isMuted || this.sttReady === false || this._isInjectingTest || !this.ws || this.ws.readyState !== WebSocket.OPEN) return;
 
         const inputFloat32 = e.inputBuffer.getChannelData(0);
 
@@ -748,7 +828,7 @@ class VoiceAssistantApp {
             }
           }
 
-          // Stream clean 16kHz PCM to Moonshine STT & Silero VAD over WebSocket
+          // Stream clean 16kHz PCM to WhisperKit STT & Silero VAD over WebSocket
           this.ws.send(pcm16.buffer);
           pcmPacketCount++;
           if (pcmPacketCount % 100 === 1) {
@@ -943,19 +1023,43 @@ class VoiceAssistantApp {
     this.scrollToBottom();
   }
 
-  // 2. Update the live speech bubble in real-time as Moonshine STT transcribes words
-  updateLiveUserInterim(text) {
+  // 2. Update the live speech bubble in real-time as WhisperKit STT transcribes words
+  updateLiveUserInterim(text, utteranceId) {
+    this.liveUtterances ||= new Map();
+    if (utteranceId != null && utteranceId !== this.currentLiveUtteranceId) {
+      // A final for the previous pause may still be decoding while a new turn starts.
+      this.currentLiveUserTextElement = this.liveUtterances.get(utteranceId) || null;
+      this.currentLiveUtteranceId = utteranceId;
+    }
     if (!this.currentLiveUserTextElement) {
       this.startLiveUserSpeech();
     }
+    if (utteranceId != null) this.liveUtterances.set(utteranceId, this.currentLiveUserTextElement);
     if (this.currentLiveUserTextElement && text) {
+      // Each new audio snapshot decodes from its first token again. Keep the
+      // previous preview visible until that pass catches up, avoiding flicker.
+      const previous = this.currentLiveUserTextElement.textContent;
+      if (previous.length > text.length && previous.startsWith(text)) return;
       this.currentLiveUserTextElement.textContent = text;
       this.scrollToBottom();
     }
   }
 
   // 3. Finalize the user bubble once speech turn ends
-  finalizeUserSpeech(text) {
+  finalizeUserSpeech(text, utteranceId) {
+    const currentElement = this.currentLiveUserTextElement;
+    const currentId = this.currentLiveUtteranceId;
+    const anotherTurnIsLive = utteranceId != null && currentId != null && utteranceId !== currentId;
+    if (utteranceId != null) {
+      this.currentLiveUserTextElement = this.liveUtterances?.get(utteranceId) || null;
+      this.liveUtterances?.delete(utteranceId);
+    }
+    if (this.currentLiveUserTextElement) {
+      if (!text) {
+        this.currentLiveUserTextElement.closest(".message-item")?.remove();
+        this.currentLiveUserTextElement = null;
+      }
+    }
     if (this.currentLiveUserTextElement) {
       if (text) {
         this.currentLiveUserTextElement.textContent = text;
@@ -966,6 +1070,12 @@ class VoiceAssistantApp {
       this.currentLiveUserTextElement = null;
     } else if (text) {
       this.appendMessage("user", text);
+    }
+    if (anotherTurnIsLive) {
+      this.currentLiveUserTextElement = currentElement;
+      this.currentLiveUtteranceId = currentId;
+    } else {
+      this.currentLiveUtteranceId = null;
     }
     this.scrollToBottom();
   }
@@ -1047,7 +1157,7 @@ class VoiceAssistantApp {
     const roleLabel = document.createElement("div");
     roleLabel.className = `message-role-label ${isAssistant ? "text-agent-foreground" : "text-user-foreground"}`;
     roleLabel.setAttribute("data-slot", "message-role");
-    roleLabel.textContent = isAssistant ? "assistant" : "user";
+    roleLabel.textContent = role === "system" ? "system" : isAssistant ? "assistant" : "user";
 
     const contentWrapper = document.createElement("div");
     contentWrapper.className = "message-content-wrapper";
@@ -1342,6 +1452,7 @@ class VoiceAssistantApp {
       if (state === "speaking") this.orbStateText.textContent = "Assistant Speaking";
       else if (state === "listening") this.orbStateText.textContent = "Listening...";
       else if (state === "thinking") this.orbStateText.textContent = "Thinking...";
+      else if (state === "error") this.orbStateText.textContent = text;
       else this.orbStateText.textContent = "Assistant Ready";
     }
   }
@@ -1375,6 +1486,8 @@ class VoiceAssistantApp {
     // Send manual text message directly into conversation
     this.appendMessage("user", text);
     this.resetAssistantTurn();
+    this.responseFailed = false;
+    this.beginResponseWait();
     this.showTyping(true, "Thinking...");
 
     this.ws.send(JSON.stringify({ type: "text", text: text }));

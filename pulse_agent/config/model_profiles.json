@@ -1,0 +1,41 @@
+{
+  "nvidia/nemotron-3.5-lightning:free": {
+    "reasoning": {
+      "enabled": false,
+      "exclude": true
+    },
+    "temperature": 0
+  },
+  "nvidia/nemotron-3.5-super-vl:free": {
+    "reasoning": {
+      "enabled": false,
+      "exclude": true
+    }
+  },
+  "xingchen-agi/xing4.0-29b-a4b:free": {
+    "reasoning": {
+      "enabled": false,
+      "exclude": true
+    }
+  },
+  "google/gemma-4-26b-a4b-it:free": {
+    "reasoning": {
+      "enabled": false,
+      "exclude": true
+    },
+    "temperature": 0
+  },
+  "minimax/minimax-m3.1-flash:free": {
+    "reasoning": {
+      "effort": "low",
+      "exclude": true
+    }
+  },
+  "cohere/north-mini-code:free": {
+    "reasoning": {
+      "enabled": false,
+      "exclude": true
+    },
+    "temperature": 0
+  }
+}

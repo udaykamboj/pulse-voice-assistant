@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "raw_conversation": {
+    "persist": false,
+    "storage": "process_memory_only",
+    "delete_on_explicit_session_end": true,
+    "reconnect_ttl_seconds": 300,
+    "max_active_idle_seconds": 1800
+  },
+  "durable_sessions": {
+    "enabled": false,
+    "allowed_fields": ["opaque_session_id", "status", "created_at", "ended_at", "core_version"],
+    "ttl_days": 7,
+    "forbidden": ["crisis_transcript", "medical_details", "exact_location", "model_messages", "tool_payloads"]
+  },
+  "mem0": {
+    "enabled": false,
+    "explicit_preference_consent_required": true,
+    "allowed_fields": ["language_preference", "voice_preference", "units_preference"],
+    "ttl_days": 30,
+    "forbidden": ["crisis_transcript", "medical_details", "exact_location"]
+  },
+  "timeline": {
+    "enabled": true,
+    "retention_days": 30,
+    "user_visible": true,
+    "user_deletable": true,
+    "entry_confirmation_required": true,
+    "allow_verbatim_transcript": false,
+    "allow_medical_details": false,
+    "allow_exact_location": false,
+    "allowed_fields": ["id", "session_id", "occurred_at", "category", "fact", "source_kind", "confirmed_at"],
+    "incident_report_source": "timeline_only"
+  },
+  "telemetry": {
+    "persist_raw_prompts": false,
+    "persist_raw_outputs": false,
+    "persist_tool_payloads": false,
+    "ttl_days": 7,
+    "allowed_fields": ["request_id", "core_version", "retrieved_ids", "latency_ms", "event_type", "error_code"]
+  }
+}

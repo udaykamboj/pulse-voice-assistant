@@ -1,0 +1,31 @@
+{"warming": true}
+{"warming": true}
+{"turn": 0, "type": "interim_transcription", "elapsed": 0.723, "characters": 5, "code": null}
+{"turn": 0, "type": "user_stopped_speaking", "elapsed": 4.112, "characters": 0, "code": null}
+{"turn": 0, "type": "user_transcription", "elapsed": 6.401, "characters": 68, "code": null}
+{"turn": 0, "type": "response_start", "elapsed": 6.404, "characters": 0, "code": null}
+{"turn": 0, "type": "bot_text_chunk", "elapsed": 6.996, "characters": 7, "code": null}
+{"turn": 0, "type": "tts_started", "elapsed": 6.998, "characters": 0, "code": null}
+{"turn": 0, "type": "bot_text_chunk", "elapsed": 7.065, "characters": 28, "code": null}
+{"turn": 0, "type": "first_audio", "elapsed": 7.072}
+{"turn": 0, "type": "bot_text_chunk", "elapsed": 7.193, "characters": 65, "code": null}
+{"turn": 0, "type": "bot_text_chunk", "elapsed": 7.296, "characters": 38, "code": null}
+{"turn": 0, "type": "bot_text_chunk", "elapsed": 7.349, "characters": 45, "code": null}
+{"turn": 0, "type": "bot_text_chunk", "elapsed": 7.484, "characters": 61, "code": null}
+{"turn": 0, "type": "bot_text_chunk", "elapsed": 7.616, "characters": 85, "code": null}
+{"turn": 0, "type": "bot_text_chunk", "elapsed": 7.654, "characters": 28, "code": null}
+{"turn": 0, "type": "response_end", "elapsed": 7.713, "characters": 0, "code": null}
+{"turn": 1, "type": "interim_transcription", "elapsed": 0.427, "characters": 5, "code": null}
+{"turn": 1, "type": "tts_stopped", "elapsed": 1.723, "characters": 0, "code": null}
+{"turn": 1, "type": "user_stopped_speaking", "elapsed": 4.034, "characters": 0, "code": null}
+{"turn": 1, "type": "user_transcription", "elapsed": 6.397, "characters": 68, "code": null}
+{"turn": 1, "type": "response_start", "elapsed": 6.4, "characters": 0, "code": null}
+{"turn": 1, "type": "bot_text_chunk", "elapsed": 6.717, "characters": 28, "code": null}
+{"turn": 1, "type": "tts_started", "elapsed": 6.719, "characters": 0, "code": null}
+{"turn": 1, "type": "bot_text_chunk", "elapsed": 6.801, "characters": 42, "code": null}
+{"turn": 1, "type": "first_audio", "elapsed": 6.801}
+{"turn": 1, "type": "bot_text_chunk", "elapsed": 6.921, "characters": 64, "code": null}
+{"turn": 1, "type": "bot_text_chunk", "elapsed": 6.987, "characters": 56, "code": null}
+{"turn": 1, "type": "bot_text_chunk", "elapsed": 7.098, "characters": 70, "code": null}
+{"turn": 1, "type": "bot_text_chunk", "elapsed": 7.141, "characters": 28, "code": null}
+{"turn": 1, "type": "response_end", "elapsed": 7.159, "characters": 0, "code": null}

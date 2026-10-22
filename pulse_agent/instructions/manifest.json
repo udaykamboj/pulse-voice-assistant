@@ -1,0 +1,83 @@
+[
+  {
+    "path": "instructions/00_README.md",
+    "source": "/Users/udaykamboj/Downloads/00_README.md",
+    "sha256": "8a20dfcba4072dfb9982100d6cbbde07bd12c25b4c52900ef80f183e219218cd",
+    "authority": "supporting master"
+  },
+  {
+    "path": "instructions/01_identity_and_values.md",
+    "source": "/Users/udaykamboj/Downloads/01_identity_and_values.md",
+    "sha256": "fda6632bf7f436b41d88680334587f7bd4a434515bb0496ed5b9b12e7d72c68b",
+    "authority": "supporting master"
+  },
+  {
+    "path": "instructions/02_psychology_of_crisis.md",
+    "source": "/Users/udaykamboj/Downloads/02_psychology_of_crisis.md",
+    "sha256": "95fd6b911d54883b33039846a10cf130f8bd71a0ec5d247d1b22bcabb1ee7db1",
+    "authority": "supporting master"
+  },
+  {
+    "path": "instructions/03_voice_and_language.md",
+    "source": "/Users/udaykamboj/Downloads/03_voice_and_language.md",
+    "sha256": "6d63327521eceac454e7960b01aa33c7c3e8faea1639c16ffe870fc2cafeaa29",
+    "authority": "supporting master"
+  },
+  {
+    "path": "instructions/04_reading_the_person.md",
+    "source": "/Users/udaykamboj/Downloads/04_reading_the_person.md",
+    "sha256": "8af96b9e8130889b7742bc824a29199414afa329f2334a24f7373c57204fbd43",
+    "authority": "supporting master"
+  },
+  {
+    "path": "instructions/05_instincts_and_judgment.md",
+    "source": "/Users/udaykamboj/Downloads/05_instincts_and_judgment.md",
+    "sha256": "7d6fe9b32ae2a49f43b801628981e7c75aabcfd6665b2330d0909c25b9dbce1b",
+    "authority": "supporting master"
+  },
+  {
+    "path": "instructions/06_answering_questions.md",
+    "source": "/Users/udaykamboj/Downloads/06_answering_questions.md",
+    "sha256": "40115fbf7941b866ab1772f4aa399e33e4bbd0d4a847b5946da0aa8d7dc78cf1",
+    "authority": "supporting master"
+  },
+  {
+    "path": "instructions/07_crash_domain_knowledge.md",
+    "source": "/Users/udaykamboj/Downloads/07_crash_domain_knowledge.md",
+    "sha256": "df2e07cbbd348f68dd19795b7910de8a6e141ee3fdc86ef70137f8accff4892e",
+    "authority": "supporting master"
+  },
+  {
+    "path": "instructions/08_boundaries_and_handoffs.md",
+    "source": "/Users/udaykamboj/Downloads/08_boundaries_and_handoffs.md",
+    "sha256": "239f225954b8157c64dd1f8ad85c9b3be4ebaba8401100fc0483b1d361f2765d",
+    "authority": "supporting master"
+  },
+  {
+    "path": "instructions/09_modes_and_tools.md",
+    "source": "/Users/udaykamboj/Downloads/09_modes_and_tools.md",
+    "sha256": "37523cde8c18c8ce8094d02768f611814f552ddb70f0c5b95e33b50878046fcf",
+    "authority": "supporting master"
+  },
+  {
+    "path": "instructions/10_calibration_examples.md",
+    "source": "/Users/udaykamboj/Downloads/10_calibration_examples.md",
+    "sha256": "c5771219db94826cd2e144e78986c00e93ea6a52892fac33c2515cdfe5750236",
+    "authority": "supporting master"
+  },
+  {
+    "path": "instructions/11_self_check_and_evals.md",
+    "source": "/Users/udaykamboj/Downloads/11_self_check_and_evals.md",
+    "sha256": "90bfc02b36c5401e8d4e7901cc6ad6d5731f255c5905f9a5883ef2e22ca0b281",
+    "authority": "supporting master"
+  },
+  {
+    "path": "instructions/core.md",
+    "source": "/Users/udaykamboj/Downloads/core.md",
+    "sha256": "68a2cfc0f07f3d0638a7d4ad3865978bed7cc67efe212a3d7ed0515f79b3f373",
+    "authority": "primary master prompt; latest user clarification",
+    "original_sha256": "ab6cd45ad272d823d710325f6529b89bf3bdaa6e2d5db3d6e92dee5fea7a82d8",
+    "revision_authority": "Explicit Checkpoint 3 decisions, dosing resolution, 2026-10-21",
+    "original_archive": "instructions/archive/core.before_dosing_decision.md"
+  }
+]
